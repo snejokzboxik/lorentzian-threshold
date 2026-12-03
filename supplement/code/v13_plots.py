@@ -24,11 +24,11 @@ COLORS = ["#1b9e77", "#d95f02", "#7570b3", "#e7298a", "#66a61e", "#e6ab02", "#a6
 plt.rcParams.update({
     "font.family": "serif",
     "mathtext.fontset": "cm",
-    "axes.labelsize": 10,
-    "axes.titlesize": 10,
-    "legend.fontsize": 7.5,
-    "xtick.labelsize": 8.5,
-    "ytick.labelsize": 8.5,
+    "axes.labelsize": 12,
+    "axes.titlesize": 12,
+    "legend.fontsize": 10,
+    "xtick.labelsize": 10,
+    "ytick.labelsize": 10,
 })
 
 
@@ -67,7 +67,7 @@ def save_both(fig, fig_dir: Path, stem: str):
 
 def mp_coords(r):
     """Evaluate exact differences and scaled diagnostics in mpmath before converting to float."""
-    mp.mp.dps = 90
+    mp.mp.dps = 120
     p0 = mp.mpf(r["p0"])
     p = mp.mpf(r["p"])
     L0 = mp.log(p0)
@@ -89,6 +89,9 @@ def mp_coords(r):
         "p": float(p),
         "inv_abs_L0": float(1 / abs(L0)),
         "abs_log_ratio": float(abs(log_ratio)),
+        "momentum_errors": [float(abs(mp.exp(shift - log_ratio) - 1)) for shift in
+                            (mp.mpf(0), A*p0*p0*L0, A*p0*p0*L0+B*p0*p0,
+                             A*p0*p0*L0+B*p0*p0+two_A2*p0**4*L0**2)],
         "abs_after_A": float(abs(R0_after_A)),
         "abs_R0": float(abs(R_0)),
         "abs_R0_after_C": float(abs(R0_after_C)),
@@ -115,7 +118,7 @@ def plot_coefficients(coeff_rows, fig_dir: Path):
         B0_vals.append(float(mp.mpf(r0["B_sigma"])))
         B1_vals.append(float(mp.mpf(r1["B_sigma"])))
 
-    fig, axes = plt.subplots(1, 2, figsize=(10.6, 4.0))
+    fig, axes = plt.subplots(1, 2, figsize=(8.4, 3.8))
     axes[0].semilogy(g_vals, A_vals, "-o", color="#1b9e77", ms=5, lw=1.4, label=r"$A(g) = \frac{g}{4s^2(1+s^2)}$")
     axes[0].semilogy(g_vals, C_vals, "--s", color="#7570b3", ms=5, lw=1.4, label=r"$C(g) = 2A(g)^2$")
     axes[0].set_xlabel(r"Coupling $g$")
@@ -136,35 +139,37 @@ def plot_coefficients(coeff_rows, fig_dir: Path):
 
 
 def plot_error_progression(rows, fig_dir: Path):
-    """Compare successive remainder scales |log(p/p0)|, after A, after A+B (|R_0|), and |R_0 - 2A^2 p_0^4 L_0^2|."""
-    fig, axes = plt.subplots(1, 2, figsize=(10.8, 4.1), sharey=True)
-    for ax, g_sel in zip(axes, ["0.5", "2.5"]):
-        for sig, ls, mk in ((0, "-", "o"), (1, "--", "s")):
-            pts = sorted(
-                [r for r in rows if r["g"] == g_sel and int(r["sigma"]) == sig and r["regime"] == "THRESHOLD"],
-                key=lambda x: int(x["n"]),
-            )
-            vals = [mp_coords(r) for r in pts]
-            ns = [int(r["n"]) for r in pts]
-            if sig == 0:
-                ax.semilogy(ns, [v["abs_log_ratio"] for v in vals], ":", color="#666666", marker="^", ms=4, lw=1.1, label=r"$|\log(p/p_0)|$ (leading)")
-                ax.semilogy(ns, [v["abs_after_A"] for v in vals], "-.", color="#7570b3", marker="d", ms=4, lw=1.1, label=r"$|\log(p/p_0) - A p_0^2 L_0|$")
-                ax.semilogy(ns, [v["abs_R0"] for v in vals], "-", color="#d95f02", marker="o", ms=4.5, lw=1.3, label=r"$|R_0|$ (after $A+B_\sigma$)")
-                ax.semilogy(ns, [v["abs_R0_after_C"] for v in vals], "-", color="#1b9e77", marker="s", ms=4.5, lw=1.3, label=r"$|R_0 - 2A^2 p_0^4 L_0^2|$")
-            else:
-                ax.semilogy(ns, [v["abs_R0"] for v in vals], "--", color="#d95f02", marker="o", ms=4, mfc="none", lw=1.1)
-                ax.semilogy(ns, [v["abs_R0_after_C"] for v in vals], "--", color="#1b9e77", marker="s", ms=4, mfc="none", lw=1.1)
-        ax.set_title(rf"$g = {g_sel}$ (solid: $\sigma=0$; dashed: $\sigma=1$)")
-        ax.set_xlabel(r"Node index $n$")
-        ax.grid(True, which="both", alpha=0.25, lw=0.6)
-    axes[0].set_ylabel("Magnitude of approximation error")
-    axes[0].legend(loc="lower left", fontsize=7.5)
-    fig.tight_layout()
+    """Four successive relative momentum errors in separate parity panels."""
+    fig, axes = plt.subplots(2, 2, figsize=(8.4, 6.4), sharex="col")
+    labels = [r"$p_0$", r"$p_0\exp(Ap_0^2 L_0)$",
+              r"$p_0\exp(Ap_0^2 L_0+B_\sigma p_0^2)$",
+              r"$p_0\exp(Ap_0^2 L_0+B_\sigma p_0^2+Cp_0^4L_0^2)$"]
+    styles = [("#666666", ":", "^"), ("#7570b3", "-.", "d"),
+              ("#d95f02", "--", "o"), ("#1b9e77", "-", "s")]
+    for col, coupling in enumerate(["0.5", "2.5"]):
+        for sig in [0, 1]:
+            ax = axes[sig, col]
+            pts = sorted([r for r in rows if r["g"] == coupling
+                          and int(r["sigma"]) == sig and r["regime"] == "THRESHOLD"],
+                         key=lambda r: int(r["n"]))
+            values = [mp_coords(r)["momentum_errors"] for r in pts]
+            for k, (color, line, mark) in enumerate(styles):
+                ax.semilogy([int(r["n"]) for r in pts], [v[k] for v in values],
+                            color=color, ls=line, marker=mark, ms=4, lw=1.2, label=labels[k])
+            ax.set_title(rf"$g={coupling}$, $\sigma={sig}$")
+            ax.grid(True, which="both", alpha=.23, lw=.5)
+            if sig == 1:
+                ax.set_xlabel(r"Node index $n$")
+            if col == 0:
+                ax.set_ylabel(r"$|p^{\mathrm{approx}}-p|/p$")
+    fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="lower center", ncol=2,
+               bbox_to_anchor=(.5, 0), fontsize=10, frameon=False)
+    fig.tight_layout(rect=(0, .12, 1, 1))
     save_both(fig, fig_dir, "figure3")
 
 
 def plot_Q_convergence(rows, fig_dir: Path, stems=("fig_v13_Q_convergence", "figure4")):
-    fig, axes = plt.subplots(1, 2, figsize=(11.0, 4.3), sharex=True)
+    fig, axes = plt.subplots(1, 2, figsize=(8.8, 4.1), sharex=True)
     y0_all, yp_all = [], []
     for gi, g in enumerate(G_LIST):
         col = COLORS[gi]
@@ -198,8 +203,8 @@ def plot_Q_convergence(rows, fig_dir: Path, stems=("fig_v13_Q_convergence", "fig
                 cup = [mp_coords(r) for r in unrp]
                 axes[1].plot([v["inv_abs_L0"] for v in cup], [v["Qp_norm"] for v in cup], ls="none", marker=mk, ms=4.8, mfc="none", mec=col)
 
-    axes[0].axhline(1.0, color="black", lw=1.1, ls=":", label=r"Theorem T3/T4 limit ($1$)")
-    axes[1].axhline(0.0, color="black", lw=1.1, ls=":", label=r"Theorem T2 limit ($0$)")
+    axes[0].axhline(1.0, color="black", lw=1.1, ls=":", label=r"Explicit limit ($1$)")
+    axes[1].axhline(0.0, color="black", lw=1.1, ls=":", label=r"Implicit limit ($0$)")
     axes[0].set_ylabel(r"$Q_0 / (2 A(g)^2)$")
     axes[1].set_ylabel(r"$Q_p / (2 A(g)^2)$")
     for ax in axes:
@@ -211,8 +216,8 @@ def plot_Q_convergence(rows, fig_dir: Path, stems=("fig_v13_Q_convergence", "fig
         axes[0].set_ylim(min(y0_all) - 0.05, max(y0_all) + 0.05)
     if yp_all:
         axes[1].set_ylim(min(yp_all) - 0.03, max(yp_all) + 0.03)
-    axes[0].legend(ncol=2, loc="upper left", fontsize=7.2)
-    axes[1].legend(loc="lower left", fontsize=7.5)
+    axes[0].legend(ncol=2, loc="upper left", fontsize=9)
+    axes[1].legend(loc="lower left", fontsize=9)
     fig.tight_layout()
     for stem in stems:
         save_both(fig_dir=fig_dir, fig=fig, stem=stem) if stem == stems[-1] else (
@@ -222,7 +227,7 @@ def plot_Q_convergence(rows, fig_dir: Path, stems=("fig_v13_Q_convergence", "fig
 
 
 def plot_remainder_log(rows, fig_dir: Path, stems=("fig_v13_remainder_log", "figure5")):
-    fig, axes = plt.subplots(1, 2, figsize=(11.0, 4.3), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(8.8, 4.1), sharey=True)
     unr_plotted = False
     for gi, g in enumerate(G_LIST):
         col = COLORS[gi]
@@ -252,7 +257,7 @@ def plot_remainder_log(rows, fig_dir: Path, stems=("fig_v13_remainder_log", "fig
         ax.set_xlabel(r"$p_{n,\sigma}^{(0)}$" if ax is axes[0] else r"$p_{n,\sigma}$")
     axes[0].set_ylabel(r"$|R_0 - 2A(g)^2 p_0^4 \log^2 p_0|$")
     axes[1].set_ylabel(r"$|R_p|$")
-    axes[0].legend(ncol=2, loc="lower right", fontsize=7.2)
+    axes[0].legend(ncol=2, loc="lower right", fontsize=9)
     fig.tight_layout()
     for stem in stems[:-1]:
         fig_dir.mkdir(parents=True, exist_ok=True)
@@ -263,7 +268,7 @@ def plot_remainder_log(rows, fig_dir: Path, stems=("fig_v13_remainder_log", "fig
 
 def plot_near_critical(nc_rows, fig_dir: Path):
     mp.mp.dps = 50
-    fig, axes = plt.subplots(1, 2, figsize=(10.8, 4.1), sharex=True)
+    fig, axes = plt.subplots(1, 2, figsize=(8.4, 3.8), sharex=True)
     for sig, col, mk, lbl in ((0, "#d95f02", "o", r"Even ($\sigma=0$)"), (1, "#1f78b4", "s", r"Odd ($\sigma=1$)")):
         pts = sorted([r for r in nc_rows if int(r["sigma"]) == sig], key=lambda x: float(x["s"]))
         sv = [float(r["s"]) for r in pts]
@@ -282,8 +287,8 @@ def plot_near_critical(nc_rows, fig_dir: Path):
         ax.grid(True, which="both", alpha=0.25, lw=0.6)
     axes[0].set_ylabel(r"$\mathcal{I}_\sigma(1/4+s^2) / |\mathcal{A}_{\sigma,-}(s)|^2$")
     axes[1].set_ylabel(r"$s^2 B_\sigma(1/4+s^2)$")
-    axes[0].legend(loc="center left", fontsize=7.5)
-    axes[1].legend(loc="center left", fontsize=7.5)
+    axes[0].legend(loc="center left", fontsize=9)
+    axes[1].legend(loc="center left", fontsize=9)
     fig.tight_layout()
     save_both(fig, fig_dir, "figure6")
 
