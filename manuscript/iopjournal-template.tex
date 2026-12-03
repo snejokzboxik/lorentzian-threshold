@@ -278,7 +278,20 @@ $(2,3),(3,2)$ & $p^6 u^2 P_{23,\tau}(\log u),\ p^4 u^{-2} P_{32,\tau}(\log u)$ &
 \section{Weighted inner and outer asymptotic expansions}\label{sec:expansions}
 %======================================================================
 
-Throughout Sections~\ref{sec:expansions}--\ref{sec:matching}, $p \in (0, p_g]$ lies below one common fixed threshold $p_g \in (0, \tfrac{1}{4}]$ (ensuring $U = p^{-1/2} \ge 2$ and $z_m = p^{1/2} \le \tfrac{1}{2}$), and constants $C_g, C_{g,\sigma}$ are independent of $p \in (0, p_g]$.
+Figure~\ref{fig:matching} shows the matching point in the two coordinates. Throughout Sections~\ref{sec:expansions}--\ref{sec:matching}, $p \in (0, p_g]$ lies below one common fixed threshold $p_g \in (0, \tfrac{1}{4}]$ (ensuring $U = p^{-1/2} \ge 2$ and $z_m = p^{1/2} \le \tfrac{1}{2}$), and constants $C_g, C_{g,\sigma}$ are independent of $p \in (0, p_g]$.
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[>=Latex, font=\small,
+   every node/.style={align=center},
+   part/.style={draw=black!45,fill=black!2,rounded corners=2pt,minimum height=20mm,inner sep=4mm}]
+ \node[part,text width=36mm] (inner) at (0,0) {\textbf{Inner region}\\[1mm]$u=\ord(1)$\\Zero-energy\\hypergeometric basis};
+ \node[part,text width=36mm] (match) at (5.0,0) {\textbf{Overlap}\\[1mm]$U=p^{-1/2}$\\Degree-$4$ $C^1$ matching\\$\det(\bm y_I,\bm y_O)=0$};
+ \node[part,text width=36mm] (outer) at (10.0,0) {\textbf{Outer region}\\[1mm]$z=pu$\\Decaying Bessel--Jost\\Volterra solution};
+ \draw[->,line width=.6pt] (inner) -- (match);
+ \draw[->,line width=.6pt] (outer) -- (match);
+\end{tikzpicture}
+\caption{Qualitative inner--outer matching geometry at $U = p^{-1/2}$ ($z_m = p^{1/2}$).}\label{fig:matching}
+\end{figure}
 
 \subsection{Inner Volterra solution on \texorpdfstring{$[0,U]$}{[0,U]}}\label{sec:inner}
 
@@ -448,7 +461,7 @@ Since $|\frac{\sin(s\log(v/u))}{s}| \le \log\frac{v}{u}$ for all $s > 0$, the in
 \section{Numerical verification}\label{sec:numerics}
 %======================================================================
 
-We test Theorem~\ref{thm:main} and Proposition~\ref{prop:nearcrit} on the coupling grid $g \in \{0.5, 1, 1.5, 2, 2.5, 3, 4, 5\}$ across both parities without fitting any parameter to the spectrum. First, $B_\sigma(g)$ is computed from \eqref{eq:B} and \eqref{eq:I_sigma} in logarithmic coordinate $u = e^t$ with an analytical $O(U^{-2})$ tail subtraction at $U = e^{t_{\max}}$ ($t_{\max}=21$, \texttt{tanh-sinh} quadrature at 75 decimal digits, cross-checked against \texttt{tanh-sinh} at 82 digits, $t_{\max}=22$ and \texttt{gauss-legendre} at 68 digits, $t_{\max}=20$). Replacing heuristic $O(U^{-4})$ tail estimates with the exact Frobenius modulus-sum bound on $\int_U^\infty$ yields a certified $O(U^{-4})$ remainder bound $\le 9.95\times 10^{-39}$, and taking the maximum of quadrature sensitivity and analytical tail gives estimated coefficient uncertainty $B_{\mathrm{unc}} \le 3.02\times 10^{-37}$ across all 16 pairs (maximum $3.014\times 10^{-37}$ at $g=0.5, \sigma=1$). Table~\ref{tab:coeffs} summarizes the resulting coefficients, plotted across the grid in Figure~\ref{fig:coeffs}.
+We compare the expansion with the spectrum at $g=0.5,1,1.5,2,2.5,3,4,5$ in both parities. The calculation of $B_\sigma$ uses \eqref{eq:I_sigma} and is independent of the eigenvalues. In $u=e^t$, tanh--sinh quadrature at 75 decimal digits is truncated at $t=21$ and supplemented by the integrated leading tail. The bound on the omitted tail contributes at most $9.95\times10^{-39}$ to $B_\sigma$. The larger of this bound and the change on varying quadrature rule, cutoff and precision gives an estimated uncertainty below $3.02\times10^{-37}$ on this grid. Table~\ref{tab:coeffs} and Figure~\ref{fig:coeffs} show the resulting coefficients.
 
 \begin{table}[!htbp]
 \centering
@@ -480,7 +493,7 @@ propagating itemized uncertainties from $p$, $p_0$, $A$, $B_\sigma$, and exact d
 
 \begin{table}[!htbp]
 \centering
-\caption{Relative momentum errors $|p - p^{\mathrm{approx}}|/p$ for successive threshold approximations: leading $p_0$, $+A p_0^2 L_0$, $+B_\sigma p_0^2$, and $+2A^2 p_0^4 L_0^2$ (evaluated at 120-digit precision from the raw eigenvalue data).}\label{tab:errors}
+\caption{Relative momentum errors $|p - p^{\mathrm{approx}}|/p$ for successive threshold approximations: leading $p_0$, $+A p_0^2 L_0$, $+B_\sigma p_0^2$, and $+2A^2 p_0^4 L_0^2$ The approximants have the form $p^{\mathrm{approx}}=p_0\exp(S)$ with successive truncations $S$ of \eqref{eq:T3}, evaluated at 120-digit precision from the raw eigenvalue data.}\label{tab:errors}
 \resizebox{\linewidth}{!}{\begin{tabular}{ccccccc}
 \toprule
 $g$ & $\sigma, n$ & $p_0$ & Leading & $+A$ & $+A+B_\sigma$ & $+A+B_\sigma+2A^2$ \\
@@ -497,20 +510,9 @@ $g$ & $\sigma, n$ & $p_0$ & Leading & $+A$ & $+A+B_\sigma$ & $+A+B_\sigma+2A^2$ 
 \end{tabular}}
 \end{table}
 
-Figure~\ref{fig:matching} shows the two matching regions. Figures~\ref{fig:errors}--\ref{fig:remainder} follow the residuals along the geometric sequence. Figure~\ref{fig:nearcrit} compares the coefficient limits with quadrature on $10^{-5}\le s\le0.2$.
+Figures~\ref{fig:errors}--\ref{fig:remainder} follow the residuals along the geometric sequence. Figure~\ref{fig:nearcrit} compares the coefficient limits with quadrature on $10^{-5}\le s\le0.2$.
 
-\begin{figure}[!htbp]\centering
-\begin{tikzpicture}[>=Latex, font=\small,
-   every node/.style={align=center},
-   part/.style={draw=black!45,fill=black!2,rounded corners=2pt,minimum height=20mm,inner sep=4mm}]
- \node[part,text width=36mm] (inner) at (0,0) {\textbf{Inner region}\\[1mm]$u=\ord(1)$\\Zero-energy\\hypergeometric basis};
- \node[part,text width=36mm] (match) at (5.0,0) {\textbf{Overlap}\\[1mm]$U=p^{-1/2}$\\Degree-$4$ $C^1$ matching\\$\det(\bm y_I,\bm y_O)=0$};
- \node[part,text width=36mm] (outer) at (10.0,0) {\textbf{Outer region}\\[1mm]$z=pu$\\Decaying Bessel--Jost\\Volterra solution};
- \draw[->,line width=.6pt] (inner) -- (match);
- \draw[->,line width=.6pt] (outer) -- (match);
-\end{tikzpicture}
-\caption{Qualitative inner--outer matching geometry at $U = p^{-1/2}$ ($z_m = p^{1/2}$).}\label{fig:matching}
-\end{figure}
+
 
 \begin{figure}[!htbp]\centering
 \includegraphics[width=0.92\linewidth,height=0.38\textheight,keepaspectratio]{figures/figure2.pdf}
@@ -567,7 +569,7 @@ To extract explicit inner and outer channel polynomials with weighted $C^1$ tail
 \section{Numerical protocol and uncertainty propagation}\label{app:numerics}
 %======================================================================
 
-Two primary root-finding algorithms solve \eqref{eq:sch} directly in arbitrary-precision \texttt{mpmath} arithmetic:
+The coefficient quadrature was repeated with tanh--sinh quadrature at 82 digits and $t_{\max}=22$, and with Gauss--Legendre quadrature at 68 digits and $t_{\max}=20$. Two primary root-finding algorithms solve \eqref{eq:sch} directly in arbitrary-precision \texttt{mpmath} arithmetic:
 \begin{enumerate}
  \item \emph{Liouville--Pr\"ufer method.} Setting $u = \sinh t$ and $\phi(\sinh t) = \sqrt{\cosh t}\,v(t)$ maps \eqref{eq:sch} exactly to $v'' + Q(t,p)v = 0$ with $Q(t,p) = s^2 + \frac{3}{4}\sech^2 t - p^2\cosh^2 t$, integrated by Bulirsch--Stoer--Gragg extrapolation using the Pr\"ufer angle $\vartheta' = s + \frac{Q-s^2}{s}\sin^2\vartheta$ matched at $t_m$ against the decaying Bessel logarithmic derivative at $z = Y$.
  \item \emph{Logarithmic Wronskian method.} Setting $x = \log(1+u)$ solves $\phi_{xx} - \phi_x + e^{2x}[g/(1+(e^x-1)^2)-p^2]\phi = 0$ independently from $x=0$ and from $x_b = \log(1+Y/p)$ to $x_m$, selecting roots via the normalized Wronskian and exact Sturm node count.

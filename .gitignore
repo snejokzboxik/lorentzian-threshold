@@ -23,3 +23,21 @@ build/
 *.key
 .DS_Store
 Thumbs.db
+
+# Additional LaTeX and local computation intermediates
+*.lof
+*.lot
+*.dvi
+*.xdv
+*.synctex
+*.run.xml
+*.bcf
+*.vrb
+*.bak
+*.tmp
+.ipynb_checkpoints/
+.mypy_cache/
+.ruff_cache/
+
+# Compiled authoring filename; canonical deliverable is manuscript.pdf
+manuscript/iopjournal-template.pdf

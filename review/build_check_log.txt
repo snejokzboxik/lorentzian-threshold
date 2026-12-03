@@ -1,0 +1,5 @@
+Built with MiKTeX 25.12 Portable, pdfTeX 1.40.28.
+Main commands: pdflatex, bibtex, pdflatex, pdflatex.
+Supplement commands: pdflatex twice.
+Original data, proof_src and reference byte comparison with main passed.
+Standalone final archive build PASS, 16 pages, no unresolved references or overfull boxes.
