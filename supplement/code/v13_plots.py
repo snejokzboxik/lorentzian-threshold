@@ -205,7 +205,7 @@ def plot_Q_convergence(rows, fig_dir: Path, stems=("fig_v13_Q_convergence", "fig
     for ax in axes:
         ax.set_xlabel(r"$1 / |\log p_{n,\sigma}^{(0)}|$")
         ax.grid(True, alpha=0.25, lw=0.6)
-        ax.set_xlim(0.0, 0.30)
+        ax.set_xlim(left=0.0)
     # Use full data extent with clean margin so no threshold point is silently clipped
     if y0_all:
         axes[0].set_ylim(min(y0_all) - 0.05, max(y0_all) + 0.05)
@@ -244,7 +244,7 @@ def plot_remainder_log(rows, fig_dir: Path, stems=("fig_v13_remainder_log", "fig
                 axes[0].loglog([v["p0"] for v in cu], [v["abs_R0_after_C"] for v in cu], ls="none", marker="^", ms=6.5, mfc="none", mec="red", mew=1.3, label=lbl_u)
                 axes[1].loglog([v["p"] for v in cu], [v["abs_Rp"] for v in cu], ls="none", marker="^", ms=6.5, mfc="none", mec="red", mew=1.3)
 
-    ref_p = [1e-16, 1e-1]
+    ref_p = [10 ** (-17 + i / 8) for i in range(129)]
     ref_y = [0.05 * (x ** 4) * abs(mp.log(x)) for x in ref_p]
     for ax in axes:
         ax.loglog(ref_p, [float(y) for y in ref_y], color="black", lw=1.0, ls="-.", label=r"$0.05\, p^4 |\log p|$")

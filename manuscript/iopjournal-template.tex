@@ -13,7 +13,8 @@
 \IfFileExists{placeins.sty}{\usepackage[section]{placeins}}{}
 \usepackage{ragged2e}
 \usepackage{graphicx}
-\usepackage{tikz}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.17}
 \usetikzlibrary{arrows.meta,positioning}
 \hypersetup{hidelinks,hypertexnames=false,pdftitle={Fourth-order logarithmic threshold quantization in a Lorentzian well},pdfauthor={Yaroslav Belov}}
 \setlength{\headheight}{15pt}
@@ -77,7 +78,7 @@
 \keywords{Lorentzian potential well, inverse-square tail, threshold spectrum, asymptotic matching, two-photon Rabi model, Jost solutions}
 
 \begin{abstract}
-We study the bound-state threshold spectrum of the one-dimensional Schr\"odinger operator $H_g = -d^2/du^2 - g/(1+u^2)$ on $\mathbb{R}$ at fixed supercritical coupling $g > 1/4$ ($s = \sqrt{g - 1/4} > 0$), where even ($\sigma=0$) and odd ($\sigma=1$) eigenvalues $E_{n,\sigma} = -p_{n,\sigma}^2$ accumulate geometrically at zero energy. Starting from the known leading scale $p_0 = p_{n,\sigma}^{(0)}$, we perform a weighted $C^1$ Volterra--Frobenius matching of the zero-energy hypergeometric inner solution and the Bessel--Jost outer solution up to total degree four in the overlap region $U = p^{-1/2}$. We prove that every $p^4 \log^2 p$ contribution cancels identically in the exact implicit spectral phase, yielding $\log(p/p_0) = A(g)p^2\log p + B_\sigma(g)p^2 + \ord_{g,\sigma}(p^4(1+|\log p|))$, where $A(g) = g/[4s^2(1+s^2)]$ and $B_\sigma(g)$ admits an explicit analytical integral representation, evaluated numerically by quadrature. Passing explicitly to $p_0$ determines the leading fourth-order logarithmic coefficient $2A(g)^2$ in $\log(p/p_0) = A(g)p_0^2\log p_0 + B_\sigma(g)p_0^2 + 2A(g)^2 p_0^4\log^2 p_0 + \ord_{g,\sigma}(p_0^4(1+|\log p_0|))$ (with uncomputed linear $p_0^4\log p_0$ and $p_0^4$ terms inside the remainder), and induces a $5A(g)^2/2$ relative shift in the critical two-photon Rabi binding gap. Separately, we prove the near-critical limit $s \downarrow 0$ of the renormalized integral governing $B_\sigma$. High-precision multi-method numerical checks across $g\in[0.5,5]$ corroborate every proved scaling; full-text equation comparison with the contemporaneous Heun analysis of Shahverdyan and Ishkhanyan (2026) remains open due to unavailable publisher access.
+At the collapse point of the two-photon Rabi model, the binding gap is proportional to the bound-state momentum $p$ of a Lorentzian well. We determine how the shallow levels depart from their leading geometric sequence $p_0$ at fixed coupling $g>1/4$. Matching the zero-energy core solution to the decaying outer solution gives $\log(p/p_0)=A p^2\log p+B_\sigma p^2+O(p^4(1+|\log p|))$. The tail fixes $A$, while a convergent integral determines the parity shift $B_\sigma$. The quadratic logarithm cancels in the implicit phase and reappears with coefficient $2A^2$ in the expansion in $p_0$. We obtain the near-critical limits of the coefficients and compare the fixed-coupling expansion with numerical results for 101 shallow states.
 \end{abstract}
 \vspace{1ex}
 \justifying
@@ -92,9 +93,13 @@ The one-dimensional Schr\"odinger operator
 \end{equation}
 interpolates smoothly between an analytic core near the origin and the critical inverse-square tail $-g u^{-2}$ at spatial infinity. For supercritical coupling $g > 1/4$, the inverse-square tail generates an infinite geometric ladder of bound states accumulating at threshold, while the non-singular Lorentzian core selects a unique self-adjoint realization with no free renormalization parameter \cite{Case1950SingularPotentials,Kirsch1988CorrectionsClassical,Moritz2001ThresholdProperties,Moritz2001NearthresholdQuantization,Hassell2008EigenvaluesSchrdinger,Bouaziz2014SingularInversesquare,Teschl2014MathematicalMethods}.
 
-Physical motivation for \eqref{eq:H} arises directly in the quantum two-photon Rabi model at the spectral-collapse threshold. As shown by Lo \cite{Lo2020Demystifying}, at the critical atom--field coupling $\epsilon_c = \omega/2$ (with boson frequency $\omega$ and atomic transition frequency $\omega_0$), a unitary parity-preserving decoupling and coordinate elimination map the discrete Rabi bound states below the collapse edge $E_c = -\frac{1}{2}\hbar\omega$ onto the eigenvalue problem \eqref{eq:H} with effective coupling $g = (\omega_0/(2\omega))^2$ and linear energy parameter $E_{\mathrm{Rabi}} = -\hbar\omega(\frac{1}{2} + p)$ (so $\kappa^4 = p^2$ in \cite[Eq.~(23)]{Lo2020Demystifying}). Consequently, supercritical $g > 1/4$ corresponds to $|\omega_0| > \omega$, and high-precision threshold asymptotics of $p_{n,\sigma}$ translate directly into corrections to the surviving discrete Rabi spectrum near collapse. Separately, a smooth Lorentzian profile $-V_0/(1 + u^2)$ serves as a standard one-dimensional axial model for a focused Gaussian optical dipole trap \cite{Grimm2000OpticalDipole} when transverse confinement and radial coupling are neglected. Note, however, that typical neutral-atom traps (for example, $^{87}\mathrm{Rb}$ with waist-scale Rayleigh range $a = 3\,\mu\mathrm{m}$ and trap depth $V_0/k_B = 1\,\mathrm{mK}$, giving $g = 2ma^2 V_0/\hbar^2 \approx 3.2\times 10^6$) lie far above the coupling range $g \in [0.5, 5]$ tested numerically here, so our fixed-$g$ asymptotics are not numerically calibrated at $g \sim 10^6$.
+At spectral collapse, the two-photon Rabi Hamiltonian retains discrete levels below the edge $E_c=-\hbar\omega/2$. Their distance from the edge can be read directly from the spectrum of \eqref{eq:H}. In units of the boson energy $\hbar\omega$, set $\kappa^2=(E_c-E_{\rm R})/(\hbar\omega)$. At atom--field coupling $\epsilon_c=\omega/2$, elimination of one component and rescaling of the oscillator coordinate give $H_g\phi=-\kappa^4\phi$ with $g=(\omega_0/2\omega)^2$, where $\omega_0$ is the atomic transition frequency \cite[Eqs.~(21)--(23)]{Lo2020Demystifying}. Thus $p=\kappa^2$, and each correction to the shallow momenta changes the binding gap by the same relative amount.
 
-On the mathematical side, Moritz, Eltschka, and Friedrich \cite{Moritz2001ThresholdProperties,Moritz2001NearthresholdQuantization} analyzed threshold quantization and level densities for general inverse-square tails with short-range perturbations $-r^{-m}$ ($m > 2$). For the smooth Lorentzian well \eqref{eq:H}, Ishkhanyan \cite{Ishkhanyan2026ExactEvenodd} derived the exact leading threshold law $p_0 = p_{n,\sigma}^{(0)}$ together with the even--odd phase offsets and absolute Sturm node indexing, and Ishkhanyan and Apkarian \cite{Ishkhanyan2026SpectrumLorentzian} connected this geometric tower to deep and intermediate scales, while Ishkhanyan \cite{Ishkhanyan2026NearcriticalEmergence} analyzed the distinct near-critical emergence $g \downarrow 1/4$ of the lowest odd state $n=0$. Contemporaneously, Shahverdyan and Ishkhanyan \cite{Shahverdyan2026HeunQuantization} developed a Heun-to-Jost quantization formalism reporting finite-width corrections beyond the inverse-square tail. While our leading law \eqref{eq:p0} builds directly on \cite{Ishkhanyan2026ExactEvenodd}, we did not have access to the full text of \cite{Shahverdyan2026HeunQuantization} to compare its subleading equations against our coefficients $A(g)$, $B_\sigma(g)$, and $2A(g)^2$; hence the present work resolves the rigorous fixed-$g$ subleading and fourth-order $\log^2 p_0$ structure within the weighted Frobenius--Volterra framework while leaving equation-by-equation priority relative to \cite{Shahverdyan2026HeunQuantization} open.
+Figure~\ref{fig:potential} shows the regular core and the tail responsible for the geometric accumulation. The same profile describes the on-axis intensity of a focused Gaussian beam and hence the axial potential in a one-dimensional optical dipole trap model \cite{Grimm2000OpticalDipole}. This approximation neglects transverse motion. Its coupling depends on the trap depth and Rayleigh range, and can greatly exceed the numerical range studied here.
+
+\input{figures/potential}
+
+Threshold quantization for inverse-square tails with shorter-range perturbations was studied in \cite{Moritz2001ThresholdProperties,Moritz2001NearthresholdQuantization}. For the Lorentzian well, the leading scale and its absolute parity offsets are known \cite{Ishkhanyan2026ExactEvenodd}. Related work treats the crossover to deeper levels \cite{Ishkhanyan2026SpectrumLorentzian}, the onset of the lowest odd state \cite{Ishkhanyan2026NearcriticalEmergence} and finite-width corrections in a Heun--Jost formulation \cite{Shahverdyan2026HeunQuantization}. Here we ask which part of the first correction depends on parity, and whether the logarithm squared in the explicit spectrum is already present in the implicit quantization condition. Answering the second question requires control of both the wave function and its derivative to an error smaller than $p^4\log^2p$.
 
 %======================================================================
 \section{Problem setting and leading threshold spectrum}\label{sec:model}
@@ -117,7 +122,7 @@ At $p = 0$, the exact solutions normalized by \eqref{eq:ic} are Gauss hypergeome
  \mathfrak{a}_\sigma := \frac{\sigma - \frac{1}{2} + \ii s}{2}, \quad
  \mathfrak{b}_\sigma := \frac{\sigma - \frac{1}{2} - \ii s}{2}.
 \end{equation}
-Notice we denote the hypergeometric parameters by $\mathfrak{a}_\sigma, \mathfrak{b}_\sigma$ and zero-energy operator by $\LL_0 := \partial_u^2 + \frac{g}{1+u^2}$ to distinguish them from the recursion coefficients $a_\tau, b_\tau$ and logarithm $L_0$ below. As $u \to +\infty$, standard linear connection formulas yield $\phi_{0,\sigma}(u) = \Ai_{\sigma,-}(s) u^{\alpha_-} + \Ai_{\sigma,+}(s) u^{\alpha_+} + \ord_{g,\sigma}(u^{-3/2})$, with
+Write $\LL_0=\partial_u^2+g/(1+u^2)$. As $u \to +\infty$, standard linear connection formulas yield $\phi_{0,\sigma}(u) = \Ai_{\sigma,-}(s) u^{\alpha_-} + \Ai_{\sigma,+}(s) u^{\alpha_+} + \ord_{g,\sigma}(u^{-3/2})$, with
 \begin{equation}\label{eq:Asigma}
  \Ai_{\sigma,\tau}(s) = \frac{\Gamma(\sigma + \tfrac{1}{2})\,\Gamma(\tau\ii s)}
  {\Gamma\!\left(\frac{\sigma - 1/2 + \tau\ii s}{2}\right)\Gamma\!\left(\frac{\sigma + 3/2 + \tau\ii s}{2}\right)},
@@ -168,7 +173,7 @@ Fix $g > 1/4$ ($s = \sqrt{g-1/4} > 0$) and $\sigma \in \{0,1\}$. Along the exact
 Theorem~\ref{thm:main} determines $C(g) = 2A(g)^2$, the leading fourth-order logarithmic coefficient in the explicit threshold expansion \eqref{eq:T3}; the linear $p_0^4 L_0$ and constant $p_0^4$ coefficients receive additional uncomputed contributions from degree-four matching tails and remain inside $\ord_{g,\sigma}(p_0^4(1+|L_0|))$.
 \end{remark}
 
-By the exact coordinate-momentum mapping established in \cite{Lo2020Demystifying}, Theorem~\ref{thm:main} yields an immediate corollary for the discrete eigenstates of the critical two-photon Rabi Hamiltonian $H_{\mathrm{R}} = \omega_0 S_z + \omega a^\dagger a + 2\epsilon_c(a^{\dagger 2}+a^2)S_x$ ($\hbar=1$, $\epsilon_c = \omega/2$, spin-$\frac{1}{2}$ operators $S_x, S_z$). In physical frequency units, \cite[Eqs.~(21)--(23)]{Lo2020Demystifying} yield $g = (\omega_0/(2\omega))^2$ and $E_{\mathrm{R}} = -\hbar\omega(\frac{1}{2} + p)$, where the two-fold spin degeneracy persists for each parity sector $\sigma \in \{0,1\}$. Defining the binding gap below collapse $\Delta E_{n,\sigma} := -(E_{\mathrm{R},n,\sigma} + \frac{1}{2}\hbar\omega) = \hbar\omega\, p_{n,\sigma}$ and $\Delta E_{n,\sigma}^{(0)} := \hbar\omega\, p_0$, expanding $\exp\bigl(A p_0^2 L_0 + B_\sigma p_0^2 + 2A^2 p_0^4 L_0^2 + \ord(p_0^4(1+|L_0|))\bigr)$ gives:
+For the Rabi gap define $\Delta E=E_c-E_{\rm R}=\hbar\omega p$ and $\Delta E^{(0)}=\hbar\omega p_0$. If $\delta=\log(p/p_0)$, the quadratic logarithm in $e^{k\delta}$ has coefficient $(2k+k^2/2)A^2$. The choices $k=1$ and $k=2$ give the following energy corrections.
 
 \begin{corollary}[Critical two-photon Rabi binding gap]\label{cor:rabi}
 For fixed $|\omega_0| > \omega$ ($g = (\omega_0/(2\omega))^2 > 1/4$) and $n \to \infty$, the surviving discrete Rabi energies below $E_c = -\frac{1}{2}\hbar\omega$ satisfy
@@ -195,7 +200,7 @@ Consequently, as $s \downarrow 0$,
  &= -\frac{1}{4}\left[\log 2 - \frac{1}{2} - \frac{\gamma_E}{4} + (-1)^{\sigma+1}\frac{\pi}{8}\right],
 \end{aligned}
 \end{equation}
-where $\gamma_E$ denotes Euler’s constant. The limits of $s^2 B_\sigma$ are $+0.0859639543$ for $\sigma=0$ and $-0.1103855865$ for $\sigma=1$.
+where $\gamma_E$ denotes Euler's constant. The limits of $s^2 B_\sigma$ are $+0.0859639543$ for $\sigma=0$ and $-0.1103855865$ for $\sigma=1$.
 \end{proposition}
 
 %======================================================================
@@ -257,8 +262,7 @@ Notice that $\DD\bigl(\frac{1}{2}c_\tau^2 t^2 x^2 y^2\bigr) = c_\tau^2 t x^2 y^2
 \begin{table}[!htbp]
 \centering
 \caption{Monomial correspondence $x^j y^k = p^{2j} z^{2(k-j)}$ between inner ($\phi_{k,\sigma}$) and outer ($f_j$) expansions and normalized Cauchy-data magnitudes at $U = p^{-1/2}$, $z_m = p^{1/2}$.}\label{tab:M04}
-{\scriptsize
-\begin{tabular}{@{}cccc@{}}
+{\scriptsize\resizebox{\linewidth}{!}{\begin{tabular}{@{}cccc@{}}
 \toprule
 $(j,k)$ & Inner term ($p^{2k}\phi_{k,\sigma}/u^{\alpha_\tau}$) & Outer term ($p^{2j}f_j/z^{\alpha_\tau}$) & Scale at $U=p^{-1/2}$ \\
 \midrule
@@ -267,7 +271,7 @@ $(1,3),(3,1)$ & $p^6 u^4 P_{13,\tau}(\log u),\ p^2 u^{-4} P_{31,\tau}(\log u)$ &
 $(2,2)$ & $p^4 P_{22,\tau}(\log u)$ & $p^4 P_{22,\tau}(\log z)$ & $\frac{1}{2}c_\tau^2 p^4 t^2 + \ord(p^4(1+|L|))$ \\
 $(2,3),(3,2)$ & $p^6 u^2 P_{23,\tau}(\log u),\ p^4 u^{-2} P_{32,\tau}(\log u)$ & $p^4 z^2 P_{23,\tau}(\log z),\ p^6 z^{-2} P_{32,\tau}(\log z)$ & $\ord(p^5(1+|L|)^2)$ \\
 \bottomrule
-\end{tabular}}
+\end{tabular}}}
 \end{table}
 
 %======================================================================
@@ -351,7 +355,7 @@ Expanding $(1 + p^2 D_\tau^O)\exp(c_\tau p^2 L) = 1 + D_\tau^O xy + c_\tau L xy 
 \end{equation}
 with zero $p^4 L^2$ remainder, while linear $p^4 L$ terms (from $C_{22,1,\tau}^{(0)} L$ and degree-$4$ tails) remain inside $\bm\varepsilon_O$.
 
-At an exact eigenvalue $p$, the inner and outer solutions are linearly dependent (not identically equal, as their normalizations are independent), so the quantization condition is
+At an exact eigenvalue $p$, the inner and outer solutions are linearly dependent, so the quantization condition is
 \begin{equation}\label{eq:det_y}
  \det\bigl(\bm y_I(U,p),\, \bm y_O(U,p)\bigr) = 0.
 \end{equation}
@@ -366,7 +370,7 @@ By conjugation symmetry, $a_{I,+} = \overline{a_{I,-}}$ and $a_{O,-} = \overline
  \arg Z_0(p_0) &= \arg\bigl(\Ai_{\sigma,-}(s)\,\overline{\Gamma(\ii s)}\bigr) - s\log 2 + s\log p_0 \\
  &\equiv -\theta_\sigma(s) - s\log 2 + (\theta_\sigma(s) - \pi n + s\log 2) = -n\pi \pmod{2\pi}.
 \end{align*}
-Because $p/p_0 \to 1$ and $Z(p)/Z_0(p) \to 1$ as $n\to\infty$ \cite{Ishkhanyan2026ExactEvenodd}, for sufficiently large $n$ ($p \le p_g$) we have $|\arg Z(p) + n\pi| < \pi/2$, and $|\theta| \le \frac{\pi}{2}|\sin\theta|$ yields
+Choose the lift with $\arg Z_0(p_0)=-n\pi$ and the logarithm of $Z/Z_0$ near unity. Because $p/p_0 \to 1$ and $Z(p)/Z_0(p) \to 1$ as $n\to\infty$ \cite{Ishkhanyan2026ExactEvenodd}, for sufficiently large $n$ ($p \le p_g$) we have $|\arg Z(p) + n\pi| < \pi/2$, and $|\theta| \le \frac{\pi}{2}|\sin\theta|$ yields
 \[
  s\log\frac{p}{p_0} + \Im\log\frac{Z(p)}{Z_0(p)} = \arg Z(p) + n\pi = \ord_{g,\sigma}\!\big(p^4(1+|L|)\big).
 \]
@@ -444,11 +448,11 @@ Since $|\frac{\sin(s\log(v/u))}{s}| \le \log\frac{v}{u}$ for all $s > 0$, the in
 \section{Numerical verification}\label{sec:numerics}
 %======================================================================
 
-We test Theorem~\ref{thm:main} and Proposition~\ref{prop:nearcrit} on the coupling grid $g \in \{0.5, 1, 1.5, 2, 2.5, 3, 4, 5\}$ across both parities without fitting any parameter to the spectrum. First, $B_\sigma(g)$ is computed from \eqref{eq:B} and \eqref{eq:I_sigma} in logarithmic coordinate $u = e^t$ with an analytical $O(U^{-2})$ tail subtraction at $U = e^{t_{\max}}$ ($t_{\max}=21$, \texttt{tanh-sinh} quadrature at 75 decimal digits, cross-checked against \texttt{tanh-sinh} at 82 digits, $t_{\max}=22$ and \texttt{gauss-legendre} at 68 digits, $t_{\max}=20$). Replacing heuristic $O(U^{-4})$ tail estimates with the exact Frobenius modulus-sum bound on $\int_U^\infty$ yields a certified $O(U^{-4})$ remainder bound $\le 9.95\times 10^{-39}$, and taking the maximum of quadrature sensitivity and analytical tail gives total coefficient uncertainty $B_{\mathrm{unc}} \le 3.02\times 10^{-37}$ across all 16 pairs (maximum $3.014\times 10^{-37}$ at $g=0.5, \sigma=1$). Table~\ref{tab:coeffs} summarizes the resulting coefficients, plotted across the grid in Figure~\ref{fig:coeffs}.
+We test Theorem~\ref{thm:main} and Proposition~\ref{prop:nearcrit} on the coupling grid $g \in \{0.5, 1, 1.5, 2, 2.5, 3, 4, 5\}$ across both parities without fitting any parameter to the spectrum. First, $B_\sigma(g)$ is computed from \eqref{eq:B} and \eqref{eq:I_sigma} in logarithmic coordinate $u = e^t$ with an analytical $O(U^{-2})$ tail subtraction at $U = e^{t_{\max}}$ ($t_{\max}=21$, \texttt{tanh-sinh} quadrature at 75 decimal digits, cross-checked against \texttt{tanh-sinh} at 82 digits, $t_{\max}=22$ and \texttt{gauss-legendre} at 68 digits, $t_{\max}=20$). Replacing heuristic $O(U^{-4})$ tail estimates with the exact Frobenius modulus-sum bound on $\int_U^\infty$ yields a certified $O(U^{-4})$ remainder bound $\le 9.95\times 10^{-39}$, and taking the maximum of quadrature sensitivity and analytical tail gives estimated coefficient uncertainty $B_{\mathrm{unc}} \le 3.02\times 10^{-37}$ across all 16 pairs (maximum $3.014\times 10^{-37}$ at $g=0.5, \sigma=1$). Table~\ref{tab:coeffs} summarizes the resulting coefficients, plotted across the grid in Figure~\ref{fig:coeffs}.
 
 \begin{table}[!htbp]
 \centering
-\caption{Analytical threshold coefficients $A(g)$, $C(g) = 2A(g)^2$, and quadrature evaluations of $B_0(g), B_1(g)$ across the test grid ($t_{\max}=21$, 75-digit `tanh-sinh`). Every $B_\sigma(g)$ uncertainty is at most $3.02\times 10^{-37}$.}\label{tab:coeffs}
+\caption{Analytical threshold coefficients $A(g)$, $C(g) = 2A(g)^2$, and quadrature evaluations of $B_0(g), B_1(g)$ across the test grid ($t_{\max}=21$, 75-digit tanh--sinh quadrature). The largest estimated uncertainty in $B_\sigma$ is below $3.02\times 10^{-37}$.}\label{tab:coeffs}
 \begin{tabular}{ccccc}
 \toprule
 $g$ & $A(g)$ & $2A(g)^2$ & $B_0(g)$ & $B_1(g)$ \\
@@ -472,28 +476,28 @@ Combining the deduplicated baseline and deep-threshold datasets yields $123$ uni
  Q_p := \frac{R_p}{p^4 L^2}, \qquad Q_0 := \frac{R_0}{p_0^4 L_0^2}, \qquad
  T_0^{\mathrm{diag}} := \frac{R_0 - 2A(g)^2 p_0^4 L_0^2}{p_0^4(1 + |L_0|)},
 \end{equation}
-propagating itemized uncertainties from $p$, $p_0$, $A$, $B_\sigma$, and exact denominator derivatives in arbitrary-precision arithmetic. All $101/101$ threshold levels are resolved to $\le 5\%$ relative uncertainty on $R_0$ and $\le 0.5\%$ of $2A^2$ on both $Q_p$ and $Q_0$; for $T_0^{\mathrm{diag}}$, $100/101$ levels pass $\le 5\%$ relative uncertainty, while the deepest level $(g=0.5, \sigma=0, n=6)$ at $p_0 \approx 1.87\times 10^{-17}$ has $5.7\%$ relative uncertainty on the double-subtracted residual $T_0^{\mathrm{diag}}$ and is faithfully marked as unresolved in Figure~\ref{fig:remainder}. Table~\ref{tab:errors} illustrates the order-by-order reduction in relative momentum error $|p - p^{\mathrm{approx}}|/p$ across representative resolved levels.
+propagating itemized uncertainties from $p$, $p_0$, $A$, $B_\sigma$, and exact denominator derivatives in arbitrary-precision arithmetic. All $101/101$ threshold levels are resolved to $\le 5\%$ relative uncertainty on $R_0$ and $\le 0.5\%$ of $2A^2$ on both $Q_p$ and $Q_0$; for $T_0^{\mathrm{diag}}$, $100/101$ levels pass $\le 5\%$ relative uncertainty, while the deepest level $(g=0.5, \sigma=0, n=6)$ at $p_0 \approx 1.87\times 10^{-17}$ has $5.7\%$ relative uncertainty on the double-subtracted residual $T_0^{\mathrm{diag}}$ and is marked as unresolved in Figure~\ref{fig:remainder}. Table~\ref{tab:errors} illustrates the order-by-order reduction in relative momentum error $|p - p^{\mathrm{approx}}|/p$ across representative resolved levels.
 
 \begin{table}[!htbp]
 \centering
 \caption{Relative momentum errors $|p - p^{\mathrm{approx}}|/p$ for successive threshold approximations: leading $p_0$, $+A p_0^2 L_0$, $+B_\sigma p_0^2$, and $+2A^2 p_0^4 L_0^2$ (evaluated at 120-digit precision from the raw eigenvalue data).}\label{tab:errors}
-\begin{tabular}{ccccccc}
+\resizebox{\linewidth}{!}{\begin{tabular}{ccccccc}
 \toprule
 $g$ & $\sigma, n$ & $p_0$ & Leading & $+A$ & $+A+B_\sigma$ & $+A+B_\sigma+2A^2$ \\
 \midrule
 0.5 & $0, 5$ & $1.000\times 10^{-14}$ & $1.301\times 10^{-27}$ & $1.083\times 10^{-29}$ & $3.312\times 10^{-54}$ & $1.476\times 10^{-56}$ \\
 0.5 & $1, 5$ & $1.904\times 10^{-16}$ & $5.469\times 10^{-31}$ & $2.207\times 10^{-32}$ & $5.871\times 10^{-61}$ & $3.630\times 10^{-62}$ \\
-1.0 & $0, 2$ & $5.337\times 10^{-4}$  & $4.732\times 10^{-7}$  & $6.439\times 10^{-8}$  & $4.129\times 10^{-13}$ & $7.868\times 10^{-14}$ \\
+1.0 & $0, 2$ & $5.337\times 10^{-4}$ & $4.732\times 10^{-7}$ & $6.439\times 10^{-8}$ & $4.129\times 10^{-13}$ & $7.868\times 10^{-14}$ \\
 1.0 & $0, 7$ & $7.080\times 10^{-12}$ & $2.565\times 10^{-22}$ & $1.133\times 10^{-23}$ & $1.281\times 10^{-43}$ & $7.883\times 10^{-45}$ \\
 1.0 & $1, 7$ & $9.917\times 10^{-13}$ & $5.478\times 10^{-24}$ & $2.995\times 10^{-25}$ & $5.852\times 10^{-47}$ & $4.900\times 10^{-48}$ \\
-2.5 & $0, 8$ & $7.844\times 10^{-8}$  & $9.586\times 10^{-15}$ & $9.834\times 10^{-16}$ & $1.759\times 10^{-28}$ & $2.789\times 10^{-29}$ \\
-5.0 & $0, 8$ & $2.330\times 10^{-5}$  & $3.205\times 10^{-10}$ & $5.544\times 10^{-11}$ & $1.925\times 10^{-19}$ & $5.195\times 10^{-20}$ \\
-5.0 & $1, 8$ & $1.132\times 10^{-5}$  & $7.996\times 10^{-11}$ & $1.313\times 10^{-11}$ & $1.202\times 10^{-20}$ & $3.088\times 10^{-21}$ \\
+2.5 & $0, 8$ & $7.844\times 10^{-8}$ & $9.586\times 10^{-15}$ & $9.834\times 10^{-16}$ & $1.759\times 10^{-28}$ & $2.789\times 10^{-29}$ \\
+5.0 & $0, 8$ & $2.330\times 10^{-5}$ & $3.205\times 10^{-10}$ & $5.544\times 10^{-11}$ & $1.925\times 10^{-19}$ & $5.195\times 10^{-20}$ \\
+5.0 & $1, 8$ & $1.132\times 10^{-5}$ & $7.996\times 10^{-11}$ & $1.313\times 10^{-11}$ & $1.202\times 10^{-20}$ & $3.088\times 10^{-21}$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
-Figures~\ref{fig:matching}--\ref{fig:nearcrit} summarize the asymptotic matching geometry, analytical coefficients, fourth-order convergence $Q_0/(2A^2) \to 1$ and $Q_p/(2A^2) \to 0$, remainder decay $\ord(p_0^4|\log p_0|)$, and near-critical limit \eqref{eq:I_limit}--\eqref{eq:AB_nearcrit} across $s \in [10^{-5}, 0.2]$ (quadrature uncertainty $\le 5.4\times 10^{-27}$, empirically exhibiting $\ord(s^2)$ approach to the limit, though that $\ord(s^2)$ rate is numerical only and does not follow from dominated convergence alone).
+Figure~\ref{fig:matching} shows the two matching regions. Figures~\ref{fig:errors}--\ref{fig:remainder} follow the residuals along the geometric sequence. Figure~\ref{fig:nearcrit} compares the coefficient limits with quadrature on $10^{-5}\le s\le0.2$.
 
 \begin{figure}[!htbp]\centering
 \begin{tikzpicture}[>=Latex, font=\small,
@@ -515,7 +519,7 @@ Figures~\ref{fig:matching}--\ref{fig:nearcrit} summarize the asymptotic matching
 
 \begin{figure}[!htbp]\centering
 \includegraphics[width=0.92\linewidth,height=0.38\textheight,keepaspectratio]{figures/figure3.pdf}
-\caption{Successive relative threshold remainder magnitudes versus node index $n$ at $g=0.5$ and $g=2.5$ for both parities.}\label{fig:errors}
+\caption{Absolute logarithmic residuals versus node index $n$ at $g=0.5$ and $g=2.5$ for even states. Dashed curves give the two smallest residuals for odd states.}\label{fig:errors}
 \end{figure}
 
 \begin{figure}[!htbp]\centering
@@ -537,15 +541,15 @@ Figures~\ref{fig:matching}--\ref{fig:nearcrit} summarize the asymptotic matching
 \section{Discussion}\label{sec:discussion}
 %======================================================================
 
-The structure of Theorem~\ref{thm:main} cleanly separates universal tail mechanics from short-range parity physics. At order $p^2\log p$, the universal coefficient $A(g)$ is governed entirely by the resonant $(1,1)$ matching between the first spatial correction $g u^{-4}$ of the Lorentzian tail and the finite binding energy $-p^2$. At order $p^2$, the regular central core enters through $\mathcal{I}_\sigma(g)$ and selects the parity-dependent shift $B_\sigma(g)$, whose signature difference $B_1 - B_0$ reflects the different zero-energy node structures near $u=0$. Passing to fourth order reveals why implicit and explicit parametrizations behave differently: in the implicit coordinate $p$, the quadratic logarithm $\frac{1}{2}c_\tau^2 p^4 L^2$ generated by degree-$(2,2)$ two-scale resonance factors symmetrically across both inner and outer channels via $\exp(c_+ p^2 L)$ and cancels identically in $\arg Z(p)$, leaving $R_p = \ord_{g,\sigma}(p^4(1+|L|))$. Re-expanding the $p^2 L$ term in terms of $p_0$ then generates the exact positive shift $+2A(g)^2 p_0^4 L_0^2$.
+The first correction samples the $g u^{-4}$ term of the potential through the resonance at $(j,k)=(1,1)$. Both parity sectors therefore have the same $A$. The finite part of the zero-energy norm samples the core and distinguishes the two values of $B_\sigma$. In the numerical grid their difference is largest at the weakest coupling (Table~\ref{tab:coeffs}).
 
-In the critical two-photon Rabi model \cite{Lo2020Demystifying}, because the physical binding gap $\Delta E_{n,\sigma} = \hbar\omega\, p_{n,\sigma}$ is linear in $p$ rather than quadratic, the fourth-order logarithmic enhancement enters with relative coefficient $\frac{5}{2}A(g)^2$ rather than $6A(g)^2$. In the near-critical regime $g \downarrow 1/4$ ($s \downarrow 0$), $A(g) \sim (16s^2)^{-1}$ and $B_\sigma(g) = \ord(s^{-2})$ with explicit non-zero leading coefficient (Proposition~\ref{prop:nearcrit}), while uniform validity of Theorem~\ref{thm:main} across $s \downarrow 0$ remains an open analytical problem because of $s^{-1}$ prefactors in both the Volterra contraction and matching-matrix inverse.
+As $g\downarrow1/4$ the two overlap exponents coalesce. The inverse matching matrix then grows as $1/s$. The finite limits of $s^2 B_\sigma$ describe the coefficients on approach to this point, while a simultaneous limit in $n$ and $g$ requires new spectral estimates.
 
 %======================================================================
 \section{Conclusion}\label{sec:conclusion}
 %======================================================================
 
-For the fixed-$g > 1/4$ one-dimensional Lorentzian well, we have proved that the exact implicit threshold quantization condition cancels all $p^4\log^2 p$ terms ($R_p = \ord_{g,\sigma}(p^4(1+|L|))$), establishing the parity-resolved explicit asymptotic expansion through $2A(g)^2 p_0^4 \log^2 p_0$ with remainder $\ord_{g,\sigma}(p_0^4(1+|L_0|))$ and explicit integral representation for $B_\sigma(g)$. Independently, we proved the near-critical $s \downarrow 0$ limit of the renormalized integral and derived its consequence for $s^2 B_\sigma$, together with the $\frac{5}{2}A(g)^2$ correction for the critical two-photon Rabi collapse spectrum. Extending these one-dimensional fixed-$g$ bounds uniformly to $s \downarrow 0$, computing the remaining linear $p_0^4\log p_0$ and $p_0^4$ terms, and comparing against full-text Heun formulas remain open directions for future work.
+For each fixed supercritical coupling, the implicit phase determines the shallow levels up to $O(p^4(1+|\log p|))$. Its re-expansion about the geometric sequence fixes the quadratic logarithm in the momentum and in the binding gap below Rabi collapse. Determining the coefficient of the remaining single logarithm requires the next finite parts of the matching calculation.
 
 \appendix
 

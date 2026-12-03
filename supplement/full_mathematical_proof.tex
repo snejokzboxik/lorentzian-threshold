@@ -2,7 +2,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb}
-\usepackage{booktabs}
+\usepackage{booktabs,graphicx,lmodern}
 \usepackage[margin=22mm]{geometry}
 \usepackage[colorlinks=true,allcolors=blue]{hyperref}
 
@@ -38,7 +38,7 @@ We derive the threshold expansion for each parity at fixed $g>1/4$. Weighted bou
 \bigskip
 
 %======================================================================
-\section{Setting, Conventions, and Target Spectral Theorems}\label{sec:setting}
+\section{Setting and threshold expansions}\label{sec:setting}
 %======================================================================
 
 For fixed $g > 1/4$, put $s := \sqrt{g - 1/4} > 0$, $\tau \in \{-,+\}$, $q_\tau := \tau\ii s$ (writing $q = q_\tau$ inside single-channel identities), and $\alpha_\tau := \frac{1}{2} + q_\tau = \frac{1}{2} + \tau\ii s$. An $L^2(\mathbb{R})$ bound state of parity $\sigma \in \{0,1\}$ ($\sigma = 0$ even, $\sigma = 1$ odd) with energy $E = -p^2 < 0$ ($p > 0$) satisfies
@@ -80,7 +80,7 @@ where $\mathcal{I}_\sigma(g)$ is the renormalized zero-energy integral of Sectio
 
 All constants $C_g, C_{g,\sigma}$ below may depend on $g > 1/4$ and $\sigma \in \{0,1\}$ but are uniform in $p \in (0, p_g]$ for a single fixed threshold $p_g \in (0, \tfrac{1}{4}]$ chosen sufficiently small so that all contraction, matrix-inversion, and phase-localization inequalities hold simultaneously. Note that $p \le \frac{1}{4}$ ensures the matching point $U := p^{-1/2} \ge 2$ and $z_m := pU = \sqrt{p} \le \frac{1}{2}$.
 
-\begin{theorem}[Target Spectral Theorems T1--T4]\label{thm:main}
+\begin{theorem}[Threshold expansions]\label{thm:main}
 Fix $g > 1/4$ and $\sigma \in \{0,1\}$. On the exact eigenvalues $p = p_{n,\sigma}$ ($n \to \infty$):
 \begin{enumerate}
  \item[\textbf{(T1)}] Preliminary fourth-order bound: $R_p = \ord_{g,\sigma}\!\big(p^4(1+|L|)^2\big)$ and $R_0 = \ord_{g,\sigma}\!\big(p_0^4(1+|L_0|)^2\big)$.
@@ -317,7 +317,7 @@ Finally, substituting $f = F^{[3]} + \RR_O$ into $f = f_0 + (p^2 T_1 - p^4 T_2 +
 \end{proof}
 
 %======================================================================
-\section{Rigorous Finite Expansions and Tail Bounds (Proof of M06 \& M04)}\label{sec:expansions}
+\section{Rigorous Finite Expansions and Tail Bounds }\label{sec:expansions}
 %======================================================================
 
 \subsection{Explicit antiderivative mechanism and homogeneous absorption}
@@ -371,7 +371,7 @@ Table~\ref{tab:M04} summarizes the degree correspondence $x^j y^k = u^{-2j}(p^2 
 \begin{table}[htbp]
 \centering
 \caption{Monomial correspondence $x^j y^k = p^{2j} z^{2(k-j)}$ across inner ($\phi_{k,\sigma}$) and outer ($f_j$) expansions and normalized Cauchy-vector orders at $U = p^{-1/2}, z_m = p^{1/2}$.}\label{tab:M04}
-\begin{tabular}{@{}cccc@{}}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}cccc@{}}
 \toprule
 $(j,k)$ & Inner term (in $p^{2k}\phi_{k,\sigma}/u^{\alpha_\tau}$) & Outer term (in $p^{2j} f_j / z^{\alpha_\tau}$) & Size at $U = p^{-1/2}, z_m = p^{1/2}$ \\
 \midrule
@@ -383,7 +383,7 @@ $(2,2)$ & $p^4 P_{22,\tau}(\log u)$ & $p^4 P_{22,\tau}(\log z)$ & $\frac{1}{2}c_
 $(2,3)$ & $p^6 u^2 P_{23,\tau}(\log u)$ & $p^4 z^2 P_{23,\tau}(\log z)$ & $\ord(p^5(1+|L|)^2)$ \\
 $(3,2)$ & $p^4 u^{-2} P_{32,\tau}(\log u)$ & $p^6 z^{-2} P_{32,\tau}(\log z)$ & $\ord(p^5(1+|L|)^2)$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{lemma}[{Explicit channel decomposition of $\phi_{0,\sigma},\dots,\phi_{3,\sigma}$ on $[2,U]$}]\label{lem:inner_explicit}
@@ -432,13 +432,13 @@ On $z \in (0, 1/2]$, using \eqref{eq:GO_FO} and splitting $\int_z^\infty = \int_
  Every $\int_{1/2}^\infty$ integral converges absolutely (since $|Q_j(t)| \le C_g t^{-4} e^{-t}$ on $[1/2,\infty)$) and defines exact homogeneous constants multiplying $F_\tau^O(z)$.
  \item Evaluating $\int_{1/2}^z$ via \eqref{eq:antideriv} for $Q_1(t) = g t^{-4} f_0(t)$:
  \begin{align*}
-  f_1(z) &= \sum_{\tau=\pm} C_\tau z^{\alpha_\tau}\Bigl[a_\tau z^{-2} + \bigl(c_\tau\log z + D_\tau^O\bigr) + \bigl(\alpha_{12,\tau}\log z + \beta_{12,\tau}^O + b_\tau D_\tau^O\bigr)z^2\Bigr] \\
+  f_1(z) &= \sum_{\tau=\pm} C_\tau z^{\alpha_\tau}\Bigl[a_\tau z^{-2} + \bigl(c_\tau\log z + D_\tau^O\bigr) + \bigl(\alpha_{12,\tau}\log z + \beta_{12,\tau} + b_\tau D_\tau^O\bigr)z^2\Bigr] \\
   &\quad + \ord_{\mathrm{pt}}\bigl(z^{1/2 + 4}(1+|\log z|)\bigr),
  \end{align*}
  where the $(1,1)$ coefficient $\frac{g(b_\tau + b_{-\tau})}{2q_\tau} = \frac{g b_\tau + a_\tau}{2q_\tau} = c_\tau$ arises from $t^{-1}$ in $F_{-\tau}^O(t) \cdot g t^{-4} F_\tau^O(t)$.
  \item Evaluating \eqref{eq:fj_split} for $Q_2(t) = g t^{-4} f_1(t) - g t^{-6} f_0(t)$:
  \begin{align*}
-  f_2(z) &= \sum_{\tau=\pm} C_\tau z^{\alpha_\tau}\Bigl[d_\tau z^{-4} + \bigl(\alpha_{21,\tau}\log z + \beta_{21,\tau}^O + a_\tau D_\tau^O\bigr)z^{-2} \\
+  f_2(z) &= \sum_{\tau=\pm} C_\tau z^{\alpha_\tau}\Bigl[d_\tau z^{-4} + \bigl(\alpha_{21,\tau}\log z + \beta_{21,\tau} + a_\tau D_\tau^O\bigr)z^{-2} \\
   &\quad + \tfrac{1}{2}c_\tau^2\log^2 z + \bigl(C_{22,1,\tau}^{(0)} + c_\tau D_\tau^O\bigr)\log z + D_{2,\tau}^O\Bigr] + \ord_{\mathrm{pt}}\bigl(z^{1/2 + 2}(1+|\log z|)^2\bigr).
  \end{align*}
  Here the $t^{-1}\log t$ term inside $\frac{1}{2q_\tau}\int_{1/2}^z F_{-\tau}^O(t) g t^{-4} f_1(t)\,dt$ combines $1\cdot g\alpha_{12,\tau}$ and $b_{-\tau}\cdot g c_\tau = a_\tau c_\tau = \alpha_{21,\tau}$ identically into $\frac{g\alpha_{12,\tau}+\alpha_{21,\tau}}{4q_\tau}\log^2 z = \frac{1}{2}c_\tau^2\log^2 z$, while the off-diagonal $t^{-1-2q_\tau}\log t$ integrates to at most linear $\log z$.
@@ -461,8 +461,7 @@ Direct term-by-term insertion of the convergent Bessel series $F_\tau^O(t) = t^{
 Define the normalized inner and outer Cauchy vectors at $U = p^{-1/2}$ ($z_m = pU = p^{1/2}$):
 \begin{equation}\label{eq:yI_yO}
  \bm y_I(U,p) := U^{-1/2}\begin{pmatrix}\phi_\sigma(U,p)\\ U\partial_u\phi_\sigma(U,p)\end{pmatrix}, \qquad
- \bm y_O(U,p) := U^{-1/2}\begin{pmatrix}p^{-1/2}f(pU,p)\\ U p^{1/2} f_z(pU,p)\end{pmatrix}
- = z_m^{-1/2}\begin{pmatrix}f(z_m,p)\\ z_m f_z(z_m,p)\end{pmatrix}.
+ \bm y_O(U,p) := z_m^{-1/2}\begin{pmatrix}f(z_m,p)\\ z_m f_z(z_m,p)\end{pmatrix}.
 \end{equation}
 Notice that at $U = p^{-1/2}$, $p^{-1/2}f(pU,p)$ and $f(z_m,p)$ represent the exact same outer solution under the uniform weighted norms $\|\cdot\|_{I,U}$ and $\|\cdot\|_*$: indeed, $|z_m^{-1/2}\RR_O(z_m,p)| + |z_m^{-1/2} z_m \RR'_O(z_m,p)| \le \|\RR_O\|_* \le C_g p^4$.
 
@@ -477,7 +476,7 @@ where $P_\tau = P_{\tau,0}^{(3)} := \sum_{j+k\le 3} P_{jk,\tau}^{(0)}(t)x^j y^k$
 for $M^{(4,\mathrm{match})}(p)$.
 
 \begin{lemma}[Uniform invertibility of matching matrices]\label{lem:M_inv}
-Let $M_0(p)$ have columns $\bigl(U^{\tau\ii s},\, \alpha_\tau U^{\tau\ii s}\bigr)^T$. Then $\det M_0(p) = 2\ii s$ and $\|M_0(p)^{-1}\|_\infty = \frac{1+\sqrt{g}}{2s}$. Both $M = M^{(3)}(p)$ and $M = M^{(4,\mathrm{match})}(p)$ satisfy $\|M - M_0\|_\infty \le C_g p$ (since the Euler operator removes one power of $t$ in $\DD(\frac{1}{2}c_\tau^2 t^2 x^2 y^2) = c_\tau^2 t x^2 y^2$ and $p^4 L^2 = \ord(p)$), and hence for $p \le p_g$,
+Let $M_0(p)$ have columns $\bigl(U^{\tau\ii s},\, \alpha_\tau U^{\tau\ii s}\bigr)^T$. Then $\det M_0(p) = 2\ii s$ and $\|M_0(p)^{-1}\|_\infty = \frac{1+\sqrt{g}}{2s}$. For either matching matrix, $\|M - M_0\|_\infty \le C_g p$ (since the Euler operator removes one power of $t$ in $\DD(\frac{1}{2}c_\tau^2 t^2 x^2 y^2) = c_\tau^2 t x^2 y^2$ and $p^4 L^2 = \ord(p)$), and hence for $p \le p_g$,
 \[
  \|M^{-1}\|_\infty \le \frac{1+\sqrt{g}}{s}.
 \]
@@ -541,7 +540,7 @@ To fix the phase branch strictly via Ishkhanyan (2026): $C_+ = \frac{1}{2}\Gamma
  \arg Z_0(p_0) &= \arg\bigl(\mathcal{A}_{\sigma,-}(s)\,\overline{\Gamma(\ii s)}\bigr) - s\log 2 + s\log p_0 \\
  &\equiv -\theta_\sigma(s) - s\log 2 + (\theta_\sigma(s) - \pi n + s\log 2) = -n\pi \pmod{2\pi}.
 \end{align*}
-Because $p_{n,\sigma}/p_0 \to 1$ and $Z(p)/Z_0(p) \to 1$ as $n\to\infty$, for sufficiently large $n$ ($p_{n,\sigma} \le p_g$) we have $|\arg Z(p_{n,\sigma}) + n\pi| < \frac{\pi}{2}$. Applying $|\theta| \le \frac{\pi}{2}|\sin\theta|$ ($|\theta| \le \frac{\pi}{2}$) to $\theta = \arg Z(p) + n\pi$ gives
+Choose the lift with $\arg Z_0(p_0)=-n\pi$ and continue it by $s\log(p/p_0)+\Im\log(Z/Z_0)$, using the logarithm near unity. Because $p_{n,\sigma}/p_0 \to 1$ and $Z(p)/Z_0(p) \to 1$ as $n\to\infty$, for sufficiently large $n$ ($p_{n,\sigma} \le p_g$) we have $|\arg Z(p_{n,\sigma}) + n\pi| < \frac{\pi}{2}$. Applying $|\theta| \le \frac{\pi}{2}|\sin\theta|$ ($|\theta| \le \frac{\pi}{2}$) to $\theta = \arg Z(p) + n\pi$ gives
 \begin{equation}\label{eq:phase_err}
  s\log\frac{p}{p_0} + \Im\log\!\left(\frac{Z(p)}{Z_0(p)}\right) = \arg Z(p) + n\pi =
  \begin{cases}
@@ -621,10 +620,10 @@ Using the exact Mellin transform (convergent for $\Re\mu > 0$):
 \]
 analytic continuation in $\mu$ to a neighborhood of $\mu = -3$ (equivalently $\int_0^\infty t^{\tilde\mu} f_0(t)^2\,dt = M(\tilde\mu + 1)$ for $\Re\tilde\mu > -1$, meromorphically continued to $\tilde\mu = -4$) exhibits a simple pole at $\mu = -3$ coming exclusively from $\Gamma(\frac{\mu+1}{2})$ (since $\Gamma(-1 \pm \ii s)$ is regular for $s > 0$): writing $\mu = -3 + 2\epsilon$ ($\frac{\mu+1}{2} = -1 + \epsilon$) gives
 \[
- \int_0^\infty t^{-3+2\epsilon} K_{\ii s}(t)^2\,dt
+ M(-3+2\epsilon)
  = \frac{\sqrt{\pi}}{4\,\Gamma(-\frac{1}{2}+\epsilon)}\,\frac{\Gamma(\epsilon)}{\epsilon-1}\,\Gamma(-1+\epsilon+\ii s)\Gamma(-1+\epsilon-\ii s),
 \]
-whose $\epsilon \to 0$ Laurent constant term equals the regularized finite part of $\int_z^\infty t^{-3} K_{\ii s}(t)^2\,dt$ after subtracting the asymptotic small-$z$ divergence $|C_-|^2 z^{-2} - \frac{|C_-|^2}{1+s^2}\log z + \mathrm{osc}(z^{-2\pm 2\ii s}, z^{\pm 2\ii s})$ (corresponding to the poles at $\epsilon=0$ and $\epsilon = \pm\ii s$). Extracting the $\epsilon^0$ term using $\Gamma(-\tfrac{1}{2}) = -2\sqrt{\pi}$, $|\Gamma(\ii s)|^2 = 4|C_-|^2$, and $\Gamma(-1+\ii s)\Gamma(-1-\ii s) = \frac{|\Gamma(\ii s)|^2}{1+s^2}$ yields
+whose $\epsilon \to 0$ Laurent constant term equals the regularized finite part of $\int_z^\infty t^{-3} K_{\ii s}(t)^2\,dt$ after subtracting the asymptotic small-$z$ divergence $|C_-|^2 z^{-2} - \frac{|C_-|^2}{1+s^2}\log z + \mathrm{osc}(z^{-2\pm 2\ii s}, z^{\pm 2\ii s})$. Extracting the $\epsilon^0$ term using $\Gamma(-\tfrac{1}{2}) = -2\sqrt{\pi}$, $|\Gamma(\ii s)|^2 = 4|C_-|^2$, and $\Gamma(-1+\ii s)\Gamma(-1-\ii s) = \frac{|\Gamma(\ii s)|^2}{1+s^2}$ yields
 \begin{equation*}
  -4s\,|C_+|^2\,\Im(D_+^O) + |C_+|^2 K_O(g) = -\frac{g\,|C_+|^2}{1+s^2}\left(\log 2 - \frac{1}{2} + \Re\Psi(-1+\ii s)\right),
 \end{equation*}
@@ -698,7 +697,7 @@ Using $|\frac{\sin(s\log(v/u))}{s}| \le \log\frac{v}{u}$ uniformly for all $s > 
 \[
  \int_u^\infty \frac{g\log(v/u)}{v^3}\,dv = \frac{g}{4 u^2} \le \frac{5}{16} < 1 \qquad \forall\, u \ge 1,\ s \in (0,1] \quad (g \le 5/4).
 \]
-Hence $\|\tilde\psi(\cdot;s)\|_{L^\infty([1,\infty))} \le \frac{16}{11}$ uniformly for $s \in (0,1]$, and by continuity of the kernel and uniform convergence of the Neumann series, $\tilde\psi(u;s) \to \tilde\psi(u;0) \in \mathbb{R}$ pointwise for every $u \ge 1$ as $s\downarrow 0$. Splitting out the first iteration against $\frac{g}{v^4}$ (whose dominant $\int_u^\infty$ term produces $a_-(s) u^{-2}$ plus $\ord(u^{-4})$ from $\frac{1}{v^2(1+v^2)} - \frac{1}{v^4}$) yields
+Hence $\|\tilde\psi(\cdot;s)\|_{L^\infty([1,\infty))} \le \frac{16}{11}$ uniformly for $s \in (0,1]$, and by continuity of the kernel and uniform convergence of the Neumann series, $\tilde\psi(u;s) \to \tilde\psi(u;0) \in \mathbb{R}$ pointwise for every $u \ge 1$ as $s\downarrow 0$. The same kernel bound gives $|\tilde\psi(v;s)-1|\le C v^{-2}$. Replacing $\tilde\psi$ by $1$ and the potential by $g/v^4$ therefore costs at most $C\int_u^\infty v^{-5}\log(v/u)\,dv=C/(16u^4)$. On writing $v=u e^r$, the leading integral is $g u^{-2}\int_0^\infty e^{-(2+\ii s)r}\sin(sr)\,dr/s=g u^{-2}/[4(1+\ii s)]$. Splitting out the first iteration against $\frac{g}{v^4}$ (whose dominant $\int_u^\infty$ term produces $a_-(s) u^{-2}$ plus $\ord(u^{-4})$ from $\frac{1}{v^2(1+v^2)} - \frac{1}{v^4}$) yields
 \[
  \tilde\psi(u;s) = 1 + a_-(s)\, u^{-2} + r(u;s), \qquad |r(u;s)| \le C\, u^{-4} \quad\text{uniformly for } u \ge 1,\ s \in (0,1].
 \]
