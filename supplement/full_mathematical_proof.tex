@@ -313,7 +313,7 @@ Using standard uniform bounds for $f_0(z) = \sqrt{z}K_{\ii s}(z)$ and $h_0(z) = 
 \end{itemize}
 Applying this bound gives $\|T_k\|_* \le C_g p^{-k}$ ($k=1,2,3$), $\|T_r\|_* \le C_g p^8 z_m^{-8} = C_g p^4$, and $\|T_p\|_* \le C_g p^2 z_m^{-2} = C_g p$. By $\|f_0\|_* \le C_g$, \eqref{eq:f123_def} yields $\|f_j\|_* \le C_g p^{-j}$ inductively, and the $z\ge 1$ bound gives $f_j(z) = \ord_g(z^{-3}e^{-z}) = o(f_0(z))$ as $z\to\infty$.
 
-Finally, substituting $f = F^{[3]} + \RR_O$ into $f = f_0 + (p^2 T_1 - p^4 T_2 + p^6 T_3 + T_r)f$ and using $f_0 + p^2 T_1 f_0 = f_0 + p^2 f_1$, $T_1(p^2 f_1) - T_2 f_0 = f_2$, and $T_1 f_2 - T_2 f_1 + T_3 f_0 = f_3$ cancels all powers $p^0, p^2, p^4, p^6$, leaving precisely \eqref{eq:RO_eq}. Term-by-term in $\|\cdot\|_*$: $\|T_r(p^{2j}f_j)\|_* \le C_g p^{4+2j-j} \le C_g p^4$ ($j=0,1,2,3$); $\|p^8 T_k f_{4-k}\|_* \le C_g p^{8-k-(4-k)} = C_g p^4$ ($k=1,2,3$); $\|p^{10}(-T_2 f_3 + T_3 f_2)\|_* \le C_g p^5$; $\|p^{12} T_3 f_3\|_* \le C_g p^6$. Choosing $p_g$ small enough that $\|T_p\|_* \le \frac{1}{2}$ gives $\|(I-T_p)^{-1}\|_* \le 2$ and hence $\|\RR_O\|_* \le C_g p^4$.
+Finally, substituting $f = F^{[3]} + \RR_O$ into $f = f_0 + (p^2 T_1 - p^4 T_2 + p^6 T_3 + T_r)f$ and using $f_0 + p^2 T_1 f_0 = f_0 + p^2 f_1$, $T_1 f_1 - T_2 f_0 = f_2$, and $T_1 f_2 - T_2 f_1 + T_3 f_0 = f_3$ cancels all powers $p^0, p^2, p^4, p^6$, leaving precisely \eqref{eq:RO_eq}. Term-by-term in $\|\cdot\|_*$: $\|T_r(p^{2j}f_j)\|_* \le C_g p^{4+2j-j} \le C_g p^4$ ($j=0,1,2,3$); $\|p^8 T_k f_{4-k}\|_* \le C_g p^{8-k-(4-k)} = C_g p^4$ ($k=1,2,3$); $\|p^{10}(-T_2 f_3 + T_3 f_2)\|_* \le C_g p^5$; $\|p^{12} T_3 f_3\|_* \le C_g p^6$. Choosing $p_g$ small enough that $\|T_p\|_* \le \frac{1}{2}$ gives $\|(I-T_p)^{-1}\|_* \le 2$ and hence $\|\RR_O\|_* \le C_g p^4$.
 \end{proof}
 
 %======================================================================
@@ -347,11 +347,31 @@ To link the exact Volterra solutions $\phi_{j,\sigma}$ ($j=0,1,2,3$) on $[2, U]$
  \end{equation}
 \end{enumerate}
 
+
+\begin{lemma}[Asymptotic integration with a differentiated remainder]\label{lem:integration_remainder}
+Fix $s>0$. Suppose a source $e(u)$ satisfies $|e(u)|\le M u^{\beta-3/2}(1+\log u)^l$ for $u\ge2$, where $\beta<0$ and $l$ is a nonnegative integer. A particular solution of $\LL_0 h=e$ is
+\[
+ h(u)=-\int_u^\infty G_I(u,v)e(v)\,dv.
+\]
+It satisfies $u^{-1/2}(|h|+|uh'|)\le C_{g,\beta,l}M u^\beta(1+\log u)^l$. Every other solution differs by a linear combination of $F_-,F_+$. For an outer source $|e(z)|\le M z^{\beta-3/2}(1+|\log z|)^l$ with $\beta>0$, the corresponding local remainder is bounded by $C_{g,\beta,l}M z^{1/2+\beta}(1+|\log z|)^l$, up to an outer homogeneous solution. If $\beta<0$, integration from a fixed positive endpoint gives the same bound, with the homogeneous part absorbed in it.
+\end{lemma}
+\begin{proof}
+The inner kernel and its weighted first derivative are bounded by $C_g\sqrt{uv}$. After multiplication by $u^{-1/2}$ the bound is $C_gM\int_u^\infty v^{\beta-1}(1+\log v)^l\,dv$. Write $v=ue^r$ and use $(1+\log u+r)^l\le(1+\log u)^l(1+r)^l$. The remaining integral $\int_0^\infty e^{\beta r}(1+r)^l\,dr$ is finite for $\beta<0$. The kernel vanishes on the diagonal, so the first derivative has no endpoint term. The jump of its first derivative gives $\LL_0h=e$ with the displayed sign. Subtracting $h$ from another solution leaves an element of $\ker\LL_0$.
+
+For the outer problem use the exact Bessel Frobenius basis on $(0,1/2]$. The kernel and $z\partial_z$ derivative are bounded by $C_g\sqrt{zv}$. For $\beta>0$, integration over $(0,z)$ gives $\int_0^z v^{\beta-1}(1+|\log v|)^l\,dv\le C_{\beta,l}z^\beta(1+|\log z|)^l$, by $v=ze^{-r}$. Its sign is chosen so that $L_B h=e$. For $\beta<0$, integrate from $z$ to $1/2$ and use the same estimate with the reversed exponential. These estimates include the first derivative. The remaining freedom is exactly the two-dimensional homogeneous kernel.
+\end{proof}
+
+The connection between polynomial recurrences and exact solutions can now be checked at each inhomogeneous order. In the inner problem, expand the convergent $F_\tau$ series and evaluate each product in the Green integral with the primitive \eqref{eq:antideriv}. At the first order keep the powers $u^2,u^0,u^{-2}$ in the channel polynomial. Inserting that polynomial in $\LL_0\phi_1=\phi_0$ cancels the source through normalized power $u^{-2}$ by \eqref{eq:P_rec}. The residual source has normalized size $O(u^{-4}(1+\log u))$. Lemma~\ref{lem:integration_remainder} with $\beta=-2$ gives the normalized remainder $O(u^{-2}(1+\log u))$ for that residual inversion when an additional source term is omitted. Retaining the source through normalized power $u^{-4}$ first, then applying the lemma with $\beta=-4$, gives the sharper $O(u^{-4}(1+\log u))$ remainder in the displayed first-order expansion. The extra retained solution term is itself $O(u^{-4}(1+\log u))$ and may then be included in the error. This intermediate truncation prevents a loss of two spatial powers.
+
+At the second inner order, retain the normalized solution powers $u^4,u^2,u^0$. The source left after the polynomial cancellations has normalized size $O(u^{-4}(1+\log u)^2)$, so $\beta=-2$ gives the remainder $O(u^{-2}(1+\log u)^2)$, up to a homogeneous constant. At the third order the retained $u^6$ term leaves source terms of normalized order $u^2(1+\log u)$ and $(1+\log u)^2$. Integrating them from $2$ gives normalized sizes $u^4(1+\log u)$ and $u^2(1+\log u)^2$. The latter is bounded by the former for $u\ge2$. All coefficients of retained powers are fixed by the differential recurrence, since a difference with zero source lies in the homogeneous kernel.
+
+For the outer first order retain $z^{-2},z^0,z^2$. The omitted source has normalized size $O(z^2(1+|\log z|))$, and the outer estimate with $\beta=4$ gives the normalized remainder $O(z^4(1+|\log z|))$. At the second order retain $z^{-4},z^{-2},z^0$. The residual source is $O((1+|\log z|)^2)$ after normalization, giving $\beta=2$ and remainder $O(z^2(1+|\log z|)^2)$. At the third order, after the leading $z^{-6}$ term the sources give remainders $O(z^{-4}(1+|\log z|)+z^{-2}(1+|\log z|)^2)$. Thus the finite polynomials approximate exact solutions in both Cauchy components, with precisely the powers used in the matching estimate. The construction only requires finitely many convergent Frobenius coefficients and finite-order source cancellations.
+
 \begin{lemma}[Completeness of the two homogeneous parameters $D_\tau^{(1)}, D_\tau^{(2)}$]\label{lem:D_complete}
 In the inductive Volterra construction $\phi_{j,\sigma} = h_{j,\sigma} + \KK_I\phi_{j-1,\sigma}$ ($j=1,2,3$) on $[2,U]$, every homogeneous solution $h_{j,\sigma} \in \ker(\LL_0)$ and every convergent $\int_2^\infty$ split constant multiplies the two-dimensional zero-energy basis $\{F_-, F_+\}$. Because $\mathcal{A}_{\sigma,\tau} \neq 0$, these constants define unique scalars $D_{\sigma,\tau}^I$ (at $j=1$), $D_{2,\sigma,\tau}^I$ (at $j=2$), etc., and satisfy the exact $\tau$-channel propagation:
 \begin{itemize}
  \item $h_{1,\sigma}$ together with $\int_2^\infty$ splits at $j=1$ shifts $P_{11,\tau}(0) = D_{\sigma,\tau}^I$.
- \item When $\KK_I$ acts on $\mathcal{A}_{\sigma,\tau} D_{\sigma,\tau}^I F_\tau(t)$ in $\phi_{2,\sigma}$, linearity produces precisely the $D_{\sigma,\tau}^I$-proportional terms in $P_{21,\tau}, P_{12,\tau}, P_{22,\tau}$ of Section~\ref{sec:twoscale}, while $h_{2,\sigma}$ plus $\int_2^\infty$ splits at $j=2$ enter solely through $D_{2,\sigma,\tau}^I F_\tau(u)$ (no new logarithmic growth is hidden inside $D^{(1)}, D^{(2)}$).
+ \item The first homogeneous term has the complete Frobenius expansion $D_{\sigma,\tau}^I F_\tau$, giving $a_\tau D_{\sigma,\tau}^I$ in $P_{21,\tau}$. Its next inhomogeneous iterate gives $b_\tau D_{\sigma,\tau}^I$ in $P_{12,\tau}$ and $c_\tau D_{\sigma,\tau}^I t$ in $P_{22,\tau}$. The new homogeneous contribution at the second order defines $D_{2,\sigma,\tau}^I$. These statements follow by linearity and the multiplicative identity \eqref{eq:D_mult}.
 \end{itemize}
 Symmetrically, for $f_1, f_2$ on $(0,1/2]$, all $\int_{1/2}^\infty$ integrals produce linear combinations of $\{F_-^O, F_+^O\} = \ker(L_B)$ and define $D_\tau^O$ (at $j=1$) and $D_{2,\tau}^O$ (at $j=2$) with identical multiplicative propagation into $f_2, f_3$.
 \end{lemma}
@@ -399,15 +419,12 @@ On $[2, U]$, using the weighted pointwise notation $w(u) = \ord_{I,\mathrm{pt}}(
  \item Applying $\KK_I$ to $\phi_{1,\sigma}$ gives
  \begin{align*}
   \phi_{2,\sigma}(u) &= \sum_{\tau=\pm}\mathcal{A}_{\sigma,\tau} u^{\alpha_\tau}\Bigl[e_\tau u^4 + \bigl(\alpha_{12,\tau}\log u + \beta_{12,\tau} + b_\tau D_{\sigma,\tau}^I\bigr) u^2 \\
-  &\quad + \tfrac{1}{2}c_\tau^2 \log^2 u + \bigl(C_{22,1,\tau}^{(0)} + c_\tau D_{\sigma,\tau}^I\bigr)\log u + D_{2,\sigma,\tau}^I\Bigr] + \ord_{I,\mathrm{pt}}\bigl(1 + u^{-2}(1+\log u)^2\bigr),
+  &\quad + \tfrac{1}{2}c_\tau^2 \log^2 u + \bigl(C_{22,1,\tau}^{(0)} + c_\tau D_{\sigma,\tau}^I\bigr)\log u + D_{2,\sigma,\tau}^I\Bigr] + \ord_{I,\mathrm{pt}}\bigl(u^{-2}(1+\log u)^2\bigr),
  \end{align*}
- where the $\ord_{I,\mathrm{pt}}(1)$ part from $D_{2,\sigma,\tau}^I u^{\alpha_\tau}$ is bounded in $p^4 \phi_{2,\sigma}$ by $C_{g,\sigma} p^4$. Specifically, in $\KK_I\phi_{1,\sigma}$ at order $u^{\alpha_\tau}$:
+ The displayed homogeneous constant contributes $O(p^4)$ at the matching point. In particular, in $\KK_I\phi_{1,\sigma}$ at order $u^{\alpha_\tau}$:
  \begin{itemize}
-  \item The diagonal channel $F_{-\tau}(t) \cdot \phi_{1,\sigma}|_{\text{channel }\tau}$ produces the $t^{-1}\log t$ integrand from $(1\cdot \alpha_{21,\tau} t^{-2}\log t) + (a_{-\tau} t^{-2} \cdot c_\tau \log t)$, giving
-  \[
-   \frac{1}{2q_\tau}\int_2^u \frac{\alpha_{21,\tau} + a_{-\tau} c_\tau}{t}\log t\,dt = \frac{\alpha_{21,\tau} + g\alpha_{12,\tau}}{4q_\tau}\log^2 u + \text{const} = \frac{1}{2}c_\tau^2 \log^2 u + \text{const}.
-  \]
-  \item The off-diagonal channel $F_{-\tau}(t)\cdot \phi_{1,\sigma}|_{\text{channel }-\tau}$ produces $t^{-1 - 2q_\tau}\log t$, whose exact antiderivative \eqref{eq:antideriv} for $\lambda = -2q_\tau \neq 0$ is $t^{-2q_\tau}\bigl(\frac{\log t}{-2q_\tau} - \frac{1}{4q_\tau^2}\bigr)$; multiplying by $u^{\alpha_\tau}$ transfers it into the $(-\tau)$-channel at degree $(2,2)$ with \emph{at most linear} $\log u$ (canceling with the outer channel and leaving zero $\log^2 u$).
+  \item The resonant contribution is determined by inserting the first-order expansion into $\LL_0\phi_2=\phi_1$. With the polynomial convention of Section~\ref{sec:twoscale}, its coefficient is $(g\alpha_{12,\tau}+\alpha_{21,\tau})/(4q_\tau)=c_\tau^2/2$. In a variation-of-constants computation, the coefficient must be extracted after contributions from both kernel products are put in the same channel. Individual kernel products can contain additional logarithmic terms, which cancel in their sum.
+ \item The off-diagonal channel $F_{-\tau}(t)\cdot \phi_{1,\sigma}|_{\text{channel }-\tau}$ produces $t^{-1 - 2q_\tau}\log t$, whose exact antiderivative \eqref{eq:antideriv} for $\lambda = -2q_\tau \neq 0$ is $t^{-2q_\tau}\bigl(\frac{\log t}{-2q_\tau} - \frac{1}{4q_\tau^2}\bigr)$; multiplying by $u^{\alpha_\tau}$ transfers it into the $(-\tau)$-channel at degree $(2,2)$ with \emph{at most linear} $\log u$ (canceling with the outer channel and leaving zero $\log^2 u$).
  \end{itemize}
  \item Applying $\KK_I$ to $\phi_{2,\sigma}$ generates only $e_\tau u^4 \mapsto f_{03,\tau} u^6$ before degree $4$:
  \[
@@ -418,7 +435,7 @@ On $[2, U]$, using the weighted pointwise notation $w(u) = \ord_{I,\mathrm{pt}}(
 \end{lemma}
 
 \begin{proof}
-Each item follows sequentially from \eqref{eq:phi_m_volt}, Lemma~\ref{lem:D_complete}, \eqref{eq:antideriv}, and \eqref{eq:tail_IU}. Because $\DD(u^{\alpha_\tau} \log^k u) = u^{\alpha_\tau}(\alpha_\tau \log^k u + k \log^{k-1} u)$ and $u\partial_u \int_u^\infty = -\int_u^\infty u\partial_u G_I$, all $u$-derivatives preserve the polynomial-logarithmic structure and satisfy the same $\ord_{I,\mathrm{pt}}$ tail estimates. Evaluating $u = U = p^{-1/2}$ gives $\phi_{0,\sigma} \to \ord(p^4)$, $p^2\phi_{1,\sigma} \to \ord(p^4(1+|L|))$, $p^4\phi_{2,\sigma} \to \frac{1}{2}c_\tau^2 t^2 p^4 + \ord(p^4(1+|L|))$, and $p^6\phi_{3,\sigma} \to \ord(p^4(1+|L|))$. Combining with $\|\RR_I\|_{I,U} \le C_{g,\sigma}p^4$ (Lemma~\ref{lem:inner_volt}) proves the inner matching expansion.
+The finite-source induction preceding Lemma~\ref{lem:D_complete} gives each retained polynomial and its remainder. Lemma~\ref{lem:integration_remainder} controls the differentiated remainders, and the identity $u\partial_u(u^{\alpha_\tau}\log^k u)=u^{\alpha_\tau}(\alpha_\tau\log^k u+k\log^{k-1}u)$ controls the retained terms. At $U=p^{-1/2}$, the omitted part of $\phi_0$ is $O(p^4)$, that of $p^2\phi_1$ is $O(p^4(1+|L|))$, and that of $p^4\phi_2$ is $O(p^5(1+|L|)^2)$. The omitted part of $p^6\phi_3$ is $O(p^4(1+|L|))$. The retained $\phi_2$ polynomial contains the quadratic logarithm with coefficient $c_\tau^2/2$. Adding the exact-solution truncation error from Lemma~\ref{lem:inner_volt} proves the required matching bound.
 \end{proof}
 
 \begin{lemma}[{Explicit channel decomposition of $f_0,\dots,f_3$ on $(0,1/2]$}]\label{lem:outer_explicit}
@@ -451,7 +468,7 @@ Here $w(z) = \ord_{\mathrm{pt}}(z^{1/2 + \mu}(1+|\log z|)^\ell)$ denotes $z^{-1/
 \end{lemma}
 
 \begin{proof}
-Direct term-by-term insertion of the convergent Bessel series $F_\tau^O(t) = t^{\alpha_\tau}(1 + b_\tau t^2 + e_\tau t^4 + f_{03,\tau}t^6 + \ord(t^8))$ into \eqref{eq:fj_split} using \eqref{eq:antideriv}. Note that for each $z$-integral $\int_{1/2}^z F_{-\tau}^O(t) Q_j(t)\,dt$, differentiating with respect to $z$ cancels boundary terms at $t=z$ identically (since $\sum_\tau \frac{F_\tau^O(z) F_{-\tau}^O(z)}{2q_\tau} = -G_O(z,z) = 0$), so $z\partial_z f_j(z)$ obeys the exact same power and $\log z$ bounds. Passing from $z = pu$ to $u$ via $z^{\alpha_\tau} = p^{1/2} p^{\tau\ii s} u^{\alpha_\tau}$ and $\log z = \log u + L$ in the normalized outer solution $p^{-1/2} f(pu,p)$ yields $p^{\tau\ii s} u^{\alpha_\tau}$ multiplied by the exact degree-$\le 4$ polynomials with $t \mapsto t + L$, and evaluating at $U = p^{-1/2}$ ($z_m = p^{1/2}$) matches every row of Table~\ref{tab:M04}.
+Using Lemma~\ref{lem:integration_remainder}, insert a finite truncation of the convergent Bessel series $F_\tau^O(t) = t^{\alpha_\tau}(1 + b_\tau t^2 + e_\tau t^4 + f_{03,\tau}t^6 + \ord(t^8))$ into \eqref{eq:fj_split} using \eqref{eq:antideriv}. Note that for each $z$-integral $\int_{1/2}^z F_{-\tau}^O(t) Q_j(t)\,dt$, differentiating with respect to $z$ cancels boundary terms at $t=z$ identically (since $\sum_\tau \frac{F_\tau^O(z) F_{-\tau}^O(z)}{2q_\tau} = -G_O(z,z) = 0$), so $z\partial_z f_j(z)$ obeys the exact same power and $\log z$ bounds. Passing from $z = pu$ to $u$ via $z^{\alpha_\tau} = p^{1/2} p^{\tau\ii s} u^{\alpha_\tau}$ and $\log z = \log u + L$ in the normalized outer solution $p^{-1/2} f(pu,p)$ yields $p^{\tau\ii s} u^{\alpha_\tau}$ multiplied by the exact degree-$\le 4$ polynomials with $t \mapsto t + L$, and evaluating at $U = p^{-1/2}$ ($z_m = p^{1/2}$) matches every row of Table~\ref{tab:M04}.
 \end{proof}
 
 %======================================================================

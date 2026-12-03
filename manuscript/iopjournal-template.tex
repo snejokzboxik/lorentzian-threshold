@@ -16,7 +16,7 @@
 \usepackage{tikz,pgfplots}
 \pgfplotsset{compat=1.17}
 \usetikzlibrary{arrows.meta,positioning}
-\hypersetup{hidelinks,hypertexnames=false,pdftitle={Fourth-order logarithmic threshold quantization in a Lorentzian well},pdfauthor={Yaroslav Belov}}
+\hypersetup{hidelinks,hypertexnames=false,pdftitle={Higher-order threshold quantization of the supercritical Lorentzian well},pdfauthor={Yaroslav Belov}}
 \setlength{\headheight}{15pt}
 \fancyhfoffset[L]{0pt}
 \fancyhead[L]{\footnotesize\sffamily Journal of Physics A: Mathematical and Theoretical}
@@ -50,7 +50,7 @@
 \setlength{\floatsep}{12pt plus 2pt minus 3pt}
 \setlength{\intextsep}{12pt plus 2pt minus 3pt}
 
-% Unified mathematical macros (P02 notation map)
+% Mathematical notation
 \newcommand{\sech}{\operatorname{sech}}
 \newcommand{\FP}{\operatorname{FP}}
 \newcommand{\Ai}{\mathcal{A}}
@@ -69,7 +69,7 @@
 
 \begin{document}
 \articletype{Paper}
-\title{Threshold quantization of the supercritical Lorentzian well: parity-dependent corrections and the fourth-order logarithmic term}
+\title{Higher-order threshold quantization of the supercritical Lorentzian well: logarithmic corrections and parity-dependent coefficients}
 \author{Yaroslav Belov}\par
 \vspace{2mm}
 \affil{ITMO University, St Petersburg, Russia}\par
@@ -78,7 +78,8 @@
 \keywords{Lorentzian potential well, inverse-square tail, threshold spectrum, asymptotic matching, two-photon Rabi model, Jost solutions}
 
 \begin{abstract}
-At the collapse point of the two-photon Rabi model, the binding gap is proportional to the bound-state momentum $p$ of a Lorentzian well. We determine how the shallow levels depart from their leading geometric sequence $p_0$ at fixed coupling $g>1/4$. Matching the zero-energy core solution to the decaying outer solution gives $\log(p/p_0)=A p^2\log p+B_\sigma p^2+O(p^4(1+|\log p|))$. The tail fixes $A$, while a convergent integral determines the parity shift $B_\sigma$. The quadratic logarithm cancels in the implicit phase and reappears with coefficient $2A^2$ in the expansion in $p_0$. We obtain the near-critical limits of the coefficients and compare the fixed-coupling expansion with numerical results for 101 shallow states.
+We determine the first corrections to the geometric accumulation of bound states in the one-dimensional Lorentzian well at fixed supercritical coupling $g>1/4$. The implicit quantization condition contains a logarithmic coefficient $A(g)=g/[4(g-1/4)(g+3/4)]$ and a parity-dependent coefficient $B_\sigma(g)$, which we express through an absolutely convergent renormalized integral of the exact zero-energy solution. Weighted inner and outer estimates show that the quadratic logarithm cancels from the implicit phase, with remainder $O(p^4(1+|\log p|))$. Re-expansion about the leading geometric momentum $p_0$ then determines $C(g)=2A(g)^2$ at order $p_0^4\log^2p_0$. We derive the near-critical limits of the coefficients and translate the expansion into corrections to the surviving binding gaps of the two-photon Rabi model at spectral collapse. High-precision numerical data for 101 threshold levels test the contributions of all three coefficients, with explicit criteria for resolving small residuals.
+
 \end{abstract}
 \vspace{1ex}
 \justifying
@@ -87,25 +88,26 @@ At the collapse point of the two-photon Rabi model, the binding gap is proportio
 \section{Introduction}\label{sec:intro}
 %======================================================================
 
-The one-dimensional Schr\"odinger operator
+Threshold spectra probe the part of a potential sampled by increasingly extended bound states. For an attractive inverse-square tail, the zero-energy wave function oscillates in the logarithm of distance when the coupling exceeds $1/4$. This marginal decay produces infinitely many shallow levels whose momenta approach a geometric sequence. The ratio of successive levels depends on the tail strength, while their placement on the logarithmic energy axis also depends on the central region and the boundary condition \cite{Kirsch1988CorrectionsClassical,Hassell2008EigenvaluesSchrdinger,Moritz2001ThresholdProperties,Moritz2001NearthresholdQuantization}.
+
+The Lorentzian well provides a smooth setting in which to calculate this dependence,
 \begin{equation}\label{eq:H}
- H_g = -\frac{d^2}{du^2} - \frac{g}{1+u^2}, \qquad u \in \mathbb{R},
+ H_g=-\frac{d^2}{du^2}-\frac{g}{1+u^2},\qquad u\in\mathbb R.
 \end{equation}
-interpolates smoothly between an analytic core near the origin and the critical inverse-square tail $-g u^{-2}$ at spatial infinity. For supercritical coupling $g > 1/4$, the inverse-square tail generates an infinite geometric ladder of bound states accumulating at threshold, while the non-singular Lorentzian core selects a unique self-adjoint realization with no free renormalization parameter \cite{Case1950SingularPotentials,Kirsch1988CorrectionsClassical,Moritz2001ThresholdProperties,Moritz2001NearthresholdQuantization,Hassell2008EigenvaluesSchrdinger,Bouaziz2014SingularInversesquare,Teschl2014MathematicalMethods}.
+Its regular core fixes the self-adjoint operator and its two parity sectors. Its tail is $-g/u^2+g/u^4+O(u^{-6})$, and its zero-energy solutions reduce to Gauss hypergeometric functions with explicit connection coefficients. These features allow the core and tail contributions to be followed analytically beyond the leading geometric law. Figure~\ref{fig:potential} shows the potential in units of its depth.
 
-At spectral collapse, the two-photon Rabi Hamiltonian retains discrete levels below the edge $E_c=-\hbar\omega/2$. Their distance from the edge can be read directly from the spectrum of \eqref{eq:H}. In units of the boson energy $\hbar\omega$, set $\kappa^2=(E_c-E_{\rm R})/(\hbar\omega)$. At atom--field coupling $\epsilon_c=\omega/2$, elimination of one component and rescaling of the oscillator coordinate give $H_g\phi=-\kappa^4\phi$ with $g=(\omega_0/2\omega)^2$, where $\omega_0$ is the atomic transition frequency \cite[Eqs.~(21)--(23)]{Lo2020Demystifying}. Thus $p=\kappa^2$, and each correction to the shallow momenta changes the binding gap by the same relative amount.
+The same operator occurs in the two-photon Rabi model at spectral collapse \cite{Lo2020Demystifying}. At critical coupling $\epsilon_c=\omega/2$, elimination of one spinor component and rescaling of the oscillator coordinate give \eqref{eq:H} with $g=(\omega_0/2\omega)^2$. The binding gap below the collapse edge is $\hbar\omega p$, where $-p^2$ is the Lorentzian eigenvalue. Thus deviations from the geometric spectrum give corrections to the near-edge Rabi levels. This known mapping supplies a physical application of threshold quantization. A further realization of the Lorentzian profile is the axial potential of a focused Gaussian optical dipole trap in a one-dimensional approximation \cite{Grimm2000OpticalDipole}. Transverse coupling and the scales of an actual trap must be treated separately.
 
-Figure~\ref{fig:potential} shows the regular core and the tail responsible for the geometric accumulation. The same profile describes the on-axis intensity of a focused Gaussian beam and hence the axial potential in a one-dimensional optical dipole trap model \cite{Grimm2000OpticalDipole}. This approximation neglects transverse motion. Its coupling depends on the trap depth and Rayleigh range, and can greatly exceed the numerical range studied here.
+Moritz, Eltschka and Friedrich studied threshold positions and quantization for inverse-square tails supplemented by more rapidly decaying terms \cite{Moritz2001ThresholdProperties,Moritz2001NearthresholdQuantization}. For the Lorentzian well, Ishkhanyan obtained the leading parity-resolved phases and their absolute node indexing \cite{Ishkhanyan2026ExactEvenodd}. The crossover between core-dominated and threshold states was examined by Ishkhanyan and Apkarian \cite{Ishkhanyan2026SpectrumLorentzian}. A Heun--Jost formulation also addresses finite-width corrections \cite{Shahverdyan2026HeunQuantization}. A correction to a Jost solution contributes to a spectral correction through its connection coefficients and the determinant selecting the bound states. The present analysis carries out that passage with control of the wave function and its first derivative.
+
+The question is how the exact shallow spectrum departs from its leading geometric sequence. The first logarithmic correction, the finite parity shift and the next quadratic logarithm belong to a single quantization law. The parity shift requires the global zero-energy solution. The quadratic logarithm in the explicit spectrum is fixed algebraically by the first coefficient once a sufficiently small remainder in the implicit phase has been proved. Establishing that remainder requires matching the resonant terms of the exact inner and outer solutions through the relevant degree.
 
 \input{figures/potential}
 
-Threshold quantization for inverse-square tails with shorter-range perturbations was studied in \cite{Moritz2001ThresholdProperties,Moritz2001NearthresholdQuantization}. For the Lorentzian well, the leading scale and its absolute parity offsets are known \cite{Ishkhanyan2026ExactEvenodd}. Related work treats the crossover to deeper levels \cite{Ishkhanyan2026SpectrumLorentzian}, the onset of the lowest odd state \cite{Ishkhanyan2026NearcriticalEmergence} and finite-width corrections in a Heun--Jost formulation \cite{Shahverdyan2026HeunQuantization}. Here we ask which part of the first correction depends on parity, and whether the logarithm squared in the explicit spectrum is already present in the implicit quantization condition. Answering the second question requires control of both the wave function and its derivative to an error smaller than $p^4\log^2p$.
-
-%======================================================================
 \section{Problem setting and leading threshold spectrum}\label{sec:model}
 %======================================================================
 
-Write $E = -p^2 < 0$ ($p > 0$) and $g > 1/4$, with $s := \sqrt{g - 1/4} > 0$, $\tau \in \{-,+\}$, $q_\tau := \tau\ii s$, and $\alpha_\tau := \frac{1}{2} + q_\tau$. By parity reflection invariance of \eqref{eq:H}, $L^2(\mathbb{R})$ eigenfunctions split into even ($\sigma = 0$) and odd ($\sigma = 1$) sectors satisfying
+The bounded real potential in \eqref{eq:H} defines a self-adjoint operator on $H^2(\mathbb R)$. We use dimensionless energies and coordinates. For a physical well $-V_0/[1+(X/a)^2]$, the scaling is $u=X/a$, $g=2ma^2V_0/\hbar^2$ and $E=2ma^2 E_{\rm phys}/\hbar^2$. Write $E = -p^2 < 0$ ($p > 0$) and $g > 1/4$, with $s := \sqrt{g - 1/4} > 0$, $\tau \in \{-,+\}$, $q_\tau := \tau\ii s$, and $\alpha_\tau := \frac{1}{2} + q_\tau$. By parity reflection invariance of \eqref{eq:H}, $L^2(\mathbb{R})$ eigenfunctions split into even ($\sigma = 0$) and odd ($\sigma = 1$) sectors satisfying
 \begin{equation}\label{eq:sch}
  \phi''(u) + \left[\frac{g}{1+u^2} - p^2\right]\phi(u) = 0, \qquad u \in [0,\infty),
 \end{equation}
@@ -132,10 +134,10 @@ Let $\theta_\sigma(s) := \arg\bigl(\Gamma(\ii s)/\Ai_{\sigma,-}(s)\bigr)$ be the
 \begin{equation}\label{eq:p0}
  p_0 = p_{n,\sigma}^{(0)} := 2 \exp\!\left(\frac{\theta_\sigma(s) - \pi n}{s}\right).
 \end{equation}
-Hereafter $p = p_{n,\sigma}$ denotes the exact bound-state momentum in sector $\sigma$, $L := \log p$, and $L_0 := \log p_0$. By \cite{Ishkhanyan2026ExactEvenodd}, $p/p_0 \to 1$ as $n \to \infty$ for fixed $g > 1/4$ and $\sigma \in \{0,1\}$, with consecutive level ratio $p_{n+1,\sigma}/p_{n,\sigma} \to e^{-\pi/s}$.
+The leading law, the continuous phase lift and the identification of the integer with the open-half-line node count are inherited from \cite{Ishkhanyan2026ExactEvenodd}. In particular the origin zero of an odd state is excluded from $n$. The phase of a local connection equation is defined modulo $\pi$. Continuing it from the stated critical anchors fixes that ambiguity in the indexed sequence. Hereafter $p = p_{n,\sigma}$ denotes the exact bound-state momentum in sector $\sigma$, $L := \log p$, and $L_0 := \log p_0$. By \cite{Ishkhanyan2026ExactEvenodd}, $p/p_0 \to 1$ as $n \to \infty$ for fixed $g > 1/4$ and $\sigma \in \{0,1\}$, with consecutive level ratio $p_{n+1,\sigma}/p_{n,\sigma} \to e^{-\pi/s}$.
 
 %======================================================================
-\section{Main asymptotic theorems and near-critical limit}\label{sec:result}
+\section{Main asymptotic results}\label{sec:result}
 %======================================================================
 
 Introduce the rational coefficient and fourth-order spectral $\log^2$ coefficient
@@ -154,57 +156,32 @@ where $\Psi = \Gamma'/\Gamma$ is the digamma function and $\mathcal{I}_\sigma(g)
  R_0 := \log\frac{p}{p_0} - A(g)p_0^2 L_0 - B_\sigma(g)p_0^2.
 \end{equation}
 
-\begin{theorem}[Fixed-$g$ threshold expansion and fourth-order log term]\label{thm:main}
-Fix $g > 1/4$ ($s = \sqrt{g-1/4} > 0$) and $\sigma \in \{0,1\}$. Along the exact eigenvalues $p = p_{n,\sigma}$ as $n \to \infty$:
-\begin{enumerate}
- \item \emph{(Implicit fourth-order remainder.)} All $p^4\log^2 p$ terms cancel identically in the exact implicit spectral phase:
- \begin{equation}\label{eq:T2}
-  R_p = \log\frac{p}{p_0} - A(g)p^2 L - B_\sigma(g)p^2 = \ord_{g,\sigma}\!\big(p^4(1 + |L|)\big).
- \end{equation}
- \item \emph{(Explicit fourth-order $\log^2$ expansion.)} Re-expanding in terms of $p_0$ isolates the leading fourth-order logarithmic term:
- \begin{equation}\label{eq:T3}
-  \log\frac{p}{p_0} = A(g)p_0^2 L_0 + B_\sigma(g)p_0^2 + 2A(g)^2 p_0^4 L_0^2 + \ord_{g,\sigma}\!\big(p_0^4(1+|L_0|)\big),
- \end{equation}
- and consequently $\lim_{n\to\infty} R_0/(p_0^4 L_0^2) = 2A(g)^2 = g^2/[8s^4(1+s^2)^2]$.
-\end{enumerate}
+\begin{theorem}[Implicit threshold quantization]\label{thm:main}
+Fix $g>1/4$ and $\sigma\in\{0,1\}$. Along the exact eigenvalues $p=p_{n,\sigma}$ as $n\to\infty$, the coefficients \eqref{eq:AC} and \eqref{eq:B} satisfy
+\begin{equation}\label{eq:T2}
+ \log\frac p{p_0}=A(g)p^2\log p+B_\sigma(g)p^2+\ord_{g,\sigma}\bigl(p^4(1+|\log p|)\bigr).
+\end{equation}
+The implicit phase has no term proportional to $p^4\log^2p$.
 \end{theorem}
 
+\begin{corollary}[Explicit threshold coefficients]\label{cor:explicit}
+Under the assumptions of Theorem~\ref{thm:main},
+\begin{equation}\label{eq:T3}
+ \log\frac p{p_0}=A(g)p_0^2 L_0+B_\sigma(g)p_0^2+C(g)p_0^4 L_0^2
+ +\ord_{g,\sigma}\bigl(p_0^4(1+|L_0|)\bigr),
+\end{equation}
+where $C(g)=2A(g)^2$. In particular $R_0/(p_0^4L_0^2)\to C(g)$.
+\end{corollary}
+The three coefficients describe successive contributions to the same spectrum. The local tail fixes $A$, the zero-energy core fixes the parity dependence of $B_\sigma$, and the change from $p$ to $p_0$ fixes $C$ after \eqref{eq:T2} is established.
+
 \begin{remark}
-Theorem~\ref{thm:main} determines $C(g) = 2A(g)^2$, the leading fourth-order logarithmic coefficient in the explicit threshold expansion \eqref{eq:T3}; the linear $p_0^4 L_0$ and constant $p_0^4$ coefficients receive additional uncomputed contributions from degree-four matching tails and remain inside $\ord_{g,\sigma}(p_0^4(1+|L_0|))$.
+Corollary~\ref{cor:explicit} determines $C(g) = 2A(g)^2$, the leading fourth-order logarithmic coefficient in the explicit threshold expansion \eqref{eq:T3}; the linear $p_0^4 L_0$ and constant $p_0^4$ coefficients receive additional uncomputed contributions from degree-four matching tails and remain inside $\ord_{g,\sigma}(p_0^4(1+|L_0|))$.
 \end{remark}
 
-For the Rabi gap define $\Delta E=E_c-E_{\rm R}=\hbar\omega p$ and $\Delta E^{(0)}=\hbar\omega p_0$. If $\delta=\log(p/p_0)$, the quadratic logarithm in $e^{k\delta}$ has coefficient $(2k+k^2/2)A^2$. The choices $k=1$ and $k=2$ give the following energy corrections.
 
-\begin{corollary}[Critical two-photon Rabi binding gap]\label{cor:rabi}
-For fixed $|\omega_0| > \omega$ ($g = (\omega_0/(2\omega))^2 > 1/4$) and $n \to \infty$, the surviving discrete Rabi energies below $E_c = -\frac{1}{2}\hbar\omega$ satisfy
-\begin{equation}\label{eq:rabi_gap}
- \frac{\Delta E_{n,\sigma}}{\Delta E_{n,\sigma}^{(0)}} = \frac{p}{p_0}
- = 1 + A(g)p_0^2 L_0 + B_\sigma(g)p_0^2 + \frac{5}{2}A(g)^2 p_0^4 L_0^2 + \ord_{g,\sigma}\!\big(p_0^4(1+|L_0|)\big).
-\end{equation}
-In contrast, for the quadratic Lorentzian energy $E_{n,\sigma}/E_{n,\sigma}^{(0)} = (p/p_0)^2$, the $p_0^4 L_0^2$ coefficient is $6A(g)^2$.
-\end{corollary}
-
-Notice that Theorem~\ref{thm:main} is proved at fixed $g > 1/4$: uniformity of the spectral remainder as $s \downarrow 0$ is not established because our Volterra and matching-matrix bounds carry inverse powers of $s$. Nevertheless, the near-critical behavior of the renormalized integral $\mathcal{I}_\sigma(g)$ and of $A(g), B_\sigma(g)$ admits an exact limit:
-
-\begin{proposition}[Near-critical limit of $A(g)$ and $B_\sigma(g)$]\label{prop:nearcrit}
-For $\sigma \in \{0,1\}$ and $g = \frac{1}{4} + s^2$ with $s \downarrow 0$:
-\begin{equation}\label{eq:I_limit}
- \lim_{s\downarrow 0} \frac{\mathcal{I}_\sigma(\frac{1}{4} + s^2)}{|\Ai_{\sigma,-}(s)|^2}
- = \frac{3}{4}\log 2 - \frac{3}{8} + (-1)^{\sigma+1}\frac{\pi}{8}.
-\end{equation}
-Consequently, as $s \downarrow 0$,
-\begin{equation}\label{eq:AB_nearcrit}
-\begin{aligned}
- A\!\left(\frac{1}{4}+s^2\right) &= \frac{1}{16s^2} + \frac{3}{16} + \ord(s^2), \\
- \lim_{s\downarrow 0} s^2 B_\sigma\!\left(\frac{1}{4}+s^2\right)
- &= -\frac{1}{4}\left[\log 2 - \frac{1}{2} - \frac{\gamma_E}{4} + (-1)^{\sigma+1}\frac{\pi}{8}\right],
-\end{aligned}
-\end{equation}
-where $\gamma_E$ denotes Euler's constant. The limits of $s^2 B_\sigma$ are $+0.0859639543$ for $\sigma=0$ and $-0.1103855865$ for $\sigma=1$.
-\end{proposition}
 
 %======================================================================
-\section{Local two-scale expansion and fourth-order logarithmic resonance}\label{sec:local}
+\section{Local two-scale expansion and logarithmic resonance}\label{sec:local}
 %======================================================================
 
 Introduce the inner--outer variables $x := u^{-2}$, $y := p^2 u^2$, $t := \log u$, and write $\psi(u) = u^{\alpha_\tau}\mathcal{F}_\tau(x,y,t)$. Under $u\partial_u$, functions of $(x,y,t)$ transform via the Euler operator
@@ -275,7 +252,7 @@ $(2,3),(3,2)$ & $p^6 u^2 P_{23,\tau}(\log u),\ p^4 u^{-2} P_{32,\tau}(\log u)$ &
 \end{table}
 
 %======================================================================
-\section{Weighted inner and outer asymptotic expansions}\label{sec:expansions}
+\section{Inner and outer asymptotic solutions}\label{sec:expansions}
 %======================================================================
 
 Figure~\ref{fig:matching} shows the matching point in the two coordinates. Throughout Sections~\ref{sec:expansions}--\ref{sec:matching}, $p \in (0, p_g]$ lies below one common fixed threshold $p_g \in (0, \tfrac{1}{4}]$ (ensuring $U = p^{-1/2} \ge 2$ and $z_m = p^{1/2} \le \tfrac{1}{2}$), and constants $C_g, C_{g,\sigma}$ are independent of $p \in (0, p_g]$.
@@ -334,7 +311,29 @@ In the outer weighted norm
 we prove $\|T_k\|_* \le C_g p^{-k}$, $\|T_r\|_* \le C_g p^4$, $\|f_j\|_* \le C_g p^{-j}$, $\|T_p\|_* \le C_g p$, and hence $\|\RR_O\|_* \le C_g p^4$ for $p \le p_g$ (Appendix~\ref{app:bounds}). Using $G_O(z,t) = -\sum_{\tau=\pm} \frac{F_\tau^O(z) F_{-\tau}^O(t)}{2q_\tau}$ ($f_0 = \sum_\tau C_\tau F_\tau^O$ with $C_\tau = \frac{1}{2}\Gamma(-\tau\ii s)2^{-\tau\ii s}$) and splitting $\int_z^\infty = \int_{1/2}^\infty - \int_{1/2}^z$ puts the $\int_{1/2}^\infty$ tails into homogeneous constants $D_\tau^O, D_{2,\tau}^O$ and integrates the convergent small-$z$ series $F_\tau^O(z) = z^{\alpha_\tau}(1 + b_\tau z^2 + \dots)$ explicitly on $(0,1/2]$. Converting $p^{-1/2} f(pu,p)$ back to $u$ via $z^{\alpha_\tau} = p^{1/2} p^{\tau\ii s} u^{\alpha_\tau}$ and $\log z = \log u + L$ yields $p^{\tau\ii s} u^{\alpha_\tau}$ multiplied by the exact degree-$\le 4$ polynomials evaluated at $t \mapsto t + L$, with $(2,2)$ term $\frac{1}{2}c_\tau^2(t+L)^2 + (C_{22,1,\tau}^{(0)} + c_\tau D_\tau^O)(t+L) + D_{2,\tau}^O$.
 
 %======================================================================
-\section{Asymptotic matching and cancellation of \texorpdfstring{$p^4\log^2 p$}{p\^4 log\^2 p}}\label{sec:matching}
+
+\subsection{Finite expansions of the exact solutions}\label{sec:bridge}
+The differential recurrence alone does not give a remainder bound. For the inner Green operator the following elementary estimate supplies that bound. If a residual source obeys $|e(u)|\le M u^{\beta-3/2}(1+\log u)^l$ with $\beta<0$, then
+\begin{equation}\label{eq:sourcebound}
+ u^{-1/2}\left(\left|\int_u^\infty G_I(u,v)e(v)\,dv\right|
+ +\left|u\int_u^\infty\partial_u G_I(u,v)e(v)\,dv\right|\right)
+ \le C_{g,\beta,l} M u^\beta(1+\log u)^l.
+\end{equation}
+Indeed the kernel bound reduces the left side to $C_gM\int_u^\infty v^{\beta-1}(1+\log v)^l\,dv$. Substitution $v=ue^r$ bounds this by $C_gM u^\beta(1+\log u)^l\int_0^\infty e^{\beta r}(1+r)^l\,dr$. The last integral converges. The vanishing diagonal kernel justifies the differentiated expression. Its outer counterpart uses $\int_0^z v^{\beta-1}(1+|\log v|)^l\,dv$ for $\beta>0$.
+
+Apply these bounds successively to $\phi_{m,\sigma}$ and $f_m$. Subtract finite Laurent--logarithmic polynomials chosen by \eqref{eq:P_rec} from each exact inhomogeneous solution. Each subtraction cancels the retained source powers. The residual source integrates to the next two-power-smaller inner remainder or two-power-larger outer remainder. Endpoint constants multiply the homogeneous basis and give precisely $D_{\sigma,\tau}^I,D_\tau^O$ and the next homogeneous constants. Keeping one extra source power before truncation controls the first inner correction through $u^{-2}$. The resulting normalized inner error orders, after the retained polynomials are removed, are
+\[
+ u^{-8},\quad u^{-4}(1+\log u),\quad
+ u^{-2}(1+\log u)^2,\quad u^4(1+\log u)
+\]
+for $\phi_0,\ldots,\phi_3$. The corresponding outer errors are
+\[
+ z^8,\quad z^4(1+|\log z|),\quad z^2(1+|\log z|)^2,\quad
+ z^{-4}(1+|\log z|)+z^{-2}(1+|\log z|)^2.
+\]
+The retained $\phi_2$ and $f_2$ polynomials include the full quadratic logarithm. Evaluating at $U=p^{-1/2}$ and $z_m=p^{1/2}$ and adding the $O(p^4)$ Volterra remainders yields $O(p^4(1+|L|))$ for all omitted terms except this retained quadratic logarithm. The full polynomials and the finite-source induction are given in the mathematical supplement. This argument controls the first derivative at the same time as the function.
+
+\section{Asymptotic matching and spectral quantization}\label{sec:matching}
 %======================================================================
 
 At $U = p^{-1/2}$ ($z_m = p^{1/2}$), define the normalized dimensionless Cauchy vectors
@@ -358,7 +357,7 @@ Define the inner and exponential outer channel amplitudes
  \bm a_I := \begin{pmatrix}\Ai_{\sigma,-}(1+p^2 D_{\sigma,-}^I)\\ \Ai_{\sigma,+}(1+p^2 D_{\sigma,+}^I)\end{pmatrix}, \qquad
  \bm a_O := \begin{pmatrix}C_- p^{-\ii s}(1+p^2 D_-^O)\exp(c_- p^2 L)\\ C_+ p^{\ii s}(1+p^2 D_+^O)\exp(c_+ p^2 L)\end{pmatrix}.
 \end{equation}
-Expanding $(1 + p^2 D_\tau^O)\exp(c_\tau p^2 L) = 1 + D_\tau^O xy + c_\tau L xy + \frac{1}{2}c_\tau^2 L^2 x^2 y^2 + c_\tau D_\tau^O L x^2 y^2 + \ord_g(p^6(1+|L|)^3)$ and multiplying by $P_{\tau,0}^{(4,\mathrm{match})}(x,y,t)$ reproduces $\frac{1}{2}c_\tau^2(t+L)^2 x^2 y^2$, $c_\tau(t+L)xy\,P_{\tau,0}^{(1..2)}$, and $c_\tau D_\tau^O(t+L) x^2 y^2$ (together with their exact $\DD$-derivatives, since $\DD(L)=0$). Consequently, using Table~\ref{tab:M04} and $\|\RR_I\|_{I,U} + \|\RR_O\|_* \le C_{g,\sigma} p^4$,
+Through the retained resonant terms, $1+c_\tau p^2t+c_\tau^2p^4t^2/2$ is the Taylor polynomial of $\exp(c_\tau p^2t)$. The coordinate change $\log z=t+L$ therefore transfers the factor $\exp(c_\tau p^2L)$ to the outer channel amplitude. Expanding $(1 + p^2 D_\tau^O)\exp(c_\tau p^2 L) = 1 + D_\tau^O xy + c_\tau L xy + \frac{1}{2}c_\tau^2 L^2 x^2 y^2 + c_\tau D_\tau^O L x^2 y^2 + \ord_g(p^6(1+|L|)^3)$ and multiplying by $P_{\tau,0}^{(4,\mathrm{match})}(x,y,t)$ reproduces $\frac{1}{2}c_\tau^2(t+L)^2 x^2 y^2$, $c_\tau(t+L)xy\,P_{\tau,0}^{(1..2)}$, and $c_\tau D_\tau^O(t+L) x^2 y^2$ (together with their exact $\DD$-derivatives, since $\DD(L)=0$). Consequently, using Table~\ref{tab:M04} and $\|\RR_I\|_{I,U} + \|\RR_O\|_* \le C_{g,\sigma} p^4$,
 \begin{equation}\label{eq:y_match}
 \begin{aligned}
  \bm y_I &= M^{(4,\mathrm{match})}(p)\bm a_I + \bm\varepsilon_I, \qquad
@@ -366,7 +365,7 @@ Expanding $(1 + p^2 D_\tau^O)\exp(c_\tau p^2 L) = 1 + D_\tau^O xy + c_\tau L xy 
  \|\bm\varepsilon_I\|_\infty &+ \|\bm\varepsilon_O\|_\infty \le C_{g,\sigma}\, p^4(1 + |L|),
 \end{aligned}
 \end{equation}
-with zero $p^4 L^2$ remainder, while linear $p^4 L$ terms (from $C_{22,1,\tau}^{(0)} L$ and degree-$4$ tails) remain inside $\bm\varepsilon_O$.
+at the stated order, while linear $p^4 L$ terms (from $C_{22,1,\tau}^{(0)} L$ and degree-$4$ tails) remain inside $\bm\varepsilon_O$.
 
 At an exact eigenvalue $p$, the inner and outer solutions are linearly dependent, so the quantization condition is
 \begin{equation}\label{eq:det_y}
@@ -392,7 +391,7 @@ From \eqref{eq:aIO},
  \log\frac{Z(p)}{Z_0(p)} = \log(1 + p^2 D_{\sigma,-}^I) + \log(1 + p^2 D_+^O) + c_+ p^2 L
  = c_+ p^2 L + (D_{\sigma,-}^I + D_+^O)p^2 + \ord_{g,\sigma}(p^4),
 \]
-in which every $p^4 L^2$ term vanishes identically (and even the $c_+ D_+^O p^4 L$ cross term is absent in $\log a_{O,+}$). Using $-\frac{1}{s}\Im(c_+) = A(g)$ and $-\frac{1}{s}\Im(D_{\sigma,-}^I + D_+^O) = B_\sigma(g)$ (proved in Section~\ref{sec:finite}) proves \eqref{eq:T2}. (Note that the weaker $M^{(3)}(p)$ truncation with $\ord(p^4(1+|L|)^2)$ remainder would be insufficient to deduce \eqref{eq:T3}, because $2A^2 p_0^4 L_0^2$ would be absorbed into its error.)
+which is linear in $L$ through the retained resonant terms (and even the $c_+ D_+^O p^4 L$ cross term is absent in $\log a_{O,+}$). Using $-\frac{1}{s}\Im(c_+) = A(g)$ and $-\frac{1}{s}\Im(D_{\sigma,-}^I + D_+^O) = B_\sigma(g)$ (proved in Section~\ref{sec:finite}) proves \eqref{eq:T2}. (Note that the weaker $M^{(3)}(p)$ truncation with $\ord(p^4(1+|L|)^2)$ remainder would be insufficient to deduce \eqref{eq:T3}, because $2A^2 p_0^4 L_0^2$ would be absorbed into its error.)
 
 Finally, set $\delta := \log(p/p_0) = \ord_{g,\sigma}(p_0^2(1+|L_0|))$ and $S := A(g)L_0 + B_\sigma(g)$. Because $p = p_0 e^\delta$ and $L = L_0 + \delta$,
 \[
@@ -403,51 +402,112 @@ Since $R_p = \ord_{g,\sigma}(p_0^4(1+|L_0|))$ and $p_0^2(1+|L_0|)\delta^2 = \ord
 \[
  \delta = A(g)p_0^2 L_0 + B_\sigma(g)p_0^2 + 2A(g)^2 p_0^4 L_0^2 + \ord_{g,\sigma}\!\big(p_0^4(1+|L_0|)\big),
 \]
-establishing \eqref{eq:T3} and $\lim_{n\to\infty} R_0/(p_0^4 L_0^2) = 2A(g)^2$.
+proving Corollary~\ref{cor:explicit} and $\lim_{n\to\infty} R_0/(p_0^4 L_0^2) = 2A(g)^2$.
 
 %======================================================================
-\section{Analytical evaluation of \texorpdfstring{$B_\sigma(g)$}{B\_sigma(g)} and near-critical proof}\label{sec:finite}
-%======================================================================
+\section{Analytical evaluation of the parity-dependent coefficient}\label{sec:finite}
 
-With $a_- = g/[4(1+\ii s)]$ and $a_+ = \overline{a_-}$, define the asymptotic subtraction function and its exact antiderivative
+The matching calculation gives $B_\sigma=-s^{-1}\Im(D_{\sigma,-}^I+D_+^O)$. The constants $D^I,D^O$ depend on the normalizations of the chosen Frobenius bases. Wronskian identities eliminate them in favour of finite parts with specified subtraction functions.
+
+\subsection{Inner finite part}
+Put $a_-=g/[4(1+\ii s)]$ and $a_+=\overline{a_-}$. Squaring the zero-energy expansion through its first spatial correction gives
 \begin{align}\label{eq:SPi}
- S_\sigma(u) &:= 2|\Ai_{\sigma,-}|^2 u + \frac{g|\Ai_{\sigma,-}|^2}{1+s^2}u^{-1} + 2\Re\!\Bigl[\Ai_{\sigma,-}^2\bigl(u^{1-2\ii s} + 2a_- u^{-1-2\ii s}\bigr)\Bigr], \nonumber\\
- \Pi_\sigma(u) &:= |\Ai_{\sigma,-}|^2 u^2 + \frac{g|\Ai_{\sigma,-}|^2}{1+s^2}\log u + 2\Re\!\left[\Ai_{\sigma,-}^2\left(\frac{u^{2-2\ii s}}{2-2\ii s} + \frac{2a_- u^{-2\ii s}}{-2\ii s}\right)\right],
+ S_\sigma(u)&=2|\Ai_{\sigma,-}|^2u+\frac{g|\Ai_{\sigma,-}|^2}{1+s^2}u^{-1}
+ +2\Re\left[\Ai_{\sigma,-}^2(u^{1-2\ii s}+2a_-u^{-1-2\ii s})\right],\nonumber\\
+ \Pi_\sigma(u)&=|\Ai_{\sigma,-}|^2u^2+\frac{g|\Ai_{\sigma,-}|^2}{1+s^2}\log u\nonumber\\
+ &\quad+2\Re\left[\Ai_{\sigma,-}^2\left(\frac{u^{2-2\ii s}}{2-2\ii s}+\frac{2a_-u^{-2\ii s}}{-2\ii s}\right)\right].
 \end{align}
-so $\Pi'_\sigma(u) = S_\sigma(u)$ and $\phi_{0,\sigma}(u)^2 - S_\sigma(u) = \ord_{g,\sigma}(u^{-3})$. Hence the renormalized integral
+Here $S_\sigma$ contains every term of $\phi_{0,\sigma}^2$ whose integral fails to converge at infinity, and $\Pi_\sigma'=S_\sigma$. Its additive constant is fixed by the displayed formula. The Frobenius remainder gives $\phi_{0,\sigma}^2-S_\sigma=O_{g,\sigma}(u^{-3})$. Consequently
 \begin{equation}\label{eq:I_sigma}
 \begin{aligned}
- \mathcal{I}_\sigma(g) &:= \int_0^1 \phi_{0,\sigma}(u)^2\,du - \Pi_\sigma(1) + \int_1^\infty \bigl[\phi_{0,\sigma}(u)^2 - S_\sigma(u)\bigr]\,du \\
- &= \lim_{U\to\infty}\left(\int_0^U \phi_{0,\sigma}(u)^2\,du - \Pi_\sigma(U)\right)
+ \mathcal I_\sigma&=\int_0^1\phi_{0,\sigma}^2\,du-\Pi_\sigma(1)
+ +\int_1^\infty(\phi_{0,\sigma}^2-S_\sigma)\,du\\
+ &=\lim_{U\to\infty}\left(\int_0^U\phi_{0,\sigma}^2\,du-\Pi_\sigma(U)\right).
 \end{aligned}
 \end{equation}
-converges absolutely. Using $W(\phi_{0,\sigma}, \phi_{1,\sigma})(0) = 0$ and $\LL_0 \phi_{1,\sigma} = \phi_{0,\sigma}$, we have
+The oscillatory terms $u^{-1\pm2\ii s}$ must be subtracted along with the growing terms. Their primitives remain oscillatory at infinity and would otherwise obstruct this limit.
+
+Use the convention $W(f,h)=fh'-f'h$. The equations $\LL_0\phi_{0,\sigma}=0$ and $\LL_0\phi_{1,\sigma}=\phi_{0,\sigma}$ imply
 \begin{equation}\label{eq:Wdiff}
- \frac{d}{du}\Bigl[W(\phi_{0,\sigma}, \phi_{1,\sigma})(u) - \Pi_\sigma(u)\Bigr] = \phi_{0,\sigma}(u)^2 - S_\sigma(u) = \ord_{g,\sigma}(u^{-3}).
+ W(\phi_{0,\sigma},\phi_{1,\sigma})'=\phi_{0,\sigma}^2,
+ \qquad W(\phi_{0,\sigma},\phi_{1,\sigma})(0)=0.
 \end{equation}
-Because every $u^1, u^{1\pm 2\ii s}, u^{-1}, u^{-1\pm 2\ii s}$ term is subtracted inside \eqref{eq:Wdiff}, $W(\phi_{0,\sigma}, \phi_{1,\sigma})(u) - \Pi_\sigma(u)$ admits a finite limit as $u \to \infty$ with no residual unsubtracted oscillations, equal to $\mathcal{I}_\sigma(g)$. Substituting the large-$u$ expansion of $\phi_{0,\sigma}$ and $\phi_{1,\sigma}$ gives
+The homogeneous part of $\phi_{1,\sigma}$ contributes $2\ii s|\Ai_{\sigma,-}|^2(D_{\sigma,+}^I-D_{\sigma,-}^I)=4s|\Ai_{\sigma,-}|^2\Im D_{\sigma,-}^I$. For monomials, $W(u^a,u^b)=(b-a)u^{a+b-1}$. The pair of spatial and energy corrections with opposite exponents therefore contributes
+\[
+ K_I=(4+2\ii s)a_-b_+ +(4-2\ii s)a_+b_-
+ =\frac{g}{2(1+s^2)^2}.
+\]
+For example $W(a_-u^{\alpha_--2},b_+u^{\alpha_++2})=(4+2\ii s)a_-b_+$. The constant contributions from the logarithmic derivatives are $c_-+c_+=0$. All remaining growing and oscillatory terms reproduce $\Pi_\sigma$. Subtracting it and taking the limit in \eqref{eq:Wdiff} gives
 \begin{equation}\label{eq:I_WI}
- \frac{\mathcal{I}_\sigma(g)}{|\Ai_{\sigma,-}|^2} = 4s\,\Im(D_{\sigma,-}^I) + K_I(g), \qquad
- K_I(g) := (4+2\ii s)a_- b_+ + (4-2\ii s)a_+ b_- = \frac{g}{2(1+s^2)^2}.
+ J_\sigma:=\frac{\mathcal I_\sigma}{|\Ai_{\sigma,-}|^2}
+ =4s\Im D_{\sigma,-}^I+K_I.
 \end{equation}
 
-For the outer Wronskian, $\frac{d}{dz} W(f_0, f_1)(z) = g z^{-4} f_0(z)^2 = g z^{-3} K_{\ii s}(z)^2$ and exponential decay at infinity give $W(f_0, f_1)(z) = -g\int_z^\infty t^{-3} K_{\ii s}(t)^2\,dt$. The classical Mellin integral \cite{Lozier2003NistDigital}
-\begin{equation}\label{eq:Mellin}
- \mathcal{M}_s(\mu) := \int_0^\infty t^{\mu-1} K_{\ii s}(t)^2\,dt
- = \frac{2^{\mu-3}}{\Gamma(\mu)}\,\Gamma\!\left(\frac{\mu}{2}\right)^2\Gamma\!\left(\frac{\mu}{2}+\ii s\right)\Gamma\!\left(\frac{\mu}{2}-\ii s\right), \qquad \Re\mu > 0,
-\end{equation}
-continues meromorphically to a neighborhood of $\mu = -2$, where subtracting all divergent and oscillatory small-$z$ monomials ($z^{-3\pm 2\ii s}, z^{-3}, z^{-1\pm 2\ii s}, z^{-1}$) matches the $\varepsilon^0$ Laurent constant at $\mu = -2 + \varepsilon$:
+\subsection{Outer finite part and Mellin continuation}
+The outer equations give $W(f_0,f_1)'=g z^{-4}f_0^2$. Their decay at infinity fixes the integration constant,
 \[
- \mathcal{M}_s(-2+\varepsilon) = \frac{|\Gamma(\ii s)|^2}{4(1+s^2)}\left[\frac{1}{\varepsilon} + \log 2 - \frac{1}{2} + \Re\Psi(-1+\ii s)\right] + \ord(\varepsilon).
+ W(f_0,f_1)(z)=-g\int_z^\infty t^{-3}K_{\ii s}(t)^2\,dt.
 \]
-Using $|C_+|^2 = \frac{1}{4}|\Gamma(\ii s)|^2$ and matching the outer Wronskian constant part gives
+For $\Re\mu>0$, the Mellin integral is
+\begin{equation}\label{eq:Mellin}
+ \mathcal M_s(\mu)=\int_0^\infty t^{\mu-1}K_{\ii s}(t)^2\,dt
+ =\frac{2^{\mu-3}}{\Gamma(\mu)}\Gamma(\mu/2)^2
+ \Gamma(\mu/2+\ii s)\Gamma(\mu/2-\ii s).
+\end{equation}
+One derivation inserts the Schwinger representations of $K_{\ii s}$ and $K_{-\ii s}$. The integral in $t$ yields $2^{\mu-1}(vw/(v+w))^{\mu/2}\Gamma(\mu/2)$. The factor $1/4$ from the two Bessel representations then leaves $2^{\mu-3}\Gamma(\mu/2)$. Substituting $v=rh$, $w=r(1-h)$, the remaining integrals are $\Gamma(\mu/2)$ and $\mathrm B(\mu/2-\ii s,\mu/2+\ii s)$, which proves \eqref{eq:Mellin}. Absolute convergence in this half-plane justifies the integrations.
+
+To continue to $\mu=-2$, split the integral at $t=1$ and subtract the terms of $K_{\ii s}(t)^2$ with powers $t^{\pm2\ii s},1,t^{2\pm2\ii s},t^2$. The subtracted integral is analytic for $\Re\mu>-4$ by its $O(t^4)$ remainder. Each subtracted monomial is continued as $1/(\mu+\lambda)$ if its power is $t^\lambda$. At $\mu=-2$ the nonoscillating $t^2$ term yields the simple pole. For any nonzero exponent $\rho$, the cutoff primitive $(1-z^\rho)/\rho$ has constant part $1/\rho$. For exponent zero it is $-\log z$ with zero constant part. This proves that the Laurent constant equals the finite part of the cutoff integral, including the oscillatory subtractions.
+
+Set $\mu=-2+\varepsilon$ and use the duplication form
+\[
+ \mathcal M_s(\mu)=\frac{\sqrt\pi}{4}
+ \frac{\Gamma(\mu/2)\Gamma(\mu/2+\ii s)\Gamma(\mu/2-\ii s)}{\Gamma((\mu+1)/2)}.
+\]
+The expansions $\Gamma(-1+\varepsilon/2)=-2/\varepsilon+\gamma_E-1+O(\varepsilon)$ and $\Psi(-1/2)=2-\gamma_E-2\log2$ give
+\begin{equation}\label{eq:MellinLaurent}
+ \mathcal M_s(-2+\varepsilon)=\frac{|\Gamma(\ii s)|^2}{4(1+s^2)}
+ \left[\frac1\varepsilon+\log2-\frac12+\Re\Psi(-1+\ii s)\right]+O_g(\varepsilon).
+\end{equation}
+Thus the finite part $J_O$ is the prefactor in \eqref{eq:MellinLaurent} times the expression after $1/\varepsilon$.
+
+The homogeneous outer contribution is $-4s|C_+|^2\Im D_+^O$. The regular--singular cross terms give
+\[
+ K_O=(-4+2\ii s)b_-a_+ +(-4-2\ii s)b_+a_-
+ =-\frac{g}{2(1+s^2)^2}=-K_I.
+\]
+Using $|C_+|^2=|\Gamma(\ii s)|^2/4$, comparison of the two finite parts gives
 \begin{equation}\label{eq:WO_const}
+ -4s\Im D_+^O+K_O=-\frac{g}{1+s^2}
+ \left[\log2-\frac12+\Re\Psi(-1+\ii s)\right].
+\end{equation}
+
+\subsection{Spectral coefficient and parity dependence}
+Write $H=g[\log2-1/2+\Re\Psi(-1+\ii s)]/(1+s^2)$. Equations \eqref{eq:I_WI} and \eqref{eq:WO_const} give $4s\Im(D_{\sigma,-}^I+D_+^O)=J_\sigma+H+K_O-K_I$. Since $K_O-K_I=-g/(1+s^2)^2$, multiplication by $-1/(4s^2)$ proves \eqref{eq:B} with the normalization used in the spectral phase. This completes the identification of the coefficients in Theorem~\ref{thm:main}.
+
+The outer terms are the same in both parity sectors. In particular
+\begin{equation}\label{eq:parityshift}
+ B_1(g)-B_0(g)=-\frac{J_1(g)-J_0(g)}{4s^2}.
+\end{equation}
+The origin boundary condition changes the global zero-energy solution and hence its normalized finite part. This gives the mathematical origin of the difference between the two constant spectral shifts. The complex connection coefficients $\Ai_{\sigma,\tau}$ determine the leading phases and the normalization of this finite part. The real coefficient $A(g)$ arises from the local resonance.
+
+\section{Near-critical behaviour}\label{sec:nearcrit}
+The following limits concern the coefficients of the fixed-$g$ expansion. The spectral estimates involve constants depending on $s=\sqrt{g-1/4}$.
+\begin{proposition}[Near-critical limit of $A(g)$ and $B_\sigma(g)$]\label{prop:nearcrit}
+For $\sigma \in \{0,1\}$ and $g = \frac{1}{4} + s^2$ with $s \downarrow 0$:
+\begin{equation}\label{eq:I_limit}
+ \lim_{s\downarrow 0} \frac{\mathcal{I}_\sigma(\frac{1}{4} + s^2)}{|\Ai_{\sigma,-}(s)|^2}
+ = \frac{3}{4}\log 2 - \frac{3}{8} + (-1)^{\sigma+1}\frac{\pi}{8}.
+\end{equation}
+Consequently, as $s \downarrow 0$,
+\begin{equation}\label{eq:AB_nearcrit}
 \begin{aligned}
- -4s\,\Im(D_+^O) + K_O(g) &= -\frac{g}{1+s^2}\left(\log 2 - \frac{1}{2} + \Re\Psi(-1+\ii s)\right), \\
- K_O(g) &:= (-4+2\ii s)b_- a_+ + (-4-2\ii s)b_+ a_- = -K_I(g).
+ A\!\left(\frac{1}{4}+s^2\right) &= \frac{1}{16s^2} + \frac{3}{16} + \ord(s^2), \\
+ \lim_{s\downarrow 0} s^2 B_\sigma\!\left(\frac{1}{4}+s^2\right)
+ &= -\frac{1}{4}\left[\log 2 - \frac{1}{2} - \frac{\gamma_E}{4} + (-1)^{\sigma+1}\frac{\pi}{8}\right],
 \end{aligned}
 \end{equation}
-Since $K_O=-K_I$, subtracting the outer identity from the inner one gives $4s\,\Im(D_{\sigma,-}^I+D_+^O)$ after subtraction of $2K_I$. Multiplication by $-1/(4s^2)$ establishes $-\frac{1}{s}\Im(D_{\sigma,-}^I + D_+^O) = B_\sigma(g)$ in \eqref{eq:B}.
+where $\gamma_E$ denotes Euler's constant. The limits of $s^2 B_\sigma$ are $+0.0859639543$ for $\sigma=0$ and $-0.1103855865$ for $\sigma=1$.
+\end{proposition}
 
 \begin{proof}[Proof of Proposition~\ref{prop:nearcrit}]
 At $g = \frac{1}{4} + s^2$ ($s \downarrow 0$), from \eqref{eq:Asigma} we have $|\Ai_{\sigma,-}(s)|^2 \asymp s^{-2} \to \infty$, so $\frac{1}{|\Ai_{\sigma,-}(s)|^2}\int_0^1 \phi_{0,\sigma}(u;s)^2\,du = \ord(s^2) \to 0$. Using $\Gamma(-\ii s)/\Gamma(\ii s) = -\exp(2\ii\gamma_E s + \ord(s^3))$ and digamma duplication/reflection identities for $\sigma \in \{0,1\}$ gives $\Ai_{\sigma,-}(s)^2/|\Ai_{\sigma,-}(s)|^2 = -\exp(\ii s c_\sigma + \ord(s^3))$ with $c_\sigma = 4 - 6\log 2 + (-1)^\sigma \pi$. Evaluating \eqref{eq:SPi} at $u=1$ cancels the $s^{-1}$ singularity identically in the real part, giving $-\Pi_\sigma(1;s)/|\Ai_{\sigma,-}(s)|^2 \to \frac{3}{4}\log 2 - \frac{3}{8} + (-1)^{\sigma+1}\frac{\pi}{8}$. For $u \ge 1$, the zero-energy Jost amplitude $\tilde\psi(u;s) := u^{-1/2+\ii s} F_-(u;s)$ solves
@@ -458,6 +518,8 @@ Since $|\frac{\sin(s\log(v/u))}{s}| \le \log\frac{v}{u}$ for all $s > 0$, the in
 \end{proof}
 
 %======================================================================
+The first term in $A(g)$ also gives $\lim_{s\downarrow0}s^4 C(1/4+s^2)=1/128$. Uniformity of the spectral remainder in a joint limit $p\downarrow0$, $s\downarrow0$ would require bounds beyond those proved here. Dominated convergence establishes the coefficient limits, while the observed $O(s^2)$ approach of the normalized integral is a numerical observation.
+
 \section{Numerical verification}\label{sec:numerics}
 %======================================================================
 
@@ -482,14 +544,14 @@ $g$ & $A(g)$ & $2A(g)^2$ & $B_0(g)$ & $B_1(g)$ \\
 \end{tabular}
 \end{table}
 
-Eigenvalues $p_{n,\sigma}$ are computed independently without using $A$ or $B_\sigma$ in root finding by two primary arbitrary-precision ODE solvers: (i) a Liouville--Pr\"ufer solver in $u = \sinh t$ and (ii) a logarithmic Wronskian solver in $x = \log(1+u)$ matching against the outer Bessel--Jost logarithmic derivative at $z = Y \ge 70$ (Appendix~\ref{app:numerics}). Although these two methods share the exact origin parity and outer Bessel boundary conditions, they employ distinct coordinates, state representations, and integration step controls. As a third independent discretization check on an eight-level representative subset ($g \in \{0.5, 1, 2.5, 5\}$), we verify an order-36 adaptive Taylor ODE solver in $u$ at 36 decimal digits, integrator tolerance $10^{-22}$, and outer cutoff $Y=38$; its maximum relative discrepancy against the primary root is $9.54\times 10^{-23}$ (at $g=5,\sigma=1,n=5$), while all seven remaining subset points agree to $1.2\times 10^{-31}$--$4.2\times 10^{-28}$, and primary two-solver differences on deepened $g=0.5, 1, 2.5, 5$ levels reach $\lesssim 10^{-68}$ at up to $90$-digit working precision.
+The eigenvalues used here were computed without $A$ or $B_\sigma$ in the quantization condition. One method integrates a Liouville--Pr\"ufer equation from a recessive Bessel boundary condition. The other matches outward and inward solutions in a logarithmic coordinate, with a third-order WKB logarithmic derivative for the full Lorentzian potential at the outer boundary. Both use the same extrapolation integrator and parity conditions, but different variables and outer approximations. The saved checks increase the outer cutoff, tighten the integration tolerance and vary the matching point. Their discrepancies provide an empirical error estimate. An order-36 Taylor integrator supplies a further check on eight levels, using the Bessel boundary condition at $Y=38$. Its maximum relative discrepancy is $9.54\times10^{-23}$. Agreement of these calculations tests integration and boundary sensitivity without supplying an interval bound on the exact eigenvalue.
 
 Combining the deduplicated baseline and deep-threshold datasets yields $123$ unique levels $(g, \sigma, n)$: $22$ non-threshold levels and $101$ threshold levels defined explicitly by $n \ge 1$ and $p_0 < 0.15$. We monitor the scaled diagnostics
 \begin{equation}\label{eq:diags}
  Q_p := \frac{R_p}{p^4 L^2}, \qquad Q_0 := \frac{R_0}{p_0^4 L_0^2}, \qquad
  T_0^{\mathrm{diag}} := \frac{R_0 - 2A(g)^2 p_0^4 L_0^2}{p_0^4(1 + |L_0|)},
 \end{equation}
-propagating itemized uncertainties from $p$, $p_0$, $A$, $B_\sigma$, and exact denominator derivatives in arbitrary-precision arithmetic. All $101/101$ threshold levels are resolved to $\le 5\%$ relative uncertainty on $R_0$ and $\le 0.5\%$ of $2A^2$ on both $Q_p$ and $Q_0$; for $T_0^{\mathrm{diag}}$, $100/101$ levels pass $\le 5\%$ relative uncertainty, while the deepest level $(g=0.5, \sigma=0, n=6)$ at $p_0 \approx 1.87\times 10^{-17}$ has $5.7\%$ relative uncertainty on the double-subtracted residual $T_0^{\mathrm{diag}}$ and is marked as unresolved in Figure~\ref{fig:remainder}. Table~\ref{tab:errors} illustrates the order-by-order reduction in relative momentum error $|p - p^{\mathrm{approx}}|/p$ across representative resolved levels.
+propagating the estimated uncertainties from $p$, $p_0$, $A$, $B_\sigma$, and exact denominator derivatives in arbitrary-precision arithmetic. All $101/101$ threshold levels are resolved to $\le 5\%$ relative uncertainty on $R_0$ and $\le 0.5\%$ of $2A^2$ on both $Q_p$ and $Q_0$; for $T_0^{\mathrm{diag}}$, $100/101$ levels pass $\le 5\%$ relative uncertainty, while the deepest level $(g=0.5, \sigma=0, n=6)$ at $p_0 \approx 1.87\times 10^{-17}$ has $5.7\%$ relative uncertainty on the double-subtracted residual $T_0^{\mathrm{diag}}$ and is marked as unresolved in Figure~\ref{fig:remainder}. Table~\ref{tab:errors} illustrates the order-by-order reduction in relative momentum error $|p - p^{\mathrm{approx}}|/p$ across representative resolved levels.
 
 \begin{table}[!htbp]
 \centering
@@ -520,13 +582,13 @@ Figures~\ref{fig:errors}--\ref{fig:remainder} follow the residuals along the geo
 \end{figure}
 
 \begin{figure}[!htbp]\centering
-\includegraphics[width=0.92\linewidth,height=0.38\textheight,keepaspectratio]{figures/figure3.pdf}
-\caption{Absolute logarithmic residuals versus node index $n$ at $g=0.5$ and $g=2.5$ for even states. Dashed curves give the two smallest residuals for odd states.}\label{fig:errors}
+\includegraphics[width=0.92\linewidth,height=0.55\textheight,keepaspectratio]{figures/figure3.pdf}
+\caption{Relative momentum errors for four successive approximants at $g=0.5$ and $g=2.5$, with separate panels for the two parities. The approximants retain the indicated terms in the logarithmic expansion.}\label{fig:errors}
 \end{figure}
 
 \begin{figure}[!htbp]\centering
 \includegraphics[width=0.95\linewidth,height=0.39\textheight,keepaspectratio]{figures/figure4.pdf}
-\caption{Normalized fourth-order diagnostics $Q_0/(2A(g)^2)$ (left) and $Q_p/(2A(g)^2)$ (right) versus $1/|\log p_0|$ across all $101$ threshold states, illustrating convergence toward the limits $1$ (Theorem~\ref{thm:main}(2)) and $0$ (Theorem~\ref{thm:main}(1)).}\label{fig:Qconv}
+\caption{Normalized fourth-order diagnostics $Q_0/(2A(g)^2)$ (left) and $Q_p/(2A(g)^2)$ (right) versus $1/|\log p_0|$ across all $101$ threshold states, illustrating convergence toward the limits $1$ (Corollary~\ref{cor:explicit}) and $0$ (Theorem~\ref{thm:main}).}\label{fig:Qconv}
 \end{figure}
 
 \begin{figure}[!htbp]\centering
@@ -540,18 +602,55 @@ Figures~\ref{fig:errors}--\ref{fig:remainder} follow the residuals along the geo
 \end{figure}
 
 %======================================================================
+
+\section{Application to the two-photon Rabi model}\label{sec:rabi}
+In frequency units, the Hamiltonian is
+\begin{equation}\label{eq:rabiH}
+ \frac{H_{\rm R}}\hbar=\omega_0 S_z+\omega a^\dagger a
+ +2\epsilon\bigl((a^\dagger)^2+a^2\bigr)S_x,
+\end{equation}
+where $S_j$ are spin-$1/2$ operators and $[a,a^\dagger]=1$. We take $\omega>0$. With $a=(x+\partial_x)/\sqrt2$, $a^\dagger=(x-\partial_x)/\sqrt2$, and a spin rotation interchanging $S_z$ and $S_x$, the diagonal quadratic forms have kinetic and potential coefficients $1/2\mp\epsilon/\omega$. At $\epsilon_c=\omega/2$ one becomes multiplication by $x^2-1/2$ and the other becomes $-\partial_x^2-1/2$. This gives the collapse edge $E_c=-\hbar\omega/2$ and the coupled equations, in a suitable spin basis,
+\begin{equation}\label{eq:rabispinor}
+ (x^2-\mathcal E)\psi_1+\eta\psi_2=0,\qquad
+ -\psi_2''+\eta\psi_1=\mathcal E\psi_2,
+\end{equation}
+where $\mathcal E=E_{\rm R}/(\hbar\omega)+1/2$ and $\eta=\omega_0/(2\omega)$.
+
+For a bound state below the edge, write $\mathcal E=-\kappa^2$, $\kappa>0$. Eliminating $\psi_1=-\eta\psi_2/(x^2+\kappa^2)$ and setting $u=x/\kappa$ gives
+\begin{equation}\label{eq:rabimap}
+ -\frac{d^2\psi_2}{du^2}-\frac{\eta^2}{1+u^2}\psi_2
+ =-\kappa^4\psi_2,\qquad g=\eta^2,\quad p=\kappa^2.
+\end{equation}
+In the potential term of \eqref{eq:rabimap}, $\eta^2$ is the square of the frequency ratio defined above. This reproduces the Lorentzian reduction of Lo \cite{Lo2020Demystifying}. The reconstructed component belongs to $L^2$ because $1/(x^2+\kappa^2)$ is bounded for every bound state. It has the same spatial parity as $\psi_2$. The boson parity $(-1)^{a^\dagger a}$ commutes with \eqref{eq:rabiH}, so its even and odd sectors correspond to $\sigma=0,1$ of the scalar problem. The spin rotation preserves that spatial symmetry.
+
+The binding gap is therefore $\Delta E=E_c-E_{\rm R}=\hbar\omega p$. The supercritical tower corresponds to $|\omega_0|>\omega$. The mapping is known, and its use here transfers the spectral corrections of Corollary~\ref{cor:explicit} to the surviving gaps.
+
+\begin{corollary}[Binding gaps at collapse]\label{cor:rabi}
+At fixed $g=(\omega_0/2\omega)^2>1/4$ and fixed parity, let $\Delta E^{(0)}=\hbar\omega p_0$. As $n\to\infty$,
+\begin{equation}\label{eq:rabi_gap}
+ \frac{\Delta E}{\Delta E^{(0)}}
+ =1+A p_0^2 L_0+B_\sigma p_0^2+\frac52 A^2p_0^4L_0^2
+ +O_{g,\sigma}(p_0^4(1+|L_0|)).
+\end{equation}
+For the Lorentzian energy $E=-p^2$, the corresponding ratio is
+\begin{equation}\label{eq:energy_ratio}
+ \frac E{E^{(0)}}=1+2A p_0^2 L_0+2B_\sigma p_0^2
+ +6A^2p_0^4L_0^2+O_{g,\sigma}(p_0^4(1+|L_0|)).
+\end{equation}
+\end{corollary}
+To verify the coefficients, put $\delta=\log(p/p_0)$. For fixed $k$, Taylor's formula gives $e^{k\delta}=1+k\delta+k^2\delta^2/2+O(\delta^3)$. Corollary~\ref{cor:explicit} supplies $2kA^2$ from $k\delta$ and $k^2A^2/2$ from $\delta^2$. Their sum is $(2k+k^2/2)A^2$, giving \eqref{eq:rabi_gap} for $k=1$ and \eqref{eq:energy_ratio} for $k=2$. All cross terms with $B_\sigma$ have at most one logarithm at this order.
+
 \section{Discussion}\label{sec:discussion}
 %======================================================================
 
-The first correction samples the $g u^{-4}$ term of the potential through the resonance at $(j,k)=(1,1)$. Both parity sectors therefore have the same $A$. The finite part of the zero-energy norm samples the core and distinguishes the two values of $B_\sigma$. In the numerical grid their difference is largest at the weakest coupling (Table~\ref{tab:coeffs}).
+The geometric law fixes the scale on which the corrections are measured. Relative to that law, $A p_0^2\log p_0$ is asymptotically larger than $B_\sigma p_0^2$, but the latter determines the parity dependence at this order. The zero-energy finite part retains information about propagation through the core. Equation~\eqref{eq:parityshift} isolates this information by cancellation of the common outer contribution. The numerical sequence shows the reduction of error on retaining $B_\sigma$ after $A$, even when the logarithmic term already gives a small absolute error.
 
-As $g\downarrow1/4$ the two overlap exponents coalesce. The inverse matching matrix then grows as $1/s$. The finite limits of $s^2 B_\sigma$ describe the coefficients on approach to this point, while a simultaneous limit in $n$ and $g$ requires new spectral estimates.
+The coefficient $C=2A^2$ contains no additional global integral. Its determination nevertheless requires the sharper implicit remainder in Theorem~\ref{thm:main}. A bound $O(p^4\log^2p)$ would leave its value undetermined. The resonant exponential factorization proves the needed cancellation for the retained terms. Contributions linear in $p^4\log p$ remain in the error, and their coefficients require further finite parts.
 
-%======================================================================
+For the Rabi model the same momentum series describes the binding gap, making the constant parity shift directly relevant to the two near-edge ladders. The different quadratic-log coefficients in \eqref{eq:rabi_gap} and \eqref{eq:energy_ratio} follow from the linear and quadratic dependence of those observables on $p$. As the coupling approaches criticality, $A$ and $B_\sigma$ grow as $s^{-2}$ and $C$ as $s^{-4}$. The overlap exponents coalesce and the inverse matching matrix grows as $1/s$. The coefficient limits therefore do not by themselves establish a uniform spectral expansion.
+
 \section{Conclusion}\label{sec:conclusion}
-%======================================================================
-
-For each fixed supercritical coupling, the implicit phase determines the shallow levels up to $O(p^4(1+|\log p|))$. Its re-expansion about the geometric sequence fixes the quadratic logarithm in the momentum and in the binding gap below Rabi collapse. Determining the coefficient of the remaining single logarithm requires the next finite parts of the matching calculation.
+The first departures from geometric accumulation in the supercritical Lorentzian well are described by an explicitly determined logarithmic coefficient and a parity-dependent finite part. Matching the exact inner and outer Cauchy data gives a remainder smaller than the quadratic logarithm at the next order. The explicit coefficient $2A^2$ then follows from the change to the leading geometric momentum. The near-critical coefficient limits and the Rabi binding-gap expansion connect these results to the loss of the supercritical tower at criticality and to spectral collapse. The numerical data test the successive contributions and the remainder scales, subject to the stated resolution criteria. A uniform critical expansion and the remaining single-logarithmic and constant terms at fourth order remain open.
 
 \appendix
 
@@ -572,7 +671,7 @@ To extract explicit inner and outer channel polynomials with weighted $C^1$ tail
 The coefficient quadrature was repeated with tanh--sinh quadrature at 82 digits and $t_{\max}=22$, and with Gauss--Legendre quadrature at 68 digits and $t_{\max}=20$. Two primary root-finding algorithms solve \eqref{eq:sch} directly in arbitrary-precision \texttt{mpmath} arithmetic:
 \begin{enumerate}
  \item \emph{Liouville--Pr\"ufer method.} Setting $u = \sinh t$ and $\phi(\sinh t) = \sqrt{\cosh t}\,v(t)$ maps \eqref{eq:sch} exactly to $v'' + Q(t,p)v = 0$ with $Q(t,p) = s^2 + \frac{3}{4}\sech^2 t - p^2\cosh^2 t$, integrated by Bulirsch--Stoer--Gragg extrapolation using the Pr\"ufer angle $\vartheta' = s + \frac{Q-s^2}{s}\sin^2\vartheta$ matched at $t_m$ against the decaying Bessel logarithmic derivative at $z = Y$.
- \item \emph{Logarithmic Wronskian method.} Setting $x = \log(1+u)$ solves $\phi_{xx} - \phi_x + e^{2x}[g/(1+(e^x-1)^2)-p^2]\phi = 0$ independently from $x=0$ and from $x_b = \log(1+Y/p)$ to $x_m$, selecting roots via the normalized Wronskian and exact Sturm node count.
+ \item \emph{Logarithmic Wronskian method.} Setting $x = \log(1+u)$ solves $\phi_{xx} - \phi_x + e^{2x}[g/(1+(e^x-1)^2)-p^2]\phi = 0$ from $x=0$ and from $x_b = \log(1+Y/p)$ to $x_m$, selecting roots via the normalized Wronskian and Sturm node count. The outer condition uses $-k-k\prime/(2k)+(3k\prime{}^2-2kk\prime\prime)/(8k^3)$ with $k(u)=\sqrt{p^2-g/(1+u^2)}$, evaluated beyond the turning point.
 \end{enumerate}
 A third discretization on an eight-level subset uses an adaptive order-36 Taylor ODE integrator in $u$ at $36$ digits, tolerance $10^{-22}$, and cutoff $Y=38$.
 
