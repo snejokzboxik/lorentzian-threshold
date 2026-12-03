@@ -1,5 +1,18 @@
 # Changelog
 
+## Unified scientific revision — 3 December 2026
+
+- Preserved the preceding state with tag final-review-round2-start and imported the newly supplied earlier manuscript, original scripts and numerical records in a separate commit.
+- Adopted the higher-order title and reorganized the article around A(g), B_sigma(g) and C(g) as a single quantization result.
+- Split the implicit main theorem from the explicit corollary and moved critical coefficient limits and the Rabi application to dedicated sections.
+- Expanded the parity-coefficient derivation with both Wronskian constants, an explicit Mellin derivation, subtraction continuation and parity difference.
+- Added a differentiated residual-source lemma and finite-source induction to justify the formal coefficients in exact solutions.
+- Corrected two explanatory identities in the supplement and clarified homogeneous propagation between inhomogeneous orders.
+- Derived the Rabi spinor reduction, units, parity correspondence and the two energy-ratio coefficients.
+- Corrected the description of solver boundaries from the implementation. Added a stored-root comparison of Bessel and full-potential WKB derivatives, without root searches.
+- Reworked the error-progression plot to display all four momentum approximants for both parities and removed obsolete theorem labels from numerical plots. Enlarged figure typography.
+- Added MATHEMATICAL_AUDIT.md, NOVELTY_AUDIT.md, NUMERICAL_VALIDATION.md, NOTATION.md and REMAINING_ISSUES.md, with saved-data validation code and metadata evidence.
+
 ## Final review — 3 December 2026
 
 - Preserved all 72 original file contents in a baseline commit on main. Created the private GitHub repository and the manuscript/final-review branch.

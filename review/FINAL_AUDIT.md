@@ -1,3 +1,5 @@
+This report records the preceding 16-page revision. The current unified revision is audited in [MATHEMATICAL_AUDIT.md](../MATHEMATICAL_AUDIT.md), [NOVELTY_AUDIT.md](../NOVELTY_AUDIT.md) and [NUMERICAL_VALIDATION.md](../NUMERICAL_VALIDATION.md).
+
 # Mathematical review of the revised Lorentzian manuscript
 
 3 December 2026. Scope: fixed supercritical coupling, within-parity index tending to infinity. The near-critical statement concerns the coefficients. Original archive SHA-256 `e527302eb280403ea753c6d55f7e06afa30675fc58f5cd150e8e894d1c2c380d`. All 72 file contents were compared byte for byte with the blobs in the baseline commit `a8c90e80881272e61ece7ee54818744b10ba7b31`.

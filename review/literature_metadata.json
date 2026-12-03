@@ -1,0 +1,425 @@
+[
+  {
+    "DOI": "10.1103/physreva.63.042102",
+    "title": [
+      "Threshold properties of attractive and repulsive<mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mml:mrow><mml:msup><mml:mrow><mml:mn>1</mml:mn><mml:mo>/</mml:mo><mml:mi>r</mml:mi></mml:mrow><mml:mrow><mml:mn>2</mml:mn></mml:mrow></mml:msup></mml:mrow></mml:math>potentials"
+    ],
+    "author": [
+      {
+        "given": "Michael J.",
+        "family": "Moritz",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Christopher",
+        "family": "Eltschka",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Harald",
+        "family": "Friedrich",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Physical Review A"
+    ],
+    "volume": "63",
+    "issue": "4",
+    "page": null,
+    "article-number": "042102",
+    "published": {
+      "date-parts": [
+        [
+          2001,
+          3,
+          12
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1103/physreva.63.042102",
+    "abstract": null,
+    "link": [
+      {
+        "URL": "http://link.aps.org/article/10.1103/PhysRevA.63.042102",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "syndication"
+      },
+      {
+        "URL": "http://harvest.aps.org/v2/journals/articles/10.1103/PhysRevA.63.042102/fulltext",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ]
+  },
+  {
+    "DOI": "10.1103/physreva.64.022101",
+    "title": [
+      "Near-threshold quantization and level densities for potential wells with weak inverse-square tails"
+    ],
+    "author": [
+      {
+        "given": "Michael J.",
+        "family": "Moritz",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Christopher",
+        "family": "Eltschka",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Harald",
+        "family": "Friedrich",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Physical Review A"
+    ],
+    "volume": "64",
+    "issue": "2",
+    "page": null,
+    "article-number": "022101",
+    "published": {
+      "date-parts": [
+        [
+          2001,
+          7,
+          6
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1103/physreva.64.022101",
+    "abstract": null,
+    "link": [
+      {
+        "URL": "http://link.aps.org/article/10.1103/PhysRevA.64.022101",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "syndication"
+      },
+      {
+        "URL": "http://harvest.aps.org/v2/journals/articles/10.1103/PhysRevA.64.022101/fulltext",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ]
+  },
+  {
+    "DOI": "10.1038/s41598-026-72109-6",
+    "title": [
+      "Exact even-odd phase offsets in the geometric threshold spectrum of a Lorentzian well"
+    ],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-8986-6852",
+        "authenticated-orcid": false,
+        "given": "Artur",
+        "family": "Ishkhanyan",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Scientific Reports"
+    ],
+    "volume": null,
+    "issue": null,
+    "page": null,
+    "article-number": null,
+    "published": {
+      "date-parts": [
+        [
+          2026,
+          9,
+          19
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1038/s41598-026-72109-6",
+    "abstract": null,
+    "link": [
+      {
+        "URL": "https://www.nature.com/articles/s41598-026-72109-6",
+        "content-type": "text/html",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      }
+    ]
+  },
+  {
+    "DOI": "10.1002/prop.70166",
+    "title": [
+      "Spectrum of the Lorentzian Potential Well Across Scales: From Anharmonic States to the Geometric Threshold Tower"
+    ],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-8986-6852",
+        "authenticated-orcid": false,
+        "given": "Artur M.",
+        "family": "Ishkhanyan",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Institute For Physical Research NAS of Armenia  Ashtarak Armenia"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "V. Ara",
+        "family": "Apkarian",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Chemistry University of California Irvine  Irvine California USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Fortschritte der Physik"
+    ],
+    "volume": "74",
+    "issue": "11",
+    "page": null,
+    "article-number": "e70166",
+    "published": {
+      "date-parts": [
+        [
+          2026,
+          11
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1002/prop.70166",
+    "abstract": "<jats:title>ABSTRACT</jats:title>\n                  <jats:p>The Lorentzian potential well combines a smooth analytic core with an attractive inverse‐square tail, so different parts of its bound‐state spectrum are governed by different approximation mechanisms. We quantify the crossover from core‐dominated anharmonic states to the discrete‐scale‐invariant threshold spectrum using complementary analytical and numerical approximations. Deep low‐lying states are treated by a strong‐coupling anharmonic expansion including the first inverse‐square‐root correction. For intermediate states, the classical action is evaluated exactly in complete elliptic integrals, yielding an implicit WKB quantization rule and a simple endpoint‐matched elementary surrogate. Near threshold, previously established zero‐energy core‐to‐tail matching provides the parity‐resolved threshold prefactors and the geometric spectrum governed by the quantum‐shifted parameter . The phase unwrapping and branch assignment are verified numerically at three supercritical couplings. A complementary Rayleigh–Ritz treatment gives an exact trigamma expression for a hyperbolic‐secant trial state and a smooth Gaussian‐core/exponential‐tail ansatz with analytic Bessel–Bickley expectation values. The optimized core‐tail ground‐state energy remains within about 0.3% of the numerical result over three orders of magnitude in coupling strength. Numerical spectra and wave functions show quantitatively how the anharmonic, semiclassical, variational, and inverse‐square descriptions take over across the spectrum.</jats:p>",
+    "link": [
+      {
+        "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1002/prop.70166",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://onlinelibrary.wiley.com/doi/full-xml/10.1002/prop.70166",
+        "content-type": "application/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1002/prop.70166",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ]
+  },
+  {
+    "DOI": "10.1080/10652469.2026.2750861",
+    "title": [
+      "Heun quantization of the Lorentzian potential well"
+    ],
+    "author": [
+      {
+        "given": "Tigran",
+        "family": "Shahverdyan",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "NAS of Armenia",
+            "place": [
+              "Ashtarak, Armenia"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-8986-6852",
+        "authenticated-orcid": false,
+        "given": "Artur",
+        "family": "Ishkhanyan",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "NAS of Armenia",
+            "place": [
+              "Ashtarak, Armenia"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Integral Transforms and Special Functions"
+    ],
+    "volume": null,
+    "issue": null,
+    "page": "1-21",
+    "article-number": null,
+    "published": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          5
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1080/10652469.2026.2750861",
+    "abstract": null,
+    "link": [
+      {
+        "URL": "https://www.tandfonline.com/doi/pdf/10.1080/10652469.2026.2750861",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://www.tandfonline.com/doi/full-xml/10.1080/10652469.2026.2750861",
+        "content-type": "application/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://www.tandfonline.com/doi/pdf/10.1080/10652469.2026.2750861",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ]
+  },
+  {
+    "DOI": "10.1038/s41598-020-71637-z",
+    "title": [
+      "Demystifying the spectral collapse in two-photon Rabi model"
+    ],
+    "author": [
+      {
+        "given": "C. F.",
+        "family": "Lo",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Scientific Reports"
+    ],
+    "volume": "10",
+    "issue": "1",
+    "page": null,
+    "article-number": "14792",
+    "published": {
+      "date-parts": [
+        [
+          2020,
+          9,
+          9
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1038/s41598-020-71637-z",
+    "abstract": "<jats:title>Abstract</jats:title><jats:p>We have investigated the eigenenergy spectrum of the two-photon Rabi model at the critical coupling, particularly the special feature “spectral collapse”, by means of an elementary quantum mechanics approach. The eigenenergy spectrum is found to consist of both a set of discrete energy levels and a continuous energy spectrum. Each of these eigenenergies has a two-fold degeneracy corresponding to the spin degree of freedom. The discrete eigenenergy spectrum has a one-to-one mapping with that of a particle in a “Lorentzian function” potential well, and the continuous energy spectrum can be derived from the scattering problem associated with a potential barrier. The number of bound states available at the critical coupling is determined by the energy difference between the two atomic levels so that the extent of the “spectral collapse” can be monitored in a straightforward manner.</jats:p>",
+    "link": [
+      {
+        "URL": "https://www.nature.com/articles/s41598-020-71637-z.pdf",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://www.nature.com/articles/s41598-020-71637-z",
+        "content-type": "text/html",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://www.nature.com/articles/s41598-020-71637-z.pdf",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ]
+  }
+]
