@@ -1,0 +1,10 @@
+MiKTeX 25.12 Portable, pdfTeX 1.40.28.
+Article: pdfLaTeX, BibTeX, pdfLaTeX twice. 19 pages.
+Supplement: repeated pdfLaTeX until stable. 16 pages.
+Both compiled from the extracted ten-file Overleaf ZIP.
+Final logs have no unresolved citations/references, changed-label warnings or overfull boxes.
+All article and supplement pages rendered and visually inspected at overview scale.
+Error-progression figure, finite-part calculation and source-bound lemma inspected at higher resolution.
+Original numerical CSVs, historical proof_src files and IOP class match main byte for byte.
+The earlier supplied manuscript source matches reference/previous_iop_manuscript.tex byte for byte.
+No eigenvalue root search or bulk spectral computation was run.
