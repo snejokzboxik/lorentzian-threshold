@@ -1,0 +1,1415 @@
+% Author manuscript for Journal of Physics A: Mathematical and Theoretical
+% Main file: iopjournal-template.tex; compiler: pdfLaTeX
+\documentclass{iopjournal}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs}
+\usepackage{microtype,graphicx,float,ragged2e}
+\usepackage[section]{placeins}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning}
+\pgfplotsset{compat=1.18}
+\hypersetup{hidelinks,hypertexnames=false}
+\setlength{\headheight}{15pt}
+\allowdisplaybreaks[2]
+\emergencystretch=2em
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\Ai}{\mathcal A}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\pr}{\partial}
+\newcommand{\pp}{p_{n,\sigma}^{(0)}}
+\newcommand{\ps}{p_{n,\sigma}}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+
+\begin{document}
+
+\articletype{Paper}
+
+\title{Next-order threshold quantization in a Lorentzian well: logarithmic corrections and parity-dependent constants}
+
+\author{Yaroslav Belov\orcid{0009-0004-3895-2303}}\par
+\vspace{2mm}
+\affil{ITMO University, St Petersburg, Russia}\par
+\email{ybelov@itmo.ru}\par
+\vspace{3mm}
+
+\keywords{Lorentzian potential well, inverse-square tail, threshold spectrum, asymptotic quantization, parity, Jost solutions}
+
+\begin{abstract}
+We study the discrete spectrum of the one-dimensional Schr\"odinger operator $H_g=-d^2/du^2-g/(1+u^2)$ on $\mathbb R$ at supercritical coupling $g>1/4$, where negative eigenvalues accumulate at the continuous-spectrum threshold in two geometric sequences corresponding to even and odd states. Starting from the known closed-form leading threshold scales and even--odd phase offsets, we derive the next order of the threshold quantization condition by matched asymptotic expansions of the inner (zero-energy hypergeometric) and outer (modified Bessel--Jost) solutions. For fixed $g>1/4$ and $n\to\infty$, we establish the asymptotic expansion
+\[
+\log(\ps/\pp)=A(g)\,(\pp)^2\log \pp+B_\sigma(g)\,(\pp)^2+\ord_{g,\sigma}\!\big((\pp)^3[1+|\log \pp|]\big),
+\]
+where $\ps$ is the bound-state momentum, $\pp$ is the leading-order threshold prediction, $\sigma\in\{0,1\}$ labels parity, and $A(g)=g/\big[4(g-\tfrac14)(g+\tfrac34)\big]$ is a parity-independent rational function of the coupling. The non-logarithmic, parity-dependent coefficient $B_\sigma(g)$ is determined analytically without fitting to eigenvalues: it is expressed through an absolutely convergent finite-part integral of the zero-energy solution together with gamma and digamma functions arising from a Mellin continuation. A weighted $C^1$ Frobenius--Volterra framework retaining all terms of order $p^2$ and their first derivatives at the overlap scale $U=p^{-1/2}$ controls the matching error. Numerical comparisons using two independent shooting formulations support the expansion and demonstrate a substantial accuracy gain over the leading threshold law.
+\end{abstract}
+
+\vspace{1ex}
+\justifying
+
+
+\section{Introduction}
+
+The spectral properties of a quantum particle in an attractive potential well depend not only on the strength of the interaction but also on how the potential varies in space. Deeply bound states are predominantly localized near the minimum of the well, whereas weakly bound states extend over much larger distances and become increasingly sensitive to its asymptotic behaviour. This distinction is particularly important near the continuum threshold, where the binding energy approaches zero and the spatial extent of the wave function grows. The long-range decay of the potential can then determine not only the distribution of the highest bound-state energies but also whether the discrete spectrum contains finitely or infinitely many levels.
+
+An important example is provided by potentials with an attractive inverse-square tail, $V(x)\sim-C/x^2$ as $|x|\to\infty$, where $x$ is the spatial coordinate and $C>0$ characterizes the long-range interaction strength. The inverse-square decay occupies a special position in spectral theory because the kinetic and potential terms have the same scaling with distance. When the attraction exceeds a critical strength, the spectrum contains infinitely many negative-energy eigenvalues accumulating at the continuum threshold. Their binding energies follow an asymptotically geometric sequence, so the ratio of successive binding energies approaches a nonzero constant smaller than unity. This phenomenon has been investigated extensively in the theory of inverse-square interactions and threshold spectral asymptotics \cite{Case1950SingularPotentials,Kirsch1988CorrectionsClassical,Moritz2001NearthresholdQuantization,Hassell2008EigenvaluesSchrdinger}. Although the long-range tail determines the geometric accumulation rate, the positions of individual energy levels also depend on the behaviour of the potential at finite distances.
+
+The Lorentzian potential well offers a particularly useful setting in which to examine this relationship. Its physical potential is $V(x)=-V_0/[1+(x/a)^2]$, where $V_0>0$ is the well depth and $a>0$ is its characteristic width. For a particle of mass $m$, introducing the dimensionless coordinate $u=x/a$ and measuring energy in units of $\hbar^2/(2ma^2)$, with $\hbar$ denoting the reduced Planck constant, gives the dimensionless Schr\"odinger operator
+\begin{equation}\label{eq:H}
+H_g=-\frac{d^2}{du^2}-\frac{g}{1+u^2},\qquad u\in\mathbb R,
+\end{equation}
+where $g=2ma^2V_0/\hbar^2>0$ is the dimensionless coupling constant and $v_g(u)=-g/(1+u^2)$ denotes the dimensionless potential. Unlike a singular inverse-square potential, the Lorentzian well is smooth and finite at the origin, while its asymptotic behaviour remains proportional to $-g/u^2$. The potential therefore combines a regular central region with a long-range interaction capable of producing a nontrivial threshold spectrum, without requiring an additional boundary parameter at the origin.
+
+The regular central region and the inverse-square asymptotic behaviour of the Lorentzian potential are illustrated in Fig.~\ref{fig:potential}.
+
+The physical relevance of the Lorentzian well arises, in particular, from optical dipole trapping of neutral atoms. Along the propagation axis of a focused Gaussian laser beam, the optical trapping potential has a Lorentzian profile, with its characteristic spatial scale determined by the Rayleigh length of the beam \cite{Grimm2000OpticalDipole}. Such optical confinement underlies a range of modern experimental platforms, including neutral-atom quantum computing, quantum simulation, precision spectroscopy, and quantum metrology \cite{Kaufman2012Cooling,Henriet2020QuantumComputing,TweezerClocks2024}. While the harmonic approximation adequately describes low-lying motional states, highly excited and weakly bound states are increasingly sensitive to the finite depth and long-range spatial behaviour of the trapping potential. An accurate description of the near-threshold spectrum in the one-dimensional axial model can therefore help in predicting motional transition frequencies, characterizing weak confinement, and modelling atomic dynamics near the escape threshold. The Lorentzian well provides an analytically accessible model for investigating these spectral properties beyond the harmonic approximation.
+
+For $g>1/4$, the inverse-square attraction is supercritical, and the operator~\eqref{eq:H} possesses infinitely many bound states with negative dimensionless energies accumulating at $E=0$. Since the potential is symmetric, these states can be classified by parity: $\sigma=0$ denotes even states and $\sigma=1$ denotes odd states. We write their energies as $E_{n,\sigma}=-p_{n,\sigma}^2$, where $p_{n,\sigma}>0$ is the dimensionless bound-state momentum and $n$ labels successive levels within a fixed parity sector, ordered towards the continuum threshold. Introducing $s=\sqrt{g-1/4}$, the ratio of consecutive binding energies approaches $\exp(-2\pi/s)$ as $n\to\infty$. The accumulation rate is thus determined by the coupling constant, but the two parity sectors generally approach the threshold with different spectral prefactors. Understanding these prefactors requires information about the wave functions throughout the potential well, rather than only their asymptotic behaviour at infinity.
+
+The leading threshold spectrum of the Lorentzian well has recently been investigated analytically. Ishkhanyan \cite{Ishkhanyan2026ExactEvenodd} determined the leading geometric energy scales and the phase offsets distinguishing even and odd states by exploiting the exact zero-energy solutions in terms of Gauss hypergeometric functions. Related work by Ishkhanyan and Apkarian \cite{Ishkhanyan2026SpectrumLorentzian} examined the spectral behaviour across different binding-energy regimes. More recently, Shahverdyan and Ishkhanyan \cite{Shahverdyan2026HeunQuantization} developed a quantization formulation based on confluent Heun functions and investigated asymptotic corrections associated with the Jost solutions. These developments show that the Lorentzian potential admits considerable analytical structure, while also emphasizing the importance of distinguishing the universal properties of its inverse-square tail from the spectral information carried by its regular central region.
+
+The remaining question concerns the detailed approach of individual energy levels to their leading geometric asymptotics. A limiting ratio between successive eigenvalues describes the rate of accumulation, and the leading parity-dependent prefactors determine the corresponding asymptotic scales, but neither alone specifies how a finite level deviates from its leading prediction. At the next order, the finite binding energy interacts with the subleading spatial terms of the potential, while the regular central region continues to influence the two parity sectors differently. These contributions must be distinguished consistently to understand the structure of the threshold corrections. The central problem is therefore to determine how the long-range tail and the regular potential core jointly modify the asymptotic quantization condition beyond its leading geometric form.
+
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.76\linewidth,
+    height=0.36\linewidth,
+    xlabel={$u$},
+    ylabel={$v_g(u)/g$},
+    xmin=-6,
+    xmax=6,
+    ymin=-1.1,
+    ymax=0.08,
+    xtick={-6,-4,-2,0,2,4,6},
+    ytick={-1,-0.75,-0.5,-0.25,0},
+    axis lines=left,
+    tick align=outside,
+    grid=major,
+    grid style={gray!15},
+    legend style={
+        at={(0.98,0.05)},
+        anchor=south east,
+        draw=none,
+        fill=none,
+        font=\small
+    },
+    tick label style={font=\small},
+    label style={font=\small}
+]
+
+\addplot[
+    blue!75!black,
+    very thick,
+    domain=-6:6,
+    samples=300
+]
+{-1/(1+x^2)};
+\addlegendentry{Lorentzian well}
+
+\addplot[
+    red!75!black,
+    thick,
+    dashed,
+    domain=-6:-2,
+    samples=100
+]
+{-1/x^2};
+\addlegendentry{Inverse-square tail}
+
+\addplot[
+    red!75!black,
+    thick,
+    dashed,
+    domain=2:6,
+    samples=100,
+    forget plot
+]
+{-1/x^2};
+
+\addplot[
+    gray,
+    densely dotted,
+    domain=-6:6,
+    forget plot
+]
+{0};
+
+\end{axis}
+\end{tikzpicture}
+\caption{Normalized Lorentzian potential $v_g(u)/g=-1/(1+u^2)$ and its leading inverse-square asymptotics $-u^{-2}$. The solid curve illustrates the regular central region, while the dashed curves represent the long-range behaviour of the potential. The horizontal dotted line indicates the continuum threshold.}
+\label{fig:potential}
+\end{figure}
+
+
+\section{Problem setting and the leading threshold spectrum}\label{sec:model}
+
+Consider the Schr\"odinger operator $H_g$ defined in~\eqref{eq:H} at fixed supercritical coupling $g>1/4$. We seek its negative eigenvalues $E=-p^2$, where $p>0$ is the dimensionless bound-state momentum, and the corresponding square-integrable eigenfunctions $\psi(u)$. Since the potential is symmetric under $u\mapsto -u$, the spectral problem can be formulated on the positive half-axis:
+\begin{equation}\label{eq:sch}
+\psi''(u)+\left[\frac{g}{1+u^2}-p^2\right]\psi(u)=0,
+\qquad u\geq 0,
+\end{equation}
+where primes denote differentiation with respect to the spatial coordinate $u$. The boundary conditions are
+\begin{equation}\label{eq:boundary}
+\begin{cases}
+\psi'(0)=0, & \sigma=0,\\
+\psi(0)=0, & \sigma=1,
+\end{cases}
+\qquad
+\lim_{u\to\infty}\psi(u)=0,
+\end{equation}
+where the parity index $\sigma\in\{0,1\}$ distinguishes even and odd eigenstates, respectively.
+
+At zero energy ($p=0$), the large-distance behaviour of equation~\eqref{eq:sch} is governed by the inverse-square equation
+\begin{equation}\label{eq:tailzero}
+\psi''(u)+\frac{g}{u^2}\psi(u)=0.
+\end{equation}
+Substituting a power-law solution $\psi(u)=u^\alpha$ yields the characteristic equation $\alpha(\alpha-1)+g=0$. Its roots are
+\begin{equation}\label{eq:s}
+\alpha_\tau=\frac12+\tau\ii s,\qquad
+s=\sqrt{g-\tfrac14}>0,\qquad \tau=\pm1,
+\end{equation}
+where $\ii$ is the imaginary unit and $\tau$ labels the two asymptotic solution branches. The complex exponents imply oscillations in the logarithmic coordinate $\log u$, which underlie the geometric accumulation of bound states near the continuum threshold.
+
+Let $\phi_\sigma(u)$ denote the exact zero-energy solution of~\eqref{eq:sch} satisfying the parity condition at the origin. These solutions can be expressed in terms of the Gauss hypergeometric function ${}_2F_1$:
+\begin{equation}\label{eq:hyper}
+\begin{aligned}
+\phi_\sigma(u)&=u^\sigma\,{}_2F_1
+\left(\mathfrak a_\sigma,\mathfrak b_\sigma;
+\sigma+\frac12;-u^2\right),\\
+\mathfrak a_\sigma&=\frac{\sigma-\tfrac12+\ii s}{2},
+\qquad
+\mathfrak b_\sigma=\frac{\sigma-\tfrac12-\ii s}{2},\\
+(\phi_0(0),\phi'_0(0))&=(1,0),\\
+(\phi_1(0),\phi'_1(0))&=(0,1).
+\end{aligned}
+\end{equation}
+Here $\mathfrak a_\sigma$ and $\mathfrak b_\sigma$ are the hypergeometric parameters, while the initial conditions fix the normalization of each zero-energy solution.
+
+Analytic continuation of the hypergeometric function gives the large-$u$ asymptotic representation
+\begin{equation}\label{eq:zeroasympt}
+\phi_\sigma(u)=
+\Ai_\sigma u^{1/2-\ii s}
++\overline{\Ai_\sigma}u^{1/2+\ii s}
++\ord_g(u^{-3/2}),
+\end{equation}
+where the overline denotes complex conjugation and $\Ai_\sigma$ is the connection coefficient
+\begin{equation}\label{eq:Asigma}
+\Ai_\sigma=
+\frac{\Gamma(\sigma+\frac12)\Gamma(-\ii s)}
+{\Gamma(\frac{\sigma-1/2-\ii s}{2})
+\Gamma(\frac{\sigma+3/2-\ii s}{2})}.
+\end{equation}
+The function $\Gamma$ denotes the Euler gamma function, and $\ord_g$ indicates an asymptotic bound whose constant may depend on the fixed coupling $g$. Equation~\eqref{eq:zeroasympt} connects the parity conditions at the origin with the oscillatory behaviour of the wave function at large distances.
+
+For nonzero binding energy, the leading large-distance approximation to equation~\eqref{eq:sch} is
+\begin{equation}\label{eq:tailfinite}
+\psi''(u)+\left[\frac{g}{u^2}-p^2\right]\psi(u)=0.
+\end{equation}
+Its exponentially decaying solution is proportional to
+\begin{equation}\label{eq:leadingouter}
+\sqrt{u}\,K_{\ii s}(pu),
+\end{equation}
+where $K_{\ii s}$ is the modified Bessel function of the second kind of imaginary order $\ii s$. In the overlap region $1\ll u\ll p^{-1}$, its small-argument expansion takes the form
+\begin{equation}\label{eq:leadingouterexp}
+\begin{aligned}
+\sqrt{u}\,K_{\ii s}(pu)
+={}&\frac12\Gamma(\ii s)
+\left(\frac{p}{2}\right)^{-\ii s}u^{1/2-\ii s}\\
+&+\frac12\Gamma(-\ii s)
+\left(\frac{p}{2}\right)^{\ii s}u^{1/2+\ii s}\\
+&+\ord_g\!\left(u^{1/2}(pu)^2\right).
+\end{aligned}
+\end{equation}
+
+Matching the relative phases of the two asymptotic branches in~\eqref{eq:zeroasympt} and~\eqref{eq:leadingouterexp} determines the leading quantization condition. Introduce the real phase $\theta_\sigma(s)$ through
+\begin{equation}\label{eq:theta}
+\theta_\sigma(s)=
+\arg_{\mathrm{cont}}
+\left[\frac{\Gamma(\ii s)}{\Ai_\sigma}\right],
+\end{equation}
+where $\arg_{\mathrm{cont}}$ denotes a continuous determination of the complex argument for $s>0$. The phase branches are fixed by the limiting conventions
+\begin{equation}\label{eq:phasebranch}
+\lim_{s\downarrow0}\theta_0(s)=0,
+\qquad
+\lim_{s\downarrow0}\theta_1(s)=-\pi.
+\end{equation}
+The leading threshold momentum is then given by~\cite{Ishkhanyan2026ExactEvenodd}
+\begin{equation}\label{eq:p0}
+\pp=2\exp\left[\frac{\theta_\sigma(s)-\pi n}{s}\right],
+\end{equation}
+where $n$ denotes the bound-state index within the parity sector $\sigma$, with $n=0,1,2,\ldots$ counting the nodes on the open positive half-axis (excluding the origin), in accordance with the phase convention of~\cite{Ishkhanyan2026ExactEvenodd}. The superscript $(0)$ identifies the leading-order approximation to the exact momentum $\ps$.
+
+At fixed $g>1/4$, the exact spectrum satisfies
+\begin{equation}\label{eq:leadinglimit}
+\lim_{n\to\infty}\frac{\ps}{\pp}=1.
+\end{equation}
+Consequently, successive bound-state momenta and binding energies obey
+\begin{equation}\label{eq:ratio}
+\frac{p_{n+1,\sigma}}{p_{n,\sigma}}
+\longrightarrow e^{-\pi/s},
+\qquad
+\frac{|E_{n+1,\sigma}|}{|E_{n,\sigma}|}
+\longrightarrow e^{-2\pi/s},
+\end{equation}
+where $E_{n,\sigma}=-p_{n,\sigma}^2$ is the exact dimensionless energy of the corresponding bound state.
+
+The leading approximation determines the geometric accumulation rate and the parity-dependent spectral scale, but does not quantify the deviation of an individual eigenvalue from its asymptotic prediction. To characterize this deviation, we introduce
+\begin{equation}\label{eq:deviation}
+\Delta_{n,\sigma}(g)=
+\log\frac{p_{n,\sigma}}{p_{n,\sigma}^{(0)}}.
+\end{equation}
+The relation~\eqref{eq:leadinglimit} implies that $\Delta_{n,\sigma}(g)\to0$ as $n\to\infty$, without specifying its rate of convergence.
+
+The mathematical problem addressed in this work is therefore to determine the first nonvanishing terms in the asymptotic expansion of $\Delta_{n,\sigma}(g)$ as $p_{n,\sigma}^{(0)}\to0$ at fixed coupling $g>1/4$ and fixed parity $\sigma$. In particular, we seek to identify the asymptotic order of these terms, determine their coefficients analytically, establish their dependence on the coupling and parity, and quantify the remainder of the resulting expansion.
+
+
+
+\section{Next-order threshold quantization}\label{sec:result}
+
+The problem formulated in Section~\ref{sec:model} leads to the following asymptotic statement, whose proof is developed in the subsequent sections. We denote the leading threshold momentum of a given bound state by $p_0=p_{n,\sigma}^{(0)}$.
+
+\begin{theorem}[Next-order threshold expansion]\label{thm:main}
+Let $g>1/4$ be fixed and let $\sigma\in\{0,1\}$ denote the parity sector. As $n\to\infty$, the logarithmic deviation of the exact bound-state momentum from its leading approximation satisfies
+\begin{equation}\label{eq:main}
+\begin{aligned}
+\Delta_{n,\sigma}(g)
+&=\log\frac{p_{n,\sigma}}{p_0}\\
+&=A(g)p_0^2\log p_0+B_\sigma(g)p_0^2+R_{n,\sigma},
+\end{aligned}
+\end{equation}
+where $A(g)$ and $B_\sigma(g)$ are the logarithmic and non-logarithmic correction coefficients, respectively, and $R_{n,\sigma}$ is the remainder of the expansion. The logarithmic coefficient is independent of parity and is given by
+\begin{equation}\label{eq:A}
+A(g)=\frac{g}{4s^2(1+s^2)}
+=\frac{g}{4(g-\frac14)(g+\frac34)}.
+\end{equation}
+The non-logarithmic coefficient $B_\sigma(g)$ depends on both the coupling and parity. Its explicit analytical representation is given in~\eqref{eq:B}, with the integral entering this coefficient defined in~\eqref{eq:Ffinite}. The remainder satisfies
+\begin{equation}\label{eq:remainderbound}
+R_{n,\sigma}
+=\ord_{g,\sigma}\!\left(p_0^3[1+|\log p_0|]\right).
+\end{equation}
+Here $\ord_{g,\sigma}$ denotes an asymptotic bound whose constant may depend on the fixed coupling $g$ and parity $\sigma$, but not on the level index $n$.
+\end{theorem}
+
+Equation~\eqref{eq:main} distinguishes two successive asymptotic orders. Since $p_0\to0$ as $n\to\infty$, the logarithmic contribution $p_0^2\log p_0$ dominates the non-logarithmic contribution $p_0^2$, while the remainder is asymptotically smaller than both. The mathematical distinction between these terms is that the logarithmic coefficient $A(g)$ is common to the two parity sectors, whereas $B_\sigma(g)$ contains parity-dependent information about the potential well.
+
+\begin{remark}[Domain of validity]\label{rem:critical}
+The asymptotic statement is formulated at fixed supercritical coupling $g>1/4$. In the near-critical limit $g\downarrow1/4$, corresponding to $s\to0^+$, the logarithmic coefficient behaves as
+\begin{equation}
+A(g)=\frac{1}{16s^2}+\ord(1).
+\end{equation}
+Consequently, the simultaneous limits $g\downarrow1/4$ and $n\to\infty$ require a separate uniform asymptotic analysis.
+\end{remark}
+
+For subsequent numerical comparisons, we define three approximations to the exact bound-state momentum:
+\begin{align}\label{eq:approx}
+p^{\rm (lead)}&=p_0,\\
+p^{(A)}&=p_0\exp\!\left[A(g)p_0^2\log p_0\right],\notag\\
+p^{(A+B)}&=p_0\exp\!\left\{p_0^2
+\left[A(g)\log p_0+B_\sigma(g)\right]\right\}.\notag
+\end{align}
+The quantities $p^{\rm (lead)}$, $p^{(A)}$, and $p^{(A+B)}$ denote the leading approximation, the approximation retaining only the logarithmic correction, and the approximation retaining both next-order corrections, respectively. Their comparison with the exact momentum $p_{n,\sigma}$ allows the contribution of each asymptotic term to be assessed separately.
+
+To establish Theorem~\ref{thm:main}, we first examine the local structure of the Schr\"odinger equation in the region where the long-range potential and finite binding energy contribute simultaneously.
+
+
+
+\section{Local expansion and logarithmic resonance}\label{sec:local}
+
+The threshold limit $p\to0$ admits an intermediate spatial region $1\ll u\ll p^{-1}$, in which both the deviation of the Lorentzian potential from its leading inverse-square form and the finite binding energy can be treated perturbatively. As illustrated in Fig.~\ref{fig:potential}, the Lorentzian potential approaches its inverse-square asymptotic form at large distances, allowing the spatial deviation from this leading behaviour to be treated perturbatively. To describe these contributions simultaneously, we introduce two small dimensionless quantities,
+\begin{equation}
+x=u^{-2},\qquad y=p^2u^2.
+\end{equation}
+The quantity $x$ characterizes the spatial correction to the inverse-square tail, whereas $y$ measures the contribution of the finite binding energy relative to the leading inverse-square term. Their product satisfies $xy=p^2$.
+
+For each asymptotic branch $\tau=\pm1$, we factor out the leading power-law behaviour by writing
+\begin{equation}
+\psi(u)=u^{\alpha_\tau}\mathcal F_\tau(u,p),
+\end{equation}
+where $\alpha_\tau$ is defined in~\eqref{eq:s} and $\mathcal F_\tau(u,p)$ denotes the corresponding reduced solution. Introducing the logarithmic differential operator $D=u\partial_u$, acting at fixed $p$, we transform equation~\eqref{eq:sch} into the exact form
+\begin{equation}\label{eq:operator}
+\left[(D+\alpha_\tau)(D+\alpha_\tau-1)
++\frac{g}{1+x}-y\right]\mathcal F_\tau=0.
+\end{equation}
+Using the characteristic relation $\alpha_\tau(\alpha_\tau-1)+g=0$, the leading differential operator reduces to $\mathcal L_\tau=D(D+2\tau\ii s)$.
+
+Consider a monomial $x^jy^k$, where $j,k$ are non-negative integers specifying the orders of the spatial and energy corrections, respectively. Since $Dx=-2x$ and $Dy=2y$, the action of $\mathcal L_\tau$ on this monomial is
+\begin{equation}
+\mathcal L_\tau(x^jy^k)=\lambda_{jk}x^jy^k,
+\end{equation}
+with
+\begin{equation}\label{eq:diag}
+\lambda_{jk}=4(k-j)(k-j+\tau\ii s).
+\end{equation}
+The multiplier $\lambda_{jk}$ vanishes whenever $j=k$. The first nontrivial degeneracy occurs at $j=k=1$, corresponding to the mixed term $xy=p^2$. Consequently, a regular expansion containing only powers of $x$ and $y$ cannot generally satisfy the differential equation at this order.
+
+To resolve this degeneracy, we introduce a logarithmic term. Since $D(xy)=0$, direct application of the leading operator gives
+\begin{equation}
+\mathcal L_\tau(xy\log u)=2\tau\ii s\,xy.
+\end{equation}
+Thus, the logarithmic contribution provides the missing term required to balance the mixed spatial and energy corrections. The formal local expansion through total degree two in $x$ and $y$ takes the form
+\begin{equation}\label{eq:local}
+\begin{aligned}
+\mathcal F_\tau(u,p)={}&1+a_\tau x+b_\tau y
++d_\tau x^2+e_\tau y^2\\
+&+c_\tau xy\log u+D_\tau xy+\RR_\tau(u,p),
+\end{aligned}
+\end{equation}
+where $a_\tau,b_\tau,d_\tau,e_\tau$ are the regular expansion coefficients, $c_\tau$ is the logarithmic coefficient, $D_\tau$ is the undetermined homogeneous coefficient at order $xy$, and $\RR_\tau$ denotes the remainder beyond the retained terms.
+
+Expanding the potential contribution as $g/(1+x)=g-gx+gx^2+\ord(x^3)$, substituting~\eqref{eq:local} into~\eqref{eq:operator}, and equating the coefficients of $x$, $y$, $x^2$, $y^2$, and $xy$ yields
+\begin{align}\label{eq:identity}
+4(1-\tau\ii s)a_\tau&=g,\notag\\
+4(1+\tau\ii s)b_\tau&=1,\notag\\
+8(2-\tau\ii s)d_\tau&=g(a_\tau-1),\notag\\
+8(2+\tau\ii s)e_\tau&=b_\tau,\notag\\
+2\tau\ii s\,c_\tau&=a_\tau+gb_\tau.
+\end{align}
+Solving these algebraic relations gives
+\begin{equation}
+\begin{aligned}
+a_\tau&=\frac{g}{4(1-\tau\ii s)},
+&b_\tau&=\frac{1}{4(1+\tau\ii s)},\\
+d_\tau&=\frac{g(a_\tau-1)}{8(2-\tau\ii s)},
+&e_\tau&=\frac{b_\tau}{8(2+\tau\ii s)},\\
+c_\tau&=-\frac{\tau\ii g}{4s(1+s^2)}.
+\end{aligned}
+\end{equation}
+
+The five coefficients are determined entirely by the local differential equation and therefore have the same values in the inner and outer asymptotic constructions. In contrast, the homogeneous coefficient $D_\tau$ cannot be determined by the local recursion because $\lambda_{11}=0$. Its value depends on the global boundary and normalization conditions imposed on the corresponding solution.
+
+Writing $c_\pm=c_{\tau=\pm1}$, we obtain the relations
+\begin{equation}\label{eq:cparity}
+c_++c_-=0,\qquad
+c_+-c_-=-\frac{\ii g}{2s(1+s^2)}.
+\end{equation}
+The difference between these coefficients determines the logarithmic contribution to the spectral phase, whereas their sum enters the constant terms of the Wronskian expansions considered in Section~\ref{sec:finite}.
+
+To match the inner and outer solutions, we choose an intermediate coordinate $U$ at which the two small quantities $x$ and $y$ are equal. The condition $U^{-2}=p^2U^2$ gives
+\begin{equation}\label{eq:matchpoint}
+U=p^{-1/2},\qquad z_m=pU=\sqrt p,
+\end{equation}
+where $z_m$ is the corresponding matching coordinate in the rescaled outer variable $z=pu$. At $u=U$, both $x$ and $y$ are equal to $p$, and hence $x^2=y^2=xy=p^2$. The quadratic spatial and energy corrections therefore contribute at the same order as the non-logarithmic mixed term.
+
+The same ordering holds for their logarithmic derivatives:
+\begin{equation}
+D(x^2)=-4x^2,\qquad D(y^2)=4y^2,
+\qquad D(xy\log u)=xy.
+\end{equation}
+It is therefore necessary to retain all terms in~\eqref{eq:local} when matching both the values and the first derivatives of the inner and outer solutions through order $p^2$. The local recursion determines the common expansion coefficients but leaves the homogeneous constants and the remainder estimates to be determined from the corresponding boundary-value problems.
+
+
+\section{Inner and outer asymptotic solutions}
+
+The local expansion derived in Section~\ref{sec:local} determines the common asymptotic structure of the solutions in the overlap region. To determine the homogeneous coefficients and control the remainder, we construct two solutions of~\eqref{eq:sch}: an inner solution satisfying the parity conditions at the origin and an outer solution satisfying the decay condition at infinity. Both solutions are expanded up to the terms required for matching their values and first derivatives at $U=p^{-1/2}$. Throughout this section, $C_g$ and $C_{g,\sigma}$ denote positive constants that may depend on the indicated fixed parameters and may change between estimates.
+
+\subsection{Inner solution}\label{sec:inner}
+
+Let $\phi_\sigma(u,p)$ denote the solution of~\eqref{eq:sch} satisfying the same initial conditions at $u=0$ as the zero-energy solution $\phi_\sigma(u)$ defined in~\eqref{eq:hyper}. Since the differential equation depends analytically on $p^2$ and the initial conditions are independent of $p$, the solution admits the expansion
+\begin{equation}\label{eq:innerexpand}
+\phi_\sigma(u,p)=
+\phi_{0,\sigma}(u)+p^2\phi_{1,\sigma}(u)
++p^4\phi_{2,\sigma}(u)+\RR_I(u,p),
+\end{equation}
+where $\phi_{0,\sigma}(u)=\phi_\sigma(u)$, the functions $\phi_{1,\sigma}$ and $\phi_{2,\sigma}$ describe the first two energy-dependent corrections, and $\RR_I(u,p)$ denotes the remainder of the energy expansion.
+
+Introduce the zero-energy differential operator
+\begin{equation}
+L_0=\partial_u^2+\frac{g}{1+u^2}.
+\end{equation}
+Substituting~\eqref{eq:innerexpand} into~\eqref{eq:sch} and collecting equal powers of $p^2$ gives
+\begin{equation}
+\begin{aligned}
+L_0\phi_{0,\sigma}&=0,\\
+L_0\phi_{1,\sigma}&=\phi_{0,\sigma},\\
+L_0\phi_{2,\sigma}&=\phi_{1,\sigma}.
+\end{aligned}
+\end{equation}
+The correction functions satisfy homogeneous initial conditions,
+\begin{equation}
+\phi_{j,\sigma}(0)=\phi'_{j,\sigma}(0)=0,
+\qquad j=1,2.
+\end{equation}
+
+To construct the large-distance expansions of these functions, we introduce a fundamental pair of zero-energy solutions $F_\tau(u)$, $\tau=\pm1$, normalized by their leading asymptotic powers. The convergent Frobenius expansion in $u^{-2}$ gives
+\begin{equation}\label{eq:F}
+F_\tau(u)=u^{\alpha_\tau}
+\left[
+1+a_\tau u^{-2}+d_\tau u^{-4}
++\ord_g(u^{-6})
+\right],
+\end{equation}
+where $a_\tau$ and $d_\tau$ are the coefficients obtained from the local recursion in Section~\ref{sec:local}. The convergence and term-by-term differentiability of this expansion for $u\geq2$ are established in Appendix~\ref{app:rec}.
+
+For two differentiable functions $f$ and $h$, define their Wronskian by
+\begin{equation}
+W(f,h)=fh'-f'h,
+\end{equation}
+where differentiation is taken with respect to the common independent variable. Since the zero-energy equation contains no first-derivative term, the Wronskian of its fundamental solutions is constant. Evaluating it using~\eqref{eq:F} yields
+\begin{equation}
+W(F_-,F_+)=2\ii s.
+\end{equation}
+
+The corresponding variation-of-constants kernel is
+\begin{equation}\label{eq:GI}
+G_I(u,t)=
+\frac{F_+(u)F_-(t)-F_-(u)F_+(t)}
+{2\ii s},
+\qquad 2\leq t\leq u,
+\end{equation}
+where $t$ is the integration coordinate and the subscript $I$ identifies the inner construction. For fixed $g>1/4$, Appendix~\ref{app:rec} provides a constant $N_g>0$ such that
+\begin{equation}
+|F_\tau(u)|+|uF_\tau'(u)|
+\leq N_g\sqrt{u},
+\qquad u\geq2.
+\end{equation}
+Consequently, the kernel and its logarithmic derivative satisfy
+\begin{equation}\label{eq:GIbound}
+|G_I(u,t)|+|u\partial_uG_I(u,t)|
+\leq\frac{N_g^2}{s}\sqrt{ut}.
+\end{equation}
+
+Define the inner Volterra integral operator $\K_I$ acting on a continuously differentiable function $h$ by
+\begin{equation}
+(\K_Ih)(u)=\int_2^uG_I(u,t)h(t)\,dt.
+\end{equation}
+On the interval $[2,U]$, we equip the space $C^1([2,U])$ of continuously differentiable functions with the weighted norm
+\begin{equation}
+\|h\|_{I,U}
+=\sup_{2\leq u\leq U}
+u^{-1/2}\left(|h(u)|+|uh'(u)|\right).
+\end{equation}
+This norm accounts for the leading growth $u^{1/2}$ of the zero-energy solutions and controls both the solution and its logarithmic derivative. The same notation applied to an operator denotes the induced operator norm.
+
+Using~\eqref{eq:GIbound} and integrating over $2\leq t\leq u$ gives
+\begin{equation}\label{eq:kin}
+\|p^2\K_I\|_{I,U}
+\leq\frac{N_g^2}{2s}p^2(U^2-4)
+=\ord_g(p)
+\end{equation}
+at the matching scale $U=p^{-1/2}$. The derivation is given in Appendix~\ref{app:inner}. The solution on the fixed interval $[0,2]$ determines analytic Cauchy data at $u=2$. Combining these data with the Volterra representation and retaining terms through $p^4$ gives the weighted remainder estimate
+\begin{equation}
+\|\RR_I(\cdot,p)\|_{I,U}
+\leq C_{g,\sigma}p^3.
+\end{equation}
+
+The zero-energy solution can be represented in the fundamental basis as
+\begin{equation}
+\phi_{0,\sigma}(u)=
+\sum_{\tau=\pm1}\Ai_{\sigma,\tau}F_\tau(u),
+\end{equation}
+where
+\begin{equation}
+\Ai_{\sigma,-}=\Ai_\sigma,\qquad
+\Ai_{\sigma,+}=\overline{\Ai_\sigma},
+\end{equation}
+and $\Ai_\sigma$ is the connection coefficient defined in~\eqref{eq:Asigma}.
+
+Applying variation of constants to the residuals of the local approximations yields
+\begin{align}
+\phi_{1,\sigma}(u)
+={}&\sum_{\tau=\pm1}
+\Ai_{\sigma,\tau}u^{\alpha_\tau}
+\Big[
+b_\tau u^2+c_\tau\log u
++D^I_{\sigma,\tau}
++\ord_{C^1}\!\big(u^{-2}(1+\log u)\big)
+\Big],\label{eq:phi1}\\
+\phi_{2,\sigma}(u)
+={}&\sum_{\tau=\pm1}
+\Ai_{\sigma,\tau}u^{\alpha_\tau}
+\Big[
+e_\tau u^4
++\ord_{C^1}\!\big(u^2(1+\log u)\big)
+\Big].\label{eq:phi2}
+\end{align}
+Here $b_\tau$, $c_\tau$, and $e_\tau$ are the local coefficients obtained in Section~\ref{sec:local}, while $D^I_{\sigma,\tau}$ are the homogeneous coefficients determined by the initial conditions at the origin. Since the inner solution is real-valued, these coefficients satisfy $D^I_{\sigma,+}=\overline{D^I_{\sigma,-}}$.
+
+The notation $\ord_{C^1}(q(u))$, for a positive comparison function $q(u)$, denotes a remainder $r(u)$ satisfying
+\begin{equation}
+|r(u)|+|ur'(u)|\leq C_{g,\sigma}q(u)
+\end{equation}
+in the corresponding asymptotic region. The derivation of~\eqref{eq:phi1} and~\eqref{eq:phi2} is presented in Appendix~\ref{app:inner}.
+
+Combining~\eqref{eq:innerexpand}, \eqref{eq:F}, \eqref{eq:phi1}, and~\eqref{eq:phi2}, we obtain the inner expansion in the common local form
+\begin{equation}
+\begin{aligned}
+\phi_\sigma(u,p)
+={}&\sum_{\tau=\pm1}\Ai_{\sigma,\tau}u^{\alpha_\tau}
+\Big[
+1+a_\tau u^{-2}+b_\tau p^2u^2\\
+&\qquad+d_\tau u^{-4}+e_\tau p^4u^4
++c_\tau p^2\log u+p^2D^I_{\sigma,\tau}
+\Big]
++\RR_I^{\rm tot}(u,p),
+\end{aligned}
+\end{equation}
+where $\RR_I^{\rm tot}$ denotes the total remainder after truncating both the energy expansion and the large-distance expansions of its coefficients.
+
+At $u=U=p^{-1/2}$, the discarded Frobenius terms contribute $\ord_g(U^{-6})=\ord_g(p^3)$. The remainders associated with $p^2\phi_{1,\sigma}$ and $p^4\phi_{2,\sigma}$ contribute $\ord_{g,\sigma}(p^3(1+|\log p|))$, while the energy-expansion remainder is of order $p^3$ in the weighted norm. Thus,
+\begin{equation}\label{eq:RI}
+U^{-1/2}
+\left(
+|\RR_I^{\rm tot}(U,p)|
++|U\partial_u\RR_I^{\rm tot}(U,p)|
+\right)
+\leq C_{g,\sigma}p^3(1+|\log p|).
+\end{equation}
+
+\subsection{Outer solution}\label{sec:outer}
+
+The outer construction describes the solution satisfying the bound-state decay condition at infinity. In the rescaled coordinate $z=pu$, equation~\eqref{eq:sch} becomes
+\begin{equation}\label{eq:LB}
+L_Bf=-\Delta_p(z)f,
+\end{equation}
+where $f(z,p)$ denotes the outer solution,
+\begin{equation}
+L_B=\partial_z^2+\frac{g}{z^2}-1,
+\qquad
+\Delta_p(z)=\frac{g}{z^2+p^2}-\frac{g}{z^2}.
+\end{equation}
+The operator $L_B$ describes the leading inverse-square problem, whereas $\Delta_p(z)$ represents the correction due to the difference between the Lorentzian potential and its inverse-square tail.
+
+A fundamental pair of solutions of the reference equation $L_Bf=0$ is
+\begin{equation}\label{eq:jost}
+f_0(z)=\sqrt z\,K_{\ii s}(z),
+\qquad
+h_0(z)=\sqrt z\,I_{\ii s}(z),
+\end{equation}
+where $I_{\ii s}$ and $K_{\ii s}$ are the modified Bessel functions of the first and second kinds, respectively. Their Wronskian with respect to $z$ satisfies $W(f_0,h_0)=1$. The function $f_0$ decays exponentially at infinity, while $h_0$ contains an exponentially growing contribution.
+
+We fix the normalization of the exact outer solution by requiring
+\begin{equation}
+\lim_{z\to\infty}\frac{f(z,p)}{f_0(z)}=1.
+\end{equation}
+The solution satisfying this normalization is referred to as the decaying Jost solution.
+
+Introduce the outer Green kernel
+\begin{equation}
+G_O(z,t)=f_0(z)h_0(t)-h_0(z)f_0(t),
+\qquad t\geq z,
+\end{equation}
+where $t$ is now the integration variable in the rescaled outer coordinate. The identities
+\begin{equation}
+G_O(z,z)=0,\qquad
+-\left.\partial_zG_O(z,t)\right|_{t=z}=1
+\end{equation}
+imply that
+\begin{equation}
+L_B\int_z^\infty G_O(z,t)q(t)\,dt=q(z)
+\end{equation}
+for a sufficiently regular source function $q$ with appropriate decay. Consequently, equation~\eqref{eq:LB} with the prescribed normalization is equivalent to the Volterra integral equation
+\begin{equation}\label{eq:V}
+f=f_0+T_pf,
+\end{equation}
+where $T_p$ denotes the outer integral operator
+\begin{equation}
+(T_pv)(z)=
+-\int_z^\infty G_O(z,t)\Delta_p(t)v(t)\,dt.
+\end{equation}
+
+The outer interval begins at the matching coordinate $z_m=pU=\sqrt p$. To control the solution and its derivative in both the small-argument and large-argument regions, we introduce the weighted norms
+\begin{equation}
+\|v\|_{*,0}
+=\sup_{z_m\leq z\leq1}
+z^{-1/2}\left(|v(z)|+|zv'(z)|\right),
+\end{equation}
+and
+\begin{equation}
+\|v\|_{*,\infty}
+=\sup_{z\geq1}
+e^z\left(|v(z)|+|v'(z)|\right),
+\end{equation}
+where $v'(z)$ denotes differentiation with respect to $z$. The composite norm is defined by
+\begin{equation}
+\|v\|_*=\max\left(\|v\|_{*,0},\|v\|_{*,\infty}\right).
+\end{equation}
+The first norm accounts for the power-law behaviour near the overlap region, whereas the second controls exponential decay at infinity.
+
+Using the small- and large-argument estimates for the modified Bessel functions, Appendix~\ref{app:outer} establishes the induced operator bound
+\begin{equation}\label{eq:GO}
+\|T_p\|_*
+\leq C_g\frac{p^2}{z_m^2}
+=C_gp.
+\end{equation}
+Since $z\geq z_m=\sqrt p$, the ratio $p^2/z^2$ is uniformly small as $p\to0$. The perturbation therefore admits the expansion
+\begin{equation}\label{eq:Delta}
+-\Delta_p(z)
+=gp^2z^{-4}-gp^4z^{-6}
++\ord_g(p^6z^{-8}).
+\end{equation}
+Retaining the first two orders of the Volterra expansion gives
+\begin{equation}\label{eq:fexpand}
+f(z,p)=f_0(z)+p^2f_1(z)+p^4f_2(z)
++\RR_O(z,p),
+\end{equation}
+where $f_1$ and $f_2$ are the first two outer correction functions, and $\RR_O$ denotes the outer Volterra remainder. The operator bound~\eqref{eq:GO} yields
+\begin{equation}
+\|\RR_O(\cdot,p)\|_*\leq C_gp^3.
+\end{equation}
+
+Substituting~\eqref{eq:fexpand} and~\eqref{eq:Delta} into~\eqref{eq:LB} gives
+\begin{equation}\label{eq:f12}
+\begin{aligned}
+L_Bf_1&=gz^{-4}f_0,\\
+L_Bf_2&=gz^{-4}f_1-gz^{-6}f_0.
+\end{aligned}
+\end{equation}
+The normalization at infinity fixes these correction functions through the integral representations
+\begin{equation}
+\begin{aligned}
+f_1(z)&=g\int_z^\infty
+G_O(z,t)t^{-4}f_0(t)\,dt,\\
+f_2(z)&=g\int_z^\infty
+G_O(z,t)
+\left[t^{-4}f_1(t)-t^{-6}f_0(t)\right]dt.
+\end{aligned}
+\end{equation}
+In particular, both correction functions satisfy $f_j(z)/f_0(z)\to0$ as $z\to\infty$, for $j=1,2$.
+
+To obtain their behaviour in the overlap region, we use the small-argument Bessel basis and variation of constants (Appendix~\ref{app:outer}). Introduce the leading Bessel connection coefficients
+\begin{equation}
+C_-=\frac12\Gamma(\ii s)2^{\ii s},
+\qquad C_+=\overline{C_-}.
+\end{equation}
+The small-$z$ expansions of the correction functions are then
+\begin{align}
+f_1(z)
+={}&\sum_{\tau=\pm1}C_\tau z^{\alpha_\tau}
+\Big[
+a_\tau z^{-2}+c_\tau\log z
++D^O_\tau
++\ord_{C^1}\!\big(z^2(1+|\log z|)\big)
+\Big],\label{eq:f1}\\
+f_2(z)
+={}&\sum_{\tau=\pm1}C_\tau z^{\alpha_\tau}
+\Big[
+d_\tau z^{-4}
++\ord_{C^1}\!\big(z^{-2}(1+|\log z|)\big)
+\Big].\label{eq:f2}
+\end{align}
+Here $D^O_\tau$ are the homogeneous coefficients of the outer expansion, fixed by the normalization at infinity. The reality of the normalized outer solution implies $D^O_+=\overline{D^O_-}$. In~\eqref{eq:f1} and~\eqref{eq:f2}, the notation $\ord_{C^1}$ controls the remainder and its logarithmic derivative $z\partial_z$. The corresponding derivation is presented in Appendix~\ref{app:outer}.
+
+Returning to the original spatial coordinate, we introduce the normalized outer solution
+\begin{equation}
+\tilde f(u,p)=p^{-1/2}f(pu,p).
+\end{equation}
+The factor $p^{-1/2}$ ensures that the leading asymptotic powers have the same normalization in $u$ as those of the inner solution. Since
+\begin{equation}
+p^{-1/2}(pu)^{\alpha_\tau}
+=p^{\tau\ii s}u^{\alpha_\tau},
+\qquad
+\log(pu)=\log p+\log u,
+\end{equation}
+the outer expansion takes the form
+\begin{equation}
+\begin{aligned}
+\tilde f(u,p)
+={}&\sum_{\tau=\pm1}
+C_\tau p^{\tau\ii s}u^{\alpha_\tau}
+\Big[
+1+a_\tau u^{-2}+b_\tau p^2u^2\\
+&\qquad+d_\tau u^{-4}+e_\tau p^4u^4
++c_\tau p^2\log u\\
+&\qquad+p^2(D^O_\tau+c_\tau\log p)
+\Big]
++\RR_O^{\rm tot}(u,p),
+\end{aligned}
+\end{equation}
+where $\RR_O^{\rm tot}$ denotes the total outer remainder after truncating the Volterra and small-argument Bessel expansions.
+
+At the matching coordinate $z_m=\sqrt p$, the discarded reference Bessel terms are of order $z_m^6=p^3$. The remainders in $p^2f_1$ and $p^4f_2$ contribute $\ord_g(p^3(1+|\log p|))$, while the Volterra remainder is of order $p^3$ in the composite weighted norm. Consequently,
+\begin{equation}\label{eq:ROtot}
+U^{-1/2}
+\left(
+|\RR_O^{\rm tot}(U,p)|
++|U\partial_u\RR_O^{\rm tot}(U,p)|
+\right)
+\leq C_gp^3(1+|\log p|).
+\end{equation}
+
+The inner and outer expansions therefore contain the same local coefficients $a_\tau$, $b_\tau$, $c_\tau$, $d_\tau$, and $e_\tau$, but differ in their connection coefficients and homogeneous constants $D^I_{\sigma,\tau}$ and $D^O_\tau$. The spectral quantization condition is obtained by matching these two solutions and their first derivatives at $u=U$, with the remainder estimates~\eqref{eq:RI} and~\eqref{eq:ROtot} controlling the accuracy of this procedure.
+
+
+\section{Asymptotic matching and spectral quantization}\label{sec:matching}
+
+The inner and outer solutions constructed in Sections~\ref{sec:inner} and~\ref{sec:outer} satisfy the same differential equation but different boundary conditions. A bound state exists when these solutions become linearly dependent, so that a single wave function satisfies both the parity condition at the origin and the decay condition at infinity.
+
+At the matching point $U=p^{-1/2}$ (Fig.~\ref{fig:matching}), we introduce the normalized Cauchy data vectors
+\begin{equation}\label{eq:yIO}
+\begin{aligned}
+\bm y_I&=U^{-1/2}
+\begin{pmatrix}
+\phi_\sigma(U,p)\\
+U\phi_\sigma'(U,p)
+\end{pmatrix},\\
+\bm y_O&=U^{-1/2}
+\begin{pmatrix}
+\tilde f(U,p)\\
+U\partial_u\tilde f(U,p)
+\end{pmatrix},
+\end{aligned}
+\end{equation}
+where $\tilde f(u,p)=p^{-1/2}f(pu,p)$ is the normalized outer solution. The factor $U^{-1/2}$ accounts for the leading spatial dependence $u^{1/2}$, while multiplication of the derivatives by $U$ puts both components on the same asymptotic scale.
+
+By the definition of the Wronskian,
+\begin{equation}
+\det(\bm y_I,\bm y_O)
+=W(\phi_\sigma,\tilde f)(U).
+\end{equation}
+Here $\det(\bm y_I,\bm y_O)$ denotes the determinant of the matrix whose columns are $\bm y_I$ and $\bm y_O$. The exact spectral condition is therefore
+\begin{equation}\label{eq:exactquantization}
+\det(\bm y_I,\bm y_O)=0.
+\end{equation}
+
+To separate the common local behaviour from the boundary-dependent coefficients, define
+\begin{equation}\label{eq:Ptau}
+\begin{aligned}
+P_\tau(u,p)={}&1+a_\tau u^{-2}+b_\tau p^2u^2\\
+&+d_\tau u^{-4}+e_\tau p^4u^4
++c_\tau p^2\log u.
+\end{aligned}
+\end{equation}
+This expression contains all local terms shared by the inner and outer expansions through the required asymptotic order. Applying the logarithmic differential operator $D=u\partial_u$ at fixed $p$ gives
+\begin{equation}\label{eq:DP}
+\begin{aligned}
+DP_\tau(u,p)={}&-2a_\tau u^{-2}+2b_\tau p^2u^2\\
+&-4d_\tau u^{-4}+4e_\tau p^4u^4+c_\tau p^2.
+\end{aligned}
+\end{equation}
+
+For brevity, write $P_\tau=P_\tau(U,p)$ and $DP_\tau=(DP_\tau)(U,p)$ when evaluating these functions at the matching point. The normalized Cauchy data associated with the two asymptotic branches can then be assembled into the common matrix
+\begin{equation}\label{eq:M}
+M(p)=
+\begin{pmatrix}
+U^{-\ii s}P_- &
+U^{\ii s}P_+\\
+U^{-\ii s}(\alpha_-P_-+DP_-) &
+U^{\ii s}(\alpha_+P_++DP_+)
+\end{pmatrix}.
+\end{equation}
+Each column represents the value and logarithmic derivative of the corresponding local asymptotic branch.
+
+The leading-order matrix, obtained by setting $P_\tau=1$ and $DP_\tau=0$, is
+\begin{equation}
+M_0(p)=
+\begin{pmatrix}
+U^{-\ii s}&U^{\ii s}\\
+\alpha_-U^{-\ii s}&\alpha_+U^{\ii s}
+\end{pmatrix}.
+\end{equation}
+Since $\alpha_+-\alpha_-=2\ii s$, its determinant satisfies
+\begin{equation}
+\det M_0(p)=2\ii s\neq0.
+\end{equation}
+Thus, the two leading asymptotic branches remain linearly independent at fixed $g>1/4$.
+
+Let $\|\cdot\|_\infty$ denote the maximum absolute row-sum matrix norm. At $U=p^{-1/2}$, the local corrections satisfy $P_\tau-1=\ord_g(p)$ and $DP_\tau=\ord_g(p)$. Consequently, there exists a sufficiently small $p_g>0$, depending on the fixed coupling $g$, such that
+\begin{equation}\label{eq:Minv}
+\|M(p)-M_0(p)\|_\infty\leq C_gp,
+\qquad
+\|M(p)^{-1}\|_\infty\leq\frac{1+\sqrt g}{s},
+\end{equation}
+for $0<p<p_g$. The explicit inverse of $M_0$ has norm $(1+\sqrt g)/(2s)$. For sufficiently small $p$, $\|M_0^{-1}(M-M_0)\|_\infty\leq1/2$, and the Neumann series gives the stated inverse bound. In particular, $M(p)$ remains uniformly invertible as $p\to0$ at fixed coupling.
+
+Using the inner and outer asymptotic expansions, we express their Cauchy data as
+\begin{equation}\label{eq:yIOdecomp}
+\bm y_I=M(p)\bm a_I+\bm\varepsilon_I,
+\qquad
+\bm y_O=M(p)\bm a_O+\bm\varepsilon_O,
+\end{equation}
+where $\bm a_I$ and $\bm a_O$ are the amplitude vectors of the two asymptotic branches, while $\bm\varepsilon_I$ and $\bm\varepsilon_O$ collect the corresponding approximation errors.
+
+The amplitude vectors are given by
+\begin{align}
+\bm a_I&=
+\begin{pmatrix}
+\Ai_{\sigma,-}(1+p^2D^I_{\sigma,-})\\
+\Ai_{\sigma,+}(1+p^2D^I_{\sigma,+})
+\end{pmatrix},\label{eq:aIO}\\
+\bm a_O&=
+\begin{pmatrix}
+C_-p^{-\ii s}
+[1+p^2(D^O_-+c_-\log p)]\\
+C_+p^{\ii s}
+[1+p^2(D^O_++c_+\log p)]
+\end{pmatrix}.\notag
+\end{align}
+The inner coefficients contain the information imposed by the parity conditions at the origin, whereas the outer coefficients are determined by the normalization and decay condition at infinity. The additional logarithmic term in $\bm a_O$ follows from the transformation $\log z=\log p+\log u$.
+
+In forming~\eqref{eq:yIOdecomp}, products between the homogeneous corrections and the higher-order terms of $P_\tau$ are absorbed into the error vectors. At the matching point, these products are of order $\ord_{g,\sigma}(p^3(1+|\log p|))$. Together with the remainder estimates~\eqref{eq:RI} and~\eqref{eq:ROtot}, this gives
+\begin{equation}
+\|\bm\varepsilon_I\|_\infty+
+\|\bm\varepsilon_O\|_\infty
+\leq C_{g,\sigma}p^3(1+|\log p|),
+\end{equation}
+where the vector norm $\|\cdot\|_\infty$ denotes the maximum absolute component.
+
+Substituting~\eqref{eq:yIOdecomp} into the exact spectral condition~\eqref{eq:exactquantization} and using the bilinearity of the determinant yields
+\begin{equation}
+\begin{aligned}
+0={}&\det M(p)\det(\bm a_I,\bm a_O)\\
+&+\det(M(p)\bm a_I,\bm\varepsilon_O)\\
+&+\det(\bm\varepsilon_I,M(p)\bm a_O)\\
+&+\det(\bm\varepsilon_I,\bm\varepsilon_O).
+\end{aligned}
+\end{equation}
+For fixed coupling, the matrix $M(p)$ and both amplitude vectors remain bounded as $p\to0$. Moreover, the determinant of $M(p)$ remains bounded away from zero by~\eqref{eq:Minv}. Dividing by $\det M(p)$ therefore gives
+\begin{equation}\label{eq:deta}
+\det(\bm a_I,\bm a_O)
+=\ord_{g,\sigma}\!\left(p^3[1+|\log p|]\right).
+\end{equation}
+
+
+Denote the components of the amplitude vectors by $a_{I,-}$, $a_{I,+}$ and $a_{O,-}$, $a_{O,+}$, respectively. Their leading coefficients are nonzero, and hence~\eqref{eq:deta} can be expressed as a relation between the ratios of the two asymptotic branches:
+\begin{equation}
+\frac{a_{I,+}}{a_{I,-}}
+=
+\frac{a_{O,+}}{a_{O,-}}
++\ord_{g,\sigma}\!\left(p^3[1+|\log p|]\right).
+\end{equation}
+
+Expanding the inner amplitude ratio through order $p^2$ gives
+\begin{equation}
+\begin{aligned}
+\frac{a_{I,+}}{a_{I,-}}
+={}&\frac{\Ai_{\sigma,+}}{\Ai_{\sigma,-}}
+\Big[
+1+p^2(D^I_{\sigma,+}-D^I_{\sigma,-})
+\Big]\\
+&+\ord_{g,\sigma}(p^4).
+\end{aligned}
+\end{equation}
+Similarly, the outer amplitude ratio becomes
+\begin{equation}
+\begin{aligned}
+\frac{a_{O,+}}{a_{O,-}}
+={}&\frac{C_+}{C_-}p^{2\ii s}
+\Big[
+1+p^2(D^O_+-D^O_-)\\
+&\qquad+p^2(c_+-c_-)\log p
+\Big]\\
+&+\ord_g\!\left(p^4[1+|\log p|]^2\right).
+\end{aligned}
+\end{equation}
+
+By the leading quantization condition~\eqref{eq:p0}, the reference momentum $p_0=p_{n,\sigma}^{(0)}$ satisfies
+\begin{equation}
+\frac{\Ai_{\sigma,+}}{\Ai_{\sigma,-}}
+=\frac{C_+}{C_-}p_0^{2\ii s}.
+\end{equation}
+Dividing the corrected amplitude ratios by their leading values and taking the logarithm on the branch continuous at $p/p_0=1$, we obtain
+\begin{equation}
+\begin{aligned}
+2\ii s\log\frac{p}{p_0}
+={}&-(c_+-c_-)\,p^2\log p\\
+&+\Big[
+(D^I_{\sigma,+}-D^I_{\sigma,-})\\
+&\qquad-(D^O_+-D^O_-)
+\Big]p^2\\
+&+\ord_{g,\sigma}\!\left(p^3[1+|\log p|]\right).
+\end{aligned}
+\end{equation}
+Here $p=p_{n,\sigma}$ is the exact bound-state momentum. The quadratic terms generated by the logarithmic expansion are of order $p^4(1+|\log p|)^2$ and are therefore absorbed into the indicated remainder.
+
+Since $s>0$, division by $2\ii s$ yields
+\begin{equation}\label{eq:Q}
+\begin{aligned}
+\log\frac{p}{p_0}
+={}&-\frac{c_+-c_-}{2\ii s}\,p^2\log p\\
+&+\frac{
+(D^I_{\sigma,+}-D^I_{\sigma,-})
+-(D^O_+-D^O_-)
+}{2\ii s}\,p^2\\
+&+\ord_{g,\sigma}\!\left(p^3[1+|\log p|]\right).
+\end{aligned}
+\end{equation}
+
+The logarithmic coefficient follows directly from the local resonance relation~\eqref{eq:cparity}:
+\begin{equation}
+-\frac{c_+-c_-}{2\ii s}
+=\frac{g}{4s^2(1+s^2)}
+=A(g).
+\end{equation}
+The non-logarithmic coefficient is therefore
+\begin{equation}\label{eq:Bmatching}
+B_\sigma(g)=
+\frac{
+(D^I_{\sigma,+}-D^I_{\sigma,-})
+-(D^O_+-D^O_-)
+}{2\ii s}.
+\end{equation}
+Both coefficients are real because the differences between the corresponding complex-conjugate branch coefficients are purely imaginary.
+
+To express the correction entirely in terms of the known leading momentum $p_0$, note that~\eqref{eq:Q} implies
+\begin{equation}
+\frac{p}{p_0}
+=1+\ord_{g,\sigma}\!\left(p_0^2|\log p_0|\right),
+\end{equation}
+where the leading relation $p/p_0\to1$ has been used. It follows that
+\begin{align}
+p^2\log p-p_0^2\log p_0
+&=\ord_{g,\sigma}(p_0^4\log^2p_0),\\
+p^2-p_0^2
+&=\ord_{g,\sigma}(p_0^4|\log p_0|).\notag
+\end{align}
+These contributions are asymptotically smaller than the remainder in~\eqref{eq:Q}. Consequently, the spectral deviation takes the form
+\begin{equation}
+\begin{aligned}
+\Delta_{n,\sigma}(g)
+={}&A(g)p_0^2\log p_0+B_\sigma(g)p_0^2\\
+&+\ord_{g,\sigma}\!\left(p_0^3[1+|\log p_0|]\right).
+\end{aligned}
+\end{equation}
+
+The asymptotic matching thus reduces the determination of the next-order spectral correction to the evaluation of the homogeneous coefficients entering~\eqref{eq:Bmatching}. The logarithmic coefficient is fixed by the local differential equation, whereas the remaining parity-dependent coefficient must be evaluated using the global inner and outer solutions.
+
+
+\section{Analytical evaluation of the parity-dependent coefficient}\label{sec:finite}
+
+The matching condition~\eqref{eq:Bmatching} expresses the non-logarithmic coefficient $B_\sigma(g)$ in terms of the homogeneous constants of the inner and outer asymptotic expansions. To eliminate these constants, we derive integral identities for the corresponding Wronskians and extract their finite contributions after subtracting the divergent and oscillatory terms.
+
+\subsection{Inner contribution}
+
+The large-distance expansion of the zero-energy solution $\phi_\sigma(u)$ follows from the fundamental solutions~\eqref{eq:F} and the connection coefficient~\eqref{eq:Asigma}. Squaring this expansion and retaining all terms whose integrals do not converge at infinity gives the asymptotic subtraction function
+\begin{equation}\label{eq:S}
+\begin{aligned}
+S_\sigma(u)={}&
+2\Re\!\left[
+\Ai_\sigma^2u^{1-2\ii s}
+(1+2a_-u^{-2})
+\right]\\
+&+2|\Ai_\sigma|^2
+\left[u+(a_-+a_+)u^{-1}\right],
+\end{aligned}
+\end{equation}
+where $\Re$ denotes the real part of a complex quantity. The coefficients $a_-$ and $a_+$ are those obtained from the local recursion in Section~\ref{sec:local}. By construction,
+\begin{equation}
+\phi_\sigma(u)^2-S_\sigma(u)
+=\ord_{g,\sigma}(u^{-3}),
+\qquad u\to\infty.
+\end{equation}
+Thus, although the integral of $\phi_\sigma(u)^2$ over the positive half-axis diverges, the difference between the squared solution and its asymptotic subtraction function is integrable at infinity.
+
+Let $\Pi_\sigma(u)$ denote the antiderivative of $S_\sigma(u)$ with its additive constant fixed by
+\begin{equation}\label{eq:P}
+\begin{aligned}
+\Pi_\sigma(u)={}&
+2\Re\!\left[
+\Ai_\sigma^2
+\left(
+\frac{u^{2-2\ii s}}{2-2\ii s}
++\frac{2a_-u^{-2\ii s}}{-2\ii s}
+\right)
+\right]\\
+&+|\Ai_\sigma|^2u^2
++2|\Ai_\sigma|^2(a_-+a_+)\log u.
+\end{aligned}
+\end{equation}
+Since $\Pi_\sigma'(u)=S_\sigma(u)$, the finite part of the integral of the squared zero-energy solution can be defined as
+\begin{equation}\label{eq:Ffinite}
+\begin{aligned}
+\mathcal I_\sigma(g)
+={}&\lim_{U\to\infty}
+\left[
+\int_0^U\phi_\sigma(u)^2\,du
+-\Pi_\sigma(U)
+\right]\\
+={}&\int_0^1\phi_\sigma(u)^2\,du
++\int_1^\infty
+\left[\phi_\sigma(u)^2-S_\sigma(u)\right]du
+-\Pi_\sigma(1).
+\end{aligned}
+\end{equation}
+The second representation consists of absolutely convergent integrals and therefore provides a direct means of evaluating $\mathcal I_\sigma(g)$ from the exact zero-energy solution.
+
+The subtraction in~\eqref{eq:S} must include not only the terms proportional to $u$ and $u^{-1}$, but also the oscillatory powers $u^{1\pm2\ii s}$ and $u^{-1\pm2\ii s}$. The integrals of the latter terms either grow in magnitude or remain oscillatory as the upper integration limit tends to infinity. Omitting them would therefore prevent the limit in~\eqref{eq:Ffinite} from existing.
+
+To relate $\mathcal I_\sigma(g)$ to the homogeneous coefficients of the inner solution, consider the Wronskian of the zero-energy solution $\phi_{0,\sigma}$ and its first energy correction $\phi_{1,\sigma}$. Their differential equations imply
+\begin{equation}\label{eq:WI}
+\begin{aligned}
+\partial_uW(\phi_{0,\sigma},\phi_{1,\sigma})
+&=\phi_{0,\sigma}\phi_{1,\sigma}''
+-\phi_{0,\sigma}''\phi_{1,\sigma}\\
+&=\phi_{0,\sigma}^2.
+\end{aligned}
+\end{equation}
+The homogeneous initial conditions of $\phi_{1,\sigma}$ give $W(\phi_{0,\sigma},\phi_{1,\sigma})(0)=0$. Integrating~\eqref{eq:WI} therefore yields the exact identity
+\begin{equation}
+W(\phi_{0,\sigma},\phi_{1,\sigma})(U)
+=\int_0^U\phi_\sigma(u)^2\,du.
+\end{equation}
+Combining this identity with~\eqref{eq:Ffinite}, we obtain
+\begin{equation}
+\mathcal I_\sigma(g)=
+\lim_{U\to\infty}
+\left[
+W(\phi_{0,\sigma},\phi_{1,\sigma})(U)
+-\Pi_\sigma(U)
+\right].
+\end{equation}
+
+Substituting the asymptotic expansions~\eqref{eq:F} and~\eqref{eq:phi1} into the Wronskian separates the terms contained in $\Pi_\sigma(U)$ from the non-oscillatory constant contributions. The homogeneous coefficients contribute
+\begin{equation}
+2\ii s|\Ai_\sigma|^2
+\left(D^I_{\sigma,+}-D^I_{\sigma,-}\right).
+\end{equation}
+An additional constant arises from the cross terms between the spatial correction $a_\tau u^{-2}$ and the energy correction $b_\tau u^2$. After division by $|\Ai_\sigma|^2$, this contribution is
+\begin{equation}
+\begin{aligned}
+K_I={}&(4+2\ii s)a_-b_+
++(4-2\ii s)a_+b_-\\
+={}&\frac{g}{2(1+s^2)^2}.
+\end{aligned}
+\end{equation}
+Here $K_I$ denotes a scalar contribution to the constant part of the inner Wronskian. The constant terms generated by differentiation of the logarithmic corrections cancel because $c_++c_-=0$, as established in~\eqref{eq:cparity}.
+
+Consequently, extracting the finite contribution to the inner Wronskian gives
+\begin{equation}\label{eq:WIconst}
+\frac{\mathcal I_\sigma(g)}{|\Ai_\sigma|^2}
+=
+2\ii s\left(
+D^I_{\sigma,+}-D^I_{\sigma,-}
+\right)+K_I.
+\end{equation}
+Equation~\eqref{eq:WIconst} determines the difference between the inner homogeneous coefficients directly from the zero-energy solution.
+
+\subsection{Outer contribution}
+
+For the outer problem, the reference solution $f_0$ and its first correction $f_1$ satisfy
+\begin{equation}
+L_Bf_0=0,\qquad
+L_Bf_1=gz^{-4}f_0.
+\end{equation}
+The corresponding Wronskian identity is
+\begin{equation}\label{eq:WO}
+\partial_zW(f_0,f_1)
+=gz^{-4}f_0^2.
+\end{equation}
+Since both functions decay exponentially at infinity, their Wronskian vanishes in the limit $z\to\infty$. Integrating~\eqref{eq:WO} from $z$ to infinity and using $f_0(z)=\sqrt z\,K_{\ii s}(z)$ gives
+\begin{equation}
+W(f_0,f_1)(z)
+=-g\int_z^\infty t^{-3}K_{\ii s}(t)^2\,dt.
+\end{equation}
+The integral converges for every $z>0$ but contains divergent and oscillatory contributions as $z\downarrow0$. Its finite part can be evaluated analytically using the Mellin transform of the squared modified Bessel function.
+
+For a complex parameter $\mu$ with $\Re\mu>0$, define
+\begin{equation}\label{eq:Mellin}
+\begin{aligned}
+\mathcal M_s(\mu)
+&=\int_0^\infty t^{\mu-1}K_{\ii s}(t)^2\,dt\\
+&=\frac{2^{\mu-3}}{\Gamma(\mu)}
+\Gamma\!\left(\frac{\mu}{2}\right)^2
+\Gamma\!\left(\frac{\mu}{2}+\ii s\right)
+\Gamma\!\left(\frac{\mu}{2}-\ii s\right).
+\end{aligned}
+\end{equation}
+The gamma-function representation follows from the integral representation of the modified Bessel function,
+\begin{equation}
+K_\nu(t)=
+\frac12\left(\frac{t}{2}\right)^\nu
+\int_0^\infty
+v^{-\nu-1}
+\exp\!\left(-v-\frac{t^2}{4v}\right)dv,
+\end{equation}
+applied to the orders $\nu=\ii s$ and $\nu=-\ii s$, using $K_{\ii s}=K_{-\ii s}$. Integrating first with respect to $t$ and then evaluating the remaining integrals through the gamma and beta functions yields~\eqref{eq:Mellin}.
+
+The right-hand side of~\eqref{eq:Mellin} defines the meromorphic continuation of $\mathcal M_s(\mu)$ beyond the convergence domain of its integral representation. The value $\mu=-2$ corresponds to the integral entering the outer Wronskian.
+
+Let $J_{\rm FP}(s)$ denote the Hadamard finite part of this integral, namely its constant contribution after subtraction of all divergent and oscillatory terms as $z\downarrow0$. This finite part coincides with the constant coefficient in the Laurent expansion of $\mathcal M_s(\mu)$ about $\mu=-2$.
+
+To see this correspondence, consider a term $t^{\lambda-1}$ in the small-$t$ expansion of the integrand, where $\lambda$ is its possibly complex exponent. For $\lambda\neq0$, its integral from $z$ to $1$ is
+\begin{equation}
+\int_z^1t^{\lambda-1}\,dt
+=\frac{1-z^\lambda}{\lambda}.
+\end{equation}
+Subtracting the non-constant contribution leaves $1/\lambda$, which is also the analytically continued value of the integral from $0$ to $1$. For $\lambda=0$, the integral is $-\log z$, and its constant contribution is zero. In the Mellin representation, this logarithmic divergence corresponds to a simple pole. Appendix~\ref{app:fp} applies this argument to the Bessel expansion and justifies the meromorphic continuation at $\mu=-2$.
+
+Writing $\mu=-2+\epsilon$, where $\epsilon\to0$, the Laurent expansion of~\eqref{eq:Mellin} takes the form
+\begin{equation}
+\begin{aligned}
+\mathcal M_s(-2+\epsilon)
+={}&\frac{|\Gamma(\ii s)|^2}{4(1+s^2)}
+\Bigg[
+\frac{1}{\epsilon}+\log2-\frac12\\
+&\qquad+\Re\Psi(-1+\ii s)
+\Bigg]
++\ord_g(\epsilon),
+\end{aligned}
+\end{equation}
+where $\Psi(w)=\Gamma'(w)/\Gamma(w)$ denotes the digamma function of a complex argument $w$. The constant coefficient is therefore
+\begin{equation}\label{eq:J}
+J_{\rm FP}(s)=
+\frac{|\Gamma(\ii s)|^2}{4(1+s^2)}
+\left[
+\log2-\frac12+\Re\Psi(-1+\ii s)
+\right].
+\end{equation}
+
+We now extract the constant contribution from the small-$z$ expansion of $W(f_0,f_1)$. The homogeneous coefficients of the outer solution contribute
+\begin{equation}
+2\ii s|C_-|^2
+\left(D^O_+-D^O_-\right),
+\end{equation}
+where $C_-$ is the Bessel connection coefficient introduced in Section~\ref{sec:outer}. The cross terms between the regular correction $b_\tau z^2$ of the reference solution and the singular correction $a_\tau z^{-2}$ of $f_1$ give the additional scalar contribution
+\begin{equation}
+\begin{aligned}
+K_O={}&(-4+2\ii s)b_-a_+
++(-4-2\ii s)b_+a_-\\
+={}&-\frac{g}{2(1+s^2)^2}
+=-K_I.
+\end{aligned}
+\end{equation}
+As in the inner problem, the constant terms arising from differentiation of the logarithmic corrections cancel.
+
+Combining the Wronskian identity with its finite-part representation gives
+\begin{equation}\label{eq:WOconst}
+-\frac{gJ_{\rm FP}(s)}{|C_-|^2}
+=
+2\ii s\left(D^O_+-D^O_-\right)+K_O.
+\end{equation}
+Thus, unlike the inner contribution, the difference between the outer homogeneous coefficients is expressed entirely in terms of gamma and digamma functions and elementary functions of the coupling.
+
+\subsection{Explicit representation of the coefficient}
+
+Solving~\eqref{eq:WIconst} and~\eqref{eq:WOconst} for the differences between the homogeneous coefficients gives
+\begin{equation}
+\begin{aligned}
+D^I_{\sigma,+}-D^I_{\sigma,-}
+&=\frac{1}{2\ii s}
+\left[
+\frac{\mathcal I_\sigma(g)}{|\Ai_\sigma|^2}
+-K_I
+\right],\\
+D^O_+-D^O_-
+&=\frac{1}{2\ii s}
+\left[
+-\frac{gJ_{\rm FP}(s)}{|C_-|^2}
+-K_O
+\right].
+\end{aligned}
+\end{equation}
+Substituting these expressions into the matching formula~\eqref{eq:Bmatching}, we obtain
+\begin{equation}
+B_\sigma(g)=
+-\frac{1}{4s^2}
+\left[
+\frac{\mathcal I_\sigma(g)}{|\Ai_\sigma|^2}
++\frac{gJ_{\rm FP}(s)}{|C_-|^2}
+-K_I+K_O
+\right].
+\end{equation}
+Using the identity $|C_-|^2=|\Gamma(\ii s)|^2/4$, together with~\eqref{eq:J} and $K_O=-K_I$, yields the explicit analytical representation
+\begin{equation}\label{eq:B}
+\begin{aligned}
+B_\sigma(g)=-\frac{1}{4s^2}\Bigg[
+&\frac{\mathcal I_\sigma(g)}{|\Ai_\sigma|^2}\\
+&+\frac{g}{1+s^2}
+\left(
+\log2-\frac12+\Re\Psi(-1+\ii s)
+\right)\\
+&-\frac{g}{(1+s^2)^2}
+\Bigg].
+\end{aligned}
+\end{equation}
+
+All parity dependence is contained in the normalized zero-energy integral $\mathcal I_\sigma(g)/|\Ai_\sigma|^2$. The remaining terms depend only on the coupling $g$ and originate from the outer reference problem and the common local expansion. Consequently, the difference between the non-logarithmic coefficients of the odd and even spectra is
+\begin{equation}\label{eq:diffB}
+B_1(g)-B_0(g)=
+-\frac{1}{4s^2}
+\left[
+\frac{\mathcal I_1(g)}{|\Ai_1|^2}
+-\frac{\mathcal I_0(g)}{|\Ai_0|^2}
+\right].
+\end{equation}
+
+Together with the logarithmic coefficient~\eqref{eq:A} and the remainder estimate obtained in Section~\ref{sec:matching}, equation~\eqref{eq:B} completes the derivation of the next-order quantization formula in Theorem~\ref{thm:main}.
+
+\section{Numerical verification}\label{sec:numerics}
+
+The integral $\mathcal I_\sigma(g)$ in~\eqref{eq:Ffinite} was evaluated independently of any eigenvalue search using the logarithmic substitution $u=e^t$ on $[1,\infty)$. Since $\phi_\sigma(u)^2$ and $S_\sigma(u)$ are of order $u$ whereas their difference is of order $u^{-3}$, their subtraction may lose substantial relative precision at large $u$. The archived coefficient calculations used arbitrary-precision quadrature with the parameters described in Appendix~\ref{app:liouville}. Representative values of $A(g)$ and $B_\sigma(g)$ are listed in Table~\ref{tab:B} and displayed in Fig.~\ref{fig:coeff}.
+
+\begin{table}[!htbp]
+\caption{Analytically determined coefficients $A(g)$ from~\eqref{eq:A} and $B_\sigma(g)$ from~\eqref{eq:B}, evaluated by arbitrary-precision quadrature of~\eqref{eq:Ffinite}.}\label{tab:B}
+\begin{tabular}{cccc}
+\toprule
+$g$ & $A(g)$ & $B_0(g)$ & $B_1(g)$\\
+\midrule
+1&0.190476190&$-0.226087514$&$-0.304531214$\\
+2&0.103896104&$-0.180320690$&$-0.190548255$\\
+3&0.072727273&$-0.143376370$&$-0.145872700$\\
+4&0.056140351&$-0.119052806$&$-0.119856979$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bound-state momenta $\ps$ were computed using two shooting formulations (Appendix~\ref{app:liouville}): Pr\"ufer phase integration in the Liouville coordinate $u=\sinh t$, and direct wave-function integration in the logarithmic coordinate $\xi=\log(1+u)$. The leading approximation was used to bracket the roots; neither $A(g)$ nor $B_\sigma(g)$ was used in the shooting residual. Across the 20 common archived benchmark states, the largest relative difference between the computed momenta was $3.52\times10^{-12}$. This is a measure of solver agreement rather than a certified eigenvalue error.
+
+Table~\ref{tab:errors} and Fig.~\ref{fig:errors} compare the three spectral approximations with the direct shooting results. For example, at $g=5$, $\sigma=0$, $n=4$, including both corrections reduces the observed relative momentum error from $1.81\times10^{-5}$ to $5.79\times10^{-10}$.
+
+\begin{table}[!htbp]
+\caption{Relative errors in bound-state momentum $\ps$ for the approximations~\eqref{eq:approx} compared against independent shooting eigenvalues. The last column uses the analytically computed, non-fitted coefficient $B_\sigma(g)$.}\label{tab:errors}
+\begin{tabular}{ccccc}
+\toprule
+$g$ & $\sigma,n$ & Leading & $+A$ & $+A+B$\\
+\midrule
+1&$0,1$&$3.91\times10^{-4}$&$9.09\times10^{-5}$&$2.67\times10^{-7}$\\
+1&$1,1$&$1.13\times10^{-5}$&$2.41\times10^{-6}$&$2.29\times10^{-10}$\\
+1.5&$0,2$&$1.31\times10^{-5}$&$2.83\times10^{-6}$&$3.11\times10^{-10}$\\
+5&$0,4$&$1.81\times10^{-5}$&$5.65\times10^{-6}$&$5.79\times10^{-10}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figures~\ref{fig:scaled-remainder}--\ref{fig:local-residual} show the scaled spectral remainder, the finite-level estimate
+\begin{equation}\label{eq:Bfiniteindex}
+\widehat B_{n,\sigma}=\frac{\log(\ps/\pp)-A(g)(\pp)^2\log\pp}{(\pp)^2},
+\end{equation}
+and the normalized residual of the local ansatz, respectively. The estimator approaches $B_\sigma(g)$ according to~\eqref{eq:main}, but division by $(\pp)^2$ amplifies round-off errors for shallow levels. The finite-level diagnostics are therefore interpreted only over the numerically resolved range.
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[>=Latex, font=\small,
+every node/.style={align=center},
+part/.style={draw=black!45,fill=black!2,rounded corners=2pt,minimum height=21mm,inner sep=4mm}]
+\node[part,text width=35mm] (inner) at (0,0) {\textbf{Inner region}\\[1mm]\(u=O(1)\)\\Zero-energy\\hypergeometric basis};
+\node[part,text width=35mm] (match) at (5.0,0) {\textbf{Overlap}\\[1mm]\(U=p^{-1/2}\)\\Common \(C^1\) data\\Wronskian matching};
+\node[part,text width=35mm] (outer) at (10.0,0) {\textbf{Outer region}\\[1mm]\(z=pu\)\\Decaying Bessel--Jost solution};
+\draw[->,line width=.6pt] (inner) -- (match);
+\draw[->,line width=.6pt] (outer) -- (match);
+\node[below=7mm of match,align=center,fill=white] {\(\det(\bm y_I,\bm y_O)=0\)};
+\end{tikzpicture}
+\caption{Schematic of the inner--outer matching regions and the dimensionless Cauchy-data determinant condition $\det(\bm y_I,\bm y_O)=0$ from~\eqref{eq:yIO}.}\label{fig:matching}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.92\linewidth,height=0.42\textheight,keepaspectratio]{figures/figure2.pdf}
+\caption{Relative error in the bound-state momentum $\ps$ for the three successive approximations~\eqref{eq:approx} compared against independent numerical eigenvalues across both parity sectors.}\label{fig:errors}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.88\linewidth,height=0.42\textheight,keepaspectratio]{figures/figure3.pdf}
+\caption{Analytically computed non-logarithmic coefficient $B_\sigma(g)$ from~\eqref{eq:B} in the even ($\sigma=0$) and odd ($\sigma=1$) sectors as a function of the coupling $g$, illustrating its parity dependence.}\label{fig:coeff}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.9\linewidth,height=0.42\textheight,keepaspectratio]{figures/figure4.pdf}
+\caption{Scaled spectral remainder after subtracting the $A(g)$ and $B_\sigma(g)$ contributions in~\eqref{eq:main}, consistent over the sampled levels with the remainder order $\ord((\pp)^3[1+|\log\pp|])$ over the computed threshold range.}\label{fig:scaled-remainder}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.9\linewidth,height=0.42\textheight,keepaspectratio]{figures/figure5.pdf}
+\caption{Finite-level spectral estimates $\widehat B_{n,\sigma}$ defined in~\eqref{eq:Bfiniteindex} compared with the analytic values $B_\sigma(g)$ from~\eqref{eq:B} as a consistency check.}\label{fig:B-extraction}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.9\linewidth,height=0.42\textheight,keepaspectratio]{figures/figure6.pdf}
+\caption{Residual of the local two-scale ansatz~\eqref{eq:local} substituted into~\eqref{eq:operator}, normalized by the $\ord(p^3[1+|\log p|])$ remainder scale.}\label{fig:local-residual}
+\end{figure}
+
+
+\section{Discussion}\label{sec:discussion}
+
+The threshold spectrum of the Lorentzian well reflects the interplay between its long-range inverse-square tail and its regular central region. While the inverse-square interaction determines the leading geometric accumulation of bound states, the regular core fixes the absolute positions of the even and odd spectral sequences. The next-order quantization formula~\eqref{eq:main} extends this separation beyond the leading approximation by distinguishing the parity-independent logarithmic correction from the parity-dependent non-logarithmic contribution.
+
+An important consequence of the derived expansion is the direction in which the exact spectrum approaches its geometric asymptotics. Since $A(g)>0$ for every $g>1/4$ and $\log p_0<0$ for sufficiently small $p_0$, the dominant logarithmic correction is negative. Consequently, $p_{n,\sigma}<p_{n,\sigma}^{(0)}$ for sufficiently large $n$, meaning that the exact energy levels lie closer to the continuum threshold than predicted by the leading geometric approximation. The non-logarithmic coefficient $B_\sigma(g)$ further modifies this displacement according to the parity of the state.
+
+The numerical comparisons demonstrate that retaining both correction terms substantially improves the accuracy of the predicted bound-state energies. In particular, the logarithmic correction alone does not capture the complete next-order behaviour at finite level indices. The additional contribution determined by the zero-energy solution is necessary to distinguish the corrections to the even and odd spectral sequences. This illustrates the importance of accounting for the global structure of the potential when constructing accurate threshold quantization laws.
+
+The physical relevance of these results is associated with quantum confinement in optical potentials, particularly the axial trapping potential generated by a focused Gaussian laser beam. In contrast to the harmonic approximation, which primarily describes low-lying motional states, the Lorentzian model retains the finite depth and long-range spatial behaviour of the trapping potential. The derived quantization formula provides an analytical description of weakly bound states near the escape threshold, where the harmonic approximation is no longer appropriate. Such a description may be useful for modelling motional spectra, weak confinement, and transition frequencies in optical trapping systems employed in neutral-atom quantum computing, precision spectroscopy, and quantum simulation.
+
+From a broader mathematical perspective, the logarithmic resonance identified in Section~\ref{sec:local} suggests that a similar mechanism may arise in other regular potentials with an inverse-square asymptotic tail. Consider, for example, a dimensionless potential $V_{\rm gen}(u)$ with the large-distance expansion
+\begin{equation}
+V_{\rm gen}(u)
+=-\frac{g}{u^2}+\frac{c_4}{u^4}
++\ord(u^{-6}),
+\qquad |u|\to\infty,
+\end{equation}
+where $c_4$ denotes the coefficient of the first correction to the inverse-square interaction. The matched asymptotic construction developed here provides a framework for investigating how this coefficient and the central structure of the potential influence the next-order threshold spectrum. Extending the analysis to this broader class of potentials would allow the model-independent features of logarithmic threshold corrections to be identified.
+
+The present expansion concerns the one-dimensional spectral problem at fixed supercritical coupling $g>1/4$. The joint near-critical limit $g\downarrow1/4$ and the extension to multidimensional trapping geometries require separate analyses. Further developments may include higher-order threshold corrections and the application of the matching procedure to effective potentials describing experimentally relevant quantum confinement.
+
+
+
+\section{Conclusion}\label{sec:conclusion}
+
+The near-threshold spectrum of the one-dimensional Lorentzian potential well has been investigated beyond the leading geometric approximation. Using matched asymptotic expansions of the exact zero-energy solution and the decaying outer solution, we obtained a next-order quantization formula containing two distinct contributions of orders $p_0^2\log p_0$ and $p_0^2$. The logarithmic coefficient $A(g)$ was determined explicitly as a rational function of the coupling, while the parity-dependent coefficient $B_\sigma(g)$ was expressed through an absolutely convergent subtracted integral of the zero-energy solution and the digamma function. Both coefficients were obtained analytically, without fitting to numerical eigenvalues.
+
+The resulting expansion identifies the logarithmic resonance responsible for the dominant deviation from the leading geometric spectrum and establishes how the central structure of the potential modifies the even and odd spectral sequences at the next order. The positivity of $A(g)$ implies that sufficiently weakly bound states lie closer to the continuum threshold than predicted by the leading approximation. Numerical comparisons with independently computed eigenvalues demonstrate that retaining both correction terms substantially improves the accuracy of the predicted spectrum.
+
+Beyond the particular potential considered here, the analysis provides a framework for investigating threshold quantization in regular potentials with inverse-square tails. The analytical description of weakly bound states may also be useful in modelling finite-depth quantum confinement, including optical trapping systems employed in neutral-atom quantum computing, precision spectroscopy, and quantum simulation. Extensions to more general potential profiles, the near-critical coupling regime, and multidimensional trapping geometries represent natural directions for further investigation.
+
+\appendix
+\section{Asymptotic estimates}\label{app:rec}
+
+\subsection{Zero-energy Frobenius basis}
+For $q=\tau\ii s$ ($\tau=\pm1$), substitution of $F_\tau=u^{1/2+q}\sum_{k\geq0}r_ku^{-2k}$, $r_0=1$, into $L_0F_\tau=0$ gives
+\begin{equation}\label{eq:r}
+r_k=\frac{g}{4k(k-q)}\sum_{j=1}^k(-1)^{j-1}r_{k-j},\qquad k\geq1.
+\end{equation}
+Here $r_k$ depends on $q$. Since $|k-q|\geq k$, the partial sums of $|r_k|$ satisfy $\sum_{j=0}^k|r_j|\leq(1+g/(4k^2))\sum_{j=0}^{k-1}|r_j|$. Hence
+\begin{equation}
+\sum_{k\geq0}|r_k|\leq M_g:=\prod_{k\geq1}\left(1+\frac{g}{4k^2}\right)=\frac{\sinh(\pi\sqrt g/2)}{\pi\sqrt g/2}.
+\end{equation}
+For $x=u^{-2}\leq1/4$, the series tail after $k=2$ and its logarithmic derivative are bounded by $M_gx^3/(1-x)$ and $2M_gx^3(3-2x)/(1-x)^2$, respectively. The series solves the differential equation by termwise differentiation on $u>1$. These bounds prove~\eqref{eq:F} in the weighted $C^1$ sense, including the existence of $N_g$. The limiting Wronskian of the two leading powers is $2\ii s$, and Abel's identity makes it constant for the exact basis.
+
+\subsection{Inner solution}\label{app:inner}
+From~\eqref{eq:GIbound} and $G_I(u,u)=0$, the integral defining $\K_Ih$ and its derivative satisfy
+\begin{equation}
+u^{-1/2}\bigl(|\K_Ih|+|D\K_Ih|\bigr)(u)\leq\frac{N_g^2}{s}\|h\|_{I,U}\int_2^u t\,dt.
+\end{equation}
+This proves~\eqref{eq:kin}. Let $H(u,p)$ be the zero-energy homogeneous solution on $[2,U]$ with the Cauchy data of $\phi_\sigma$ at $u=2$. Those data are analytic in $p^2$ by the initial-value problem on the fixed interval $[0,2]$. Thus $H=H_0+p^2H_1+p^4H_2+\ord_{I,U}(p^6)$, where $H_j$ are the Taylor coefficients and $\ord_{I,U}$ denotes a bound in the weighted norm, uniform in $U$. The Volterra equation $\phi_\sigma=H+p^2\K_I\phi_\sigma$ gives $\phi_{0,\sigma}=H_0$, $\phi_{1,\sigma}=H_1+\K_IH_0$, and $\phi_{2,\sigma}=H_2+\K_IH_1+\K_I^2H_0$. On $U=p^{-1/2}$ the omitted terms have weighted norm $\ord_{g,\sigma}(p^3)$, by the convergent Neumann series and the bounded homogeneous transport.
+
+To justify the coefficient expansions, set $P_{1,I}=\sum_{\tau=\pm1}\Ai_{\sigma,\tau}u^{\alpha_\tau}(b_\tau u^2+c_\tau\log u)$. The local identities~\eqref{eq:identity} imply $L_0(\phi_{1,\sigma}-P_{1,I})=\ord_{g,\sigma}(u^{-7/2}(1+\log u))$. In variation of constants, multiplication of this source by either $F_\tau$ gives an integrable function of order $u^{-3}(1+\log u)$. Its integral over $[2,\infty)$ determines a homogeneous coefficient; the tail over $[u,\infty)$ and its logarithmic derivative are $\ord_{g,\sigma}(u^{-2}(1+\log u))$. Inserting the Frobenius series for the homogeneous terms yields~\eqref{eq:phi1}. Similarly, for $P_{2,I}=\sum_{\tau=\pm1}\Ai_{\sigma,\tau}e_\tau u^{\alpha_\tau+4}$ the residual source $L_0(\phi_{2,\sigma}-P_{2,I})$ is $\ord_{g,\sigma}(u^{1/2}(1+\log u))$. Integrating with~\eqref{eq:GIbound} bounds the normalized remainder and its logarithmic derivative by $\ord_{g,\sigma}(u^2(1+\log u))$, giving~\eqref{eq:phi2}.
+
+\subsection{Outer solution}\label{app:outer}
+For $0<z\leq1$, the Bessel series bound $|f_0|+|h_0|+|zf_0'|+|zh_0'|$ by $C_g\sqrt z$; for $z\geq1$, the corresponding value and ordinary derivative bounds are $C_ge^{-z}$ for $f_0$ and $C_ge^z$ for $h_0$. Consequently the kernel~\eqref{eq:V} (with its first derivative) yields, for $z_m\leq z\leq1$,
+\begin{equation}
+z^{-1/2}(|T_pv|+|z(T_pv)'|)(z)\leq C_gp^2\|v\|_*\left(\int_z^1t^{-3}dt+\int_1^\infty t^{-4}dt\right).
+\end{equation}
+For $z\geq1$, the analogous expression weighted by $e^z$ is bounded by $C_gp^2\|v\|_*[\int_z^\infty t^{-4}dt+e^{2z}\int_z^\infty e^{-2t}t^{-4}dt]$. This proves~\eqref{eq:GO} and also implies the correction to the normalized solution tends to zero relative to $f_0$ at infinity.
+
+More generally, the operators $(V_jv)(z)=\int_z^\infty G_O(z,t)g t^{-2j-2}v(t)dt$ for $j=1,2$ have $\|V_j\|_*\leq C_g z_m^{-2j}$. Equation~\eqref{eq:Delta} gives $T_p=p^2V_1-p^4V_2+\ord_*(p^6z_m^{-6})$, where $\ord_*$ is a bound in the induced operator norm. The Neumann expansion therefore gives $f_1=V_1f_0$, $f_2=(V_1^2-V_2)f_0$ and the remainder $\ord_*(p^3)$ at $z_m=\sqrt p$. The two correction functions have zero relative amplitude at infinity by their integral representations.
+
+For the small-$z$ expansions, use the reference basis $z^{1/2}I_{\pm\ii s}(z)$, whose nonzero Wronskian and $C^1$ bounds at zero follow from its leading powers. The residual after subtracting $P_{1,O}=\sum_{\tau=\pm1} C_\tau z^{\alpha_\tau}(a_\tau z^{-2}+c_\tau\log z)$ from $f_1$ has source $L_B(f_1-P_{1,O})=\ord_g(z^{1/2}(1+|\log z|))$, by~\eqref{eq:identity}. Multiplying this residual by a reference basis function gives $\ord_g(z(1+|\log z|))$, integrable at zero. Variation of constants on $(0,1]$ therefore gives homogeneous constants plus a normalized $C^1$ tail of order $z^2(1+|\log z|)$, proving~\eqref{eq:f1}. For $P_{2,O}=\sum_{\tau=\pm1} C_\tau d_\tau z^{\alpha_\tau-4}$ the source $L_B(f_2-P_{2,O})=\ord_g(z^{-7/2}(1+|\log z|))$ instead. Integration from $z$ to $1$ yields a normalized $C^1$ bound of order $z^{-2}(1+|\log z|)$, proving~\eqref{eq:f2}. The local coefficients are the same in both constructions because they satisfy the same algebraic recursion; the integration constants are fixed by the prescribed global solutions.
+
+\section{Finite-part identity}\label{app:fp}
+The small-argument Bessel expansion has the form
+\begin{equation}
+t^{-3}K_{\ii s}(t)^2=\sum_{\gamma\in\mathcal S}d_\gamma t^\gamma+d_{-1}t^{-1}+r_K(t),
+\end{equation}
+where $\mathcal S=\{-3,-3\pm2\ii s,-1\pm2\ii s\}$, $d_\gamma$ are the corresponding series coefficients, $d_{-1}=|\Gamma(\ii s)|^2/[4(1+s^2)]$ and $r_K(t)=\ord_g(t)$ as $t\downarrow0$. Splitting the Mellin integral at $t=1$ gives, initially for $\Re\epsilon>2$,
+\begin{equation}
+\begin{aligned}
+\mathcal M_s(-2+\epsilon)={}&\int_1^\infty t^{-3+\epsilon}K_{\ii s}(t)^2\,dt+\int_0^1t^\epsilon r_K(t)\,dt\\
+&+\sum_{\gamma\in\mathcal S}\frac{d_\gamma}{\gamma+1+\epsilon}+\frac{d_{-1}}{\epsilon}.
+\end{aligned}
+\end{equation}
+All terms except the last are analytic near $\epsilon=0$. Evaluating them at zero agrees with the constant part of the cutoff integral $\int_z^\infty t^{-3}K_{\ii s}(t)^2dt$ after subtracting $-\sum_{\gamma\in\mathcal S}d_\gamma z^{\gamma+1}/(\gamma+1)-d_{-1}\log z$; the discarded integral of $r_K$ over $(0,z)$ is $\ord_g(z^2)$. This proves the finite-part prescription used in~\eqref{eq:J}. Expansion of the gamma factors in~\eqref{eq:Mellin} uses $\Gamma(-1+\epsilon/2)=-2/\epsilon+\gamma_E-1+\ord(\epsilon)$ and $1/\Gamma(-2+\epsilon)=2\epsilon[1+(\gamma_E-3/2)\epsilon+\ord(\epsilon^2)]$, where $\gamma_E$ is Euler's constant. The remaining factors give the constant in~\eqref{eq:J}. The constant Wronskian terms are obtained explicitly in Section~\ref{sec:finite}.
+
+\section{Numerical protocol}\label{app:liouville}
+The archived independent spectral computations use two exact transformations of~\eqref{eq:sch}. For $u=\sinh t$ and $\psi(\sinh t)=\sqrt{\cosh t}\,v(t)$, the normal form is
+\begin{equation}
+ v''+Q(t,p)v=0,\qquad Q=s^2+\tfrac34\sech^2t-p^2\cosh^2t.
+\end{equation}
+Writing $v=\rho\sin\vartheta$, $v'=\rho\cos\vartheta$ with amplitude $\rho>0$ and phase $\vartheta$ gives $\vartheta'=\cos^2\vartheta+Q\sin^2\vartheta$. The origin residual is $\cos\vartheta(0)$ or $\sin\vartheta(0)$ in the even or odd sector, respectively. Independently, $\xi=\log(1+u)$ gives
+\begin{equation}
+\psi_{\xi\xi}-\psi_\xi+e^{2\xi}\left[\frac{g}{1+(e^\xi-1)^2}-p^2\right]\psi=0.
+\end{equation}
+Both integrations start at $u_b=Y/p$ with the decaying Wentzel--Kramers--Brillouin (WKB) logarithmic derivative $\psi'/\psi=-k-k'/(2k)$, where $k(u)=\sqrt{p^2-g/(1+u^2)}$ in the forbidden region. This is transformed to the respective integration coordinate. The stored phase computations used $Y=24,42,64$ and the direct wave-function computations $Y=30,46$. The DOP853 integrator in SciPy~\cite{Virtanen2020Scipy10} and Brent root search were used with double-precision arithmetic; the leading spectrum brackets the roots, but neither correction coefficient enters the shooting residual. The recorded quadratures of~\eqref{eq:Ffinite} used mpmath with 40 decimal working digits and $t_{\max}=16$ for $g=1,2,3,4$, and 28 digits and $t_{\max}=11$ for $g=1.5,5$; the tail coordinate is $t=\log u$. The archived scripts and tables accompany the source. Agreement between solvers measures consistency, not a certified eigenvalue error bound.
+
+\bibliographystyle{unsrt}
+\bibliography{bib-refs}
+\end{document}
