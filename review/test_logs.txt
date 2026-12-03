@@ -1,0 +1,139 @@
+﻿# VERBATIM TEST LOGS (V13.1 Portable Verification from Clean Directory)
+Python environment: python==3.12.8, sympy==1.13.1, mpmath==1.3.0, matplotlib==3.9.3
+
+### 1. Symbolic Recurrence (python code/recurrence_degree4.py)
+```text
+Outer Volterra sign check: W(f0,h0)=1 => d_z G_O(z,t)|_{t=z}=-1 => L_B(-int_z^inf G_O Delta v dt) = -Delta v: PASS
+Direct ODE -> two-scale sign L_tau F_tau = (g - g/(1+x) + y) F_tau: PASS
+
+--- Solving full recurrence j+k <= 4 for tau=-1 (q = -I*s) ---
+  P[(0,1)] = I/(4*s + 4*I)
+  P[(1,0)] = (-4*I*s**2 - I)/(16*s - 16*I)
+  P[(0,2)] = -1/(32*s**2 + 96*I*s - 64)
+  P[(1,1)] = (16*D1_m*s**3 + 16*D1_m*s + 4*I*s**2*t + I*t)/(16*s**3 + 16*s)
+  P[(2,0)] = (-16*s**4 + 64*I*s**3 + 56*s**2 + 16*I*s + 15)/(512*s**2 - 1536*I*s - 1024)
+  P[(0,3)] = -I/(384*s**3 + 2304*I*s**2 - 4224*s - 2304*I)
+  P[(1,2)] = (128*I*D1_m*s**5 - 384*D1_m*s**4 - 128*I*D1_m*s**3 - 384*D1_m*s**2 - 256*I*D1_m*s - 4*I*s**5 - 32*s**4*t + 16*s**4 - 96*I*s**3*t + 59*I*s**3 + 56*s**2*t - 60*s**2 - 24*I*s*t + 15*I*s + 16*t - 16)/(512*s**6 + 2048*I*s**5 - 2048*s**4 + 1024*I*s**3 - 2560*s**2 - 1024*I*s)
+  P[(2,1)] = (-512*I*D1_m*s**7 - 1536*D1_m*s**6 + 384*I*D1_m*s**5 - 1920*D1_m*s**4 + 1152*I*D1_m*s**3 - 384*D1_m*s**2 + 256*I*D1_m*s + 16*I*s**7 + 128*s**6*t - 384*I*s**5*t + 216*I*s**5 - 192*s**4*t + 464*s**4 - 192*I*s**3*t - 327*I*s**3 - 120*s**2*t + 52*s**2 - 24*I*s*t - 95*I*s - 16*t - 16)/(2048*s**6 - 8192*I*s**5 - 8192*s**4 - 4096*I*s**3 - 10240*s**2 + 4096*I*s)
+  P[(3,0)] = (64*I*s**6 + 768*s**5 - 3280*I*s**4 - 5760*s**3 + 2956*I*s**2 - 1488*s + 945*I)/(24576*s**3 - 147456*I*s**2 - 270336*s + 147456*I)
+  P[(0,4)] = 1/(6144*s**4 + 61440*I*s**3 - 215040*s**2 - 307200*I*s + 147456)
+  P[(1,3)] = (-96*D1_m*s**6 - 576*I*D1_m*s**5 + 960*D1_m*s**4 + 1056*D1_m*s**2 + 576*I*D1_m*s + 4*s**6 - 24*I*s**5*t + 28*I*s**5 + 144*s**4*t - 127*s**4 + 258*I*s**3*t - 289*I*s**3 - 108*s**2*t + 184*s**2 + 66*I*s*t - 74*I*s - 36*t + 54)/(3072*s**8 + 27648*I*s**7 - 92160*s**6 - 129024*I*s**5 + 27648*s**4 - 119808*I*s**3 + 122880*s**2 + 36864*I*s)
+  P[(2,2)] = (256*I*D1_m*s**10*t + 1600*I*D1_m*s**8*t + 2688*I*D1_m*s**6*t + 1600*I*D1_m*s**4*t + 256*I*D1_m*s**2*t + 1024*D2_m*s**11 + 7168*D2_m*s**9 + 15360*D2_m*s**7 + 13312*D2_m*s**5 + 4096*D2_m*s**3 - 32*s**9*t**2 + 48*I*s**8*t - 176*s**7*t**2 + 248*I*s**6*t - 210*s**5*t**2 + 135*I*s**4*t - 74*s**3*t**2 + 51*I*s**2*t - 8*s*t**2 + 8*I*t)/(1024*s**11 + 7168*s**9 + 15360*s**7 + 13312*s**5 + 4096*s**3)
+  P[(3,1)] = (-1536*D1_m*s**10 + 15360*I*D1_m*s**9 + 57600*D1_m*s**8 - 92160*I*D1_m*s**7 - 26208*D1_m*s**6 - 100800*I*D1_m*s**5 - 110400*D1_m*s**4 + 15360*I*D1_m*s**3 - 25056*D1_m*s**2 + 8640*I*D1_m*s + 64*s**10 - 384*I*s**9*t - 448*I*s**9 - 3840*s**8*t + 48*s**8 + 14688*I*s**7*t - 8400*I*s**7 + 25920*s**6*t - 29556*s**6 - 17640*I*s**5*t + 44172*I*s**5 + 5040*s**4*t + 28129*s**4 - 11598*I*s**3*t - 559*I*s**3 - 2580*s**2*t + 7944*s**2 - 1566*I*s*t - 3030*I*s - 540*t - 234)/(49152*s**8 - 442368*I*s**7 - 1474560*s**6 + 2064384*I*s**5 + 442368*s**4 + 1916928*I*s**3 + 1966080*s**2 - 589824*I*s)
+  P[(4,0)] = (256*s**8 - 6144*I*s**7 - 59136*s**6 + 290304*I*s**5 + 757344*s**4 - 959616*I*s**3 - 347504*s**2 - 258144*I*s - 135135)/(1572864*s**4 - 15728640*I*s**3 - 55050240*s**2 + 78643200*I*s + 37748736)
+All 15 monomials j+k<=4 & D1,D2 factorization verified symbolically for tau=-1: PASS
+
+--- Solving full recurrence j+k <= 4 for tau=+1 (q = I*s) ---
+  P[(0,1)] = -I/(4*s - 4*I)
+  P[(1,0)] = (4*I*s**2 + I)/(16*s + 16*I)
+  P[(0,2)] = -1/(32*s**2 - 96*I*s - 64)
+  P[(1,1)] = (16*D1_p*s**3 + 16*D1_p*s - 4*I*s**2*t - I*t)/(16*s**3 + 16*s)
+  P[(2,0)] = (-16*s**4 - 64*I*s**3 + 56*s**2 - 16*I*s + 15)/(512*s**2 + 1536*I*s - 1024)
+  P[(0,3)] = I/(384*s**3 - 2304*I*s**2 - 4224*s + 2304*I)
+  P[(1,2)] = (-128*I*D1_p*s**5 - 384*D1_p*s**4 + 128*I*D1_p*s**3 - 384*D1_p*s**2 + 256*I*D1_p*s + 4*I*s**5 - 32*s**4*t + 16*s**4 + 96*I*s**3*t - 59*I*s**3 + 56*s**2*t - 60*s**2 + 24*I*s*t - 15*I*s + 16*t - 16)/(512*s**6 - 2048*I*s**5 - 2048*s**4 - 1024*I*s**3 - 2560*s**2 + 1024*I*s)
+  P[(2,1)] = (512*I*D1_p*s**7 - 1536*D1_p*s**6 - 384*I*D1_p*s**5 - 1920*D1_p*s**4 - 1152*I*D1_p*s**3 - 384*D1_p*s**2 - 256*I*D1_p*s - 16*I*s**7 + 128*s**6*t + 384*I*s**5*t - 216*I*s**5 - 192*s**4*t + 464*s**4 + 192*I*s**3*t + 327*I*s**3 - 120*s**2*t + 52*s**2 + 24*I*s*t + 95*I*s - 16*t - 16)/(2048*s**6 + 8192*I*s**5 - 8192*s**4 + 4096*I*s**3 - 10240*s**2 - 4096*I*s)
+  P[(3,0)] = (-64*I*s**6 + 768*s**5 + 3280*I*s**4 - 5760*s**3 - 2956*I*s**2 - 1488*s - 945*I)/(24576*s**3 + 147456*I*s**2 - 270336*s - 147456*I)
+  P[(0,4)] = 1/(6144*s**4 - 61440*I*s**3 - 215040*s**2 + 307200*I*s + 147456)
+  P[(1,3)] = (-96*D1_p*s**6 + 576*I*D1_p*s**5 + 960*D1_p*s**4 + 1056*D1_p*s**2 - 576*I*D1_p*s + 4*s**6 + 24*I*s**5*t - 28*I*s**5 + 144*s**4*t - 127*s**4 - 258*I*s**3*t + 289*I*s**3 - 108*s**2*t + 184*s**2 - 66*I*s*t + 74*I*s - 36*t + 54)/(3072*s**8 - 27648*I*s**7 - 92160*s**6 + 129024*I*s**5 + 27648*s**4 + 119808*I*s**3 + 122880*s**2 - 36864*I*s)
+  P[(2,2)] = (-256*I*D1_p*s**10*t - 1600*I*D1_p*s**8*t - 2688*I*D1_p*s**6*t - 1600*I*D1_p*s**4*t - 256*I*D1_p*s**2*t + 1024*D2_p*s**11 + 7168*D2_p*s**9 + 15360*D2_p*s**7 + 13312*D2_p*s**5 + 4096*D2_p*s**3 - 32*s**9*t**2 - 48*I*s**8*t - 176*s**7*t**2 - 248*I*s**6*t - 210*s**5*t**2 - 135*I*s**4*t - 74*s**3*t**2 - 51*I*s**2*t - 8*s*t**2 - 8*I*t)/(1024*s**11 + 7168*s**9 + 15360*s**7 + 13312*s**5 + 4096*s**3)
+  P[(3,1)] = (-1536*D1_p*s**10 - 15360*I*D1_p*s**9 + 57600*D1_p*s**8 + 92160*I*D1_p*s**7 - 26208*D1_p*s**6 + 100800*I*D1_p*s**5 - 110400*D1_p*s**4 - 15360*I*D1_p*s**3 - 25056*D1_p*s**2 - 8640*I*D1_p*s + 64*s**10 + 384*I*s**9*t + 448*I*s**9 - 3840*s**8*t + 48*s**8 - 14688*I*s**7*t + 8400*I*s**7 + 25920*s**6*t - 29556*s**6 + 17640*I*s**5*t - 44172*I*s**5 + 5040*s**4*t + 28129*s**4 + 11598*I*s**3*t + 559*I*s**3 - 2580*s**2*t + 7944*s**2 + 1566*I*s*t + 3030*I*s - 540*t - 234)/(49152*s**8 + 442368*I*s**7 - 1474560*s**6 - 2064384*I*s**5 + 442368*s**4 - 1916928*I*s**3 + 1966080*s**2 + 589824*I*s)
+  P[(4,0)] = (256*s**8 + 6144*I*s**7 - 59136*s**6 - 290304*I*s**5 + 757344*s**4 + 959616*I*s**3 - 347504*s**2 + 258144*I*s - 135135)/(1572864*s**4 + 15728640*I*s**3 - 55050240*s**2 - 78643200*I*s + 37748736)
+All 15 monomials j+k<=4 & D1,D2 factorization verified symbolically for tau=+1: PASS
+
+Branch conjugation symmetry across s in {0.5, 1.1, 2.7, 4.3} with random complex D1, D2: PASS
+```
+
+### 2. Symbolic Degree-4 Matching & Wronskians (python code/degree4_matching_symbolic.py)
+```text
+tau=-1: Exponential outer matching leaves ZERO L^2, ZERO t*L, ZERO t^2 everywhere, and ONLY linear C22_1_0*L at (2,2): PASS
+tau=+1: Exponential outer matching leaves ZERO L^2, ZERO t*L, ZERO t^2 everywhere, and ONLY linear C22_1_0*L at (2,2): PASS
+log(Z_exp) p^4*L coeff = 0; log(Z_lin) p^4*L coeff = I*DO*(4*s**2 + 1)/(16*s*(s**2 + 1)) (note (1+p^2 DO)exp(cp p^2 L) absorbs +cp*DO*p^4*L)
+p -> p0 expansion of R_0 at O(p0^4):
+  coeff(p0^4 * L0^2) = 2*A**2
+  coeff(p0^4 * L0)   = A**2 + 4*A*B + c_imp_1
+  coeff(p0^4)        = A*B + 2*B**2 + c_imp_0
+Wronskian constants K_I = -K_O = (4*s**2 + 1)/(8*(s**4 + 2*s**2 + 1)) and Pi_sigma'(u) == S_sigma(u): PASS
+```
+
+### 3. Certified Analytical O(U^-4) Tail Audit (python code/v13_spectral_verify.py --mode audit-tail)
+```text
+  g=0.5 s=0: prev_unc=1.394593509e-38 cert_U4=9.944450328e-39 final_unc=1.394593509e-38
+  g=0.5 s=1: prev_unc=3.013815031e-37 cert_U4=9.944450328e-39 final_unc=3.013815031e-37
+  g=  1 s=0: prev_unc=1.376336663e-37 cert_U4=6.895501076e-39 final_unc=1.376336663e-37
+  g=  1 s=1: prev_unc=4.123291835e-38 cert_U4=6.895501076e-39 final_unc=4.123291835e-38
+  g=1.5 s=0: prev_unc=2.700230385e-38 cert_U4=6.40726351e-39 final_unc=2.700230385e-38
+  g=1.5 s=1: prev_unc=1.376383244e-37 cert_U4=6.40726351e-39 final_unc=1.376383244e-37
+  g=  2 s=0: prev_unc=6.704703608e-38 cert_U4=6.27770394e-39 final_unc=6.704703608e-38
+  g=  2 s=1: prev_unc=2.826659404e-38 cert_U4=6.27770394e-39 final_unc=2.826659404e-38
+  g=2.5 s=0: prev_unc=1.152897662e-37 cert_U4=6.264532896e-39 final_unc=1.152897662e-37
+  g=2.5 s=1: prev_unc=3.849410408e-38 cert_U4=6.264532896e-39 final_unc=3.849410408e-38
+  g=  3 s=0: prev_unc=1.148262212e-37 cert_U4=6.302258112e-39 final_unc=1.148262212e-37
+  g=  3 s=1: prev_unc=4.904183546e-38 cert_U4=6.302258112e-39 final_unc=4.904183546e-38
+  g=  4 s=0: prev_unc=5.0158225e-38 cert_U4=6.444096756e-39 final_unc=5.0158225e-38
+  g=  4 s=1: prev_unc=6.006783751e-39 cert_U4=6.444096756e-39 final_unc=6.444096756e-39
+  g=  5 s=0: prev_unc=4.378663207e-38 cert_U4=6.622482568e-39 final_unc=4.378663207e-38
+  g=  5 s=1: prev_unc=8.673282252e-38 cert_U4=6.622482568e-39 final_unc=8.673282252e-38
+Wrote 16 certified rows to C:\projects\cm\quant\V13_1_workspace\supplement\data\v13_1_coefficients.csv
+```
+
+### 4. Multi-Cutoff Single-Pair Quadrature Check (python code/v13_spectral_verify.py --mode verify-quad)
+```text
+=== Single-quadrature multi-cutoff audit: g=0.5, sigma=0 ===
+  tmax=18 (gauss-legendre, dps=68): B=-0.108243537472150168219769603567981701068983902 |B-cache|=5.45586e-34 cert_U4=1.61851e-33
+  tmax=21 (tanh-sinh, dps=75): B=-0.108243537472150168219769603567982246655201692 |B-cache|=3.50581e-71 cert_U4=9.94445e-39
+  tmax=24 (tanh-sinh, dps=86): B=-0.10824353747215016821976960356798224665736461 |B-cache|=2.16292e-39 cert_U4=6.11008e-44
+Cutoff differences: |B(18)-B(21)|=5.45586e-34 <= cert_U4(18)=1.61851e-33
+Cutoff differences: |B(21)-B(24)|=2.16292e-39 <= cert_U4(21)=9.94445e-39
+```
+
+### 5. Near-Critical Single-Point Check (python code/near_critical_check.py --verify-one)
+```text
+Near-critical single-point verify (s=0.0125, sigma=0):
+  computed I/|A|^2=-0.2475041816914857461184605 s^2*B=0.0858798331868087 unc=1.33119e-28
+  |computed - cached| in I/|A|^2 = 0.0; in B = 0.0
+```
+
+### 6. Order-36 Taylor Threshold Check (g=1, sigma=0, n=1, dps=36, tol=1e-22, Y=38)
+```text
+Order-36 Taylor threshold check (g=1, sigma=0, n=1, p0=0.02007825, dps=36, tol=1e-22, Y=38): rel_diff=9.53674e-23
+```
+
+### 7. Full-Precision Diagnostics & Deduplication (python code/v13_diagnostics.py)
+```text
+Coefficients source: v13_1_coefficients.csv
+THRESHOLD criterion (from v10_run.py): n >= 1 and p_0 < 0.15
+Wrote 126 raw rows -> v13_1_residuals.csv; 123 deduplicated rows -> v13_1_residuals_latest.csv
+Unique levels: total=123, NON_THRESHOLD=22, THRESHOLD=101
+  status_R0 RESOLVED:  101/101
+  status_Qp RESOLVED:  101/101
+  status_Q0 RESOLVED:  101/101
+  status_T0 RESOLVED:  100/101
+  status_v13 RESOLVED: 100/101
+  [NON-FULL] g=0.5 s=0 n=6: R0=RESOLVED Qp=RESOLVED Q0=RESOLVED T0=UNRESOLVED (rel_delta_T0=5.705%)
+
+Deepest RESOLVED threshold level per (g, sigma):
+  g=0.5 s=0: n_max=6 Q0/(2A^2)=0.9964432 Qp/(2A^2)=-0.0045851 Tp=-0.0550862 T0=-0.0427329 [PARTIAL_RESOLVED]
+  g=0.5 s=1: n_max=5 Q0/(2A^2)=1.065897 Qp/(2A^2)=-0.0056084 Tp=-0.0632166 T0=0.742778 [RESOLVED]
+  g=  1 s=0: n_max=7 Q0/(2A^2)=1.065586 Qp/(2A^2)=-0.0086404 Tp=-0.0154931 T0=0.117603 [RESOLVED]
+  g=  1 s=1: n_max=7 Q0/(2A^2)=1.091372 Qp/(2A^2)=-0.0085265 Tp=-0.0165034 T0=0.176855 [RESOLVED]
+  g=1.5 s=0: n_max=6 Q0/(2A^2)=1.142943 Qp/(2A^2)=-0.015604 Tp=-0.00881617 T0=0.0807639 [RESOLVED]
+  g=1.5 s=1: n_max=6 Q0/(2A^2)=1.152526 Qp/(2A^2)=-0.014984 Tp=-0.00924051 T0=0.0940641 [RESOLVED]
+  g=  2 s=0: n_max=6 Q0/(2A^2)=1.201887 Qp/(2A^2)=-0.02105 Tp=-0.00594423 T0=0.0570111 [RESOLVED]
+  g=  2 s=1: n_max=6 Q0/(2A^2)=1.198765 Qp/(2A^2)=-0.019873 Tp=-0.00612942 T0=0.0613052 [RESOLVED]
+  g=2.5 s=0: n_max=8 Q0/(2A^2)=1.188389 Qp/(2A^2)=-0.01924 Tp=-0.00433417 T0=0.0424383 [RESOLVED]
+  g=2.5 s=1: n_max=8 Q0/(2A^2)=1.183261 Qp/(2A^2)=-0.01829 Tp=-0.00440239 T0=0.0441101 [RESOLVED]
+  g=  3 s=0: n_max=7 Q0/(2A^2)=1.261733 Qp/(2A^2)=-0.026384 Tp=-0.00329697 T0=0.0327059 [RESOLVED]
+  g=  3 s=1: n_max=6 Q0/(2A^2)=1.290246 Qp/(2A^2)=-0.029054 Tp=-0.00334306 T0=0.0333973 [RESOLVED]
+  g=  4 s=0: n_max=7 Q0/(2A^2)=1.347673 Qp/(2A^2)=-0.034341 Tp=-0.00210516 T0=0.0213129 [RESOLVED]
+  g=  4 s=1: n_max=7 Q0/(2A^2)=1.32392 Qp/(2A^2)=-0.031867 Tp=-0.00211577 T0=0.0215063 [RESOLVED]
+  g=  5 s=0: n_max=8 Q0/(2A^2)=1.369655 Qp/(2A^2)=-0.035715 Tp=-0.00145916 T0=0.0151025 [RESOLVED]
+  g=  5 s=1: n_max=8 Q0/(2A^2)=1.34573 Qp/(2A^2)=-0.033315 Tp=-0.00146111 T0=0.015163 [RESOLVED]
+```
+
+### 8. Vector Plot Generation (python code/v13_plots.py)
+```text
+Saved clean vector PDF/SVG plots to figures
+Saved clean vector PDF/SVG plots to ..\manuscript\figures
+```
+
+

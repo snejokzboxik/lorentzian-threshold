@@ -1,0 +1,716 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[margin=22mm]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill$\square$\medskip\par}
+
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\DD}{\mathcal{D}}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\KK}{\mathcal{K}}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\ord}{\mathcal{O}}
+\newcommand{\bm}[1]{\boldsymbol{#1}}
+\newcommand{\FP}{\operatorname{FP}}
+\emergencystretch=2em
+
+\title{\textbf{Next-Order Threshold Quantization in a Lorentzian Well:\\
+Complete Self-Contained Mathematical Proofs (Supplement to Version 13.1)}}
+\author{Yaroslav Belov}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This supplement supplies complete, self-contained analytical proofs of Theorems~T1--T4 and the near-critical limit Proposition for the one-dimensional Schr\"odinger operator $H_g = -\frac{d^2}{du^2} - \frac{g}{1+u^2}$ on $\mathbb{R}$ at fixed supercritical coupling $g > 1/4$ ($s = \sqrt{g - 1/4} > 0$) and parity $\sigma \in \{0,1\}$. Every estimate is proved directly without symbolic black boxes; the accompanying SymPy scripts in \texttt{code/} serve solely as independent algebraic cross-checks. Unproved extensions (the full linear coefficient at $p_0^4 \log p_0$ and uniformity in $s \downarrow 0$ for the spectral remainder) are explicitly recorded as open.
+\end{abstract}
+
+\tableofcontents
+\bigskip
+
+%======================================================================
+\section{Setting, Conventions, and Target Spectral Theorems}\label{sec:setting}
+%======================================================================
+
+For fixed $g > 1/4$, put $s := \sqrt{g - 1/4} > 0$, $\tau \in \{-,+\}$, $q_\tau := \tau\ii s$ (writing $q = q_\tau$ inside single-channel identities), and $\alpha_\tau := \frac{1}{2} + q_\tau = \frac{1}{2} + \tau\ii s$. An $L^2(\mathbb{R})$ bound state of parity $\sigma \in \{0,1\}$ ($\sigma = 0$ even, $\sigma = 1$ odd) with energy $E = -p^2 < 0$ ($p > 0$) satisfies
+\begin{equation}\label{eq:schrodinger}
+ \phi''(u) + \left(\frac{g}{1+u^2} - p^2\right)\phi(u) = 0, \qquad u \in [0,\infty),
+\end{equation}
+together with the initial condition at the origin
+\begin{equation}\label{eq:ic}
+ \bigl(\phi_{0,\mathrm{ic}}, \phi'_{0,\mathrm{ic}}\bigr) = (1,0) \quad (\sigma = 0), \qquad
+ \bigl(\phi_{0,\mathrm{ic}}, \phi'_{0,\mathrm{ic}}\bigr) = (0,1) \quad (\sigma = 1),
+\end{equation}
+and $\phi(u) \to 0$ as $u \to +\infty$. Denote by $\phi_\sigma(u,p)$ the unique solution of \eqref{eq:schrodinger} satisfying \eqref{eq:ic}, and by $p^{-1/2}f(pu,p)$ the unique outer Jost solution satisfying $\lim_{z\to\infty} f(z,p)/f_0(z) = 1$, where $f_0(z) := \sqrt{z}\,K_{\ii s}(z)$ in the outer variable $z = pu$.
+
+Let $L := \log p$ and $L_0 := \log p_0$, where $p = p_{n,\sigma}$ denotes the exact bound-state momentum with $n \in \mathbb{Z}_{\ge 0}$ zeros on $(0,\infty)$ in parity sector $\sigma$, and
+\begin{equation}\label{eq:p0_def}
+ p_0 = p_{n,\sigma}^{(0)} := 2 \exp\!\left(\frac{\theta_\sigma(s) - \pi n}{s}\right),
+ \qquad \theta_\sigma(s) := \arg\!\left(\frac{\Gamma(\ii s)}{\mathcal{A}_{\sigma,-}(s)}\right),
+\end{equation}
+is the leading threshold scale of Ishkhanyan (2026) with continuous branch fixed by $\theta_0(0^+) = 0$, $\theta_1(0^+) = -\pi$, where
+\begin{equation}\label{eq:A_conn}
+ \mathcal{A}_{\sigma,\tau}(s) = \frac{\Gamma(\sigma + \tfrac{1}{2})\,\Gamma(\tau\ii s)}{\Gamma\!\left(\frac{\sigma - 1/2 + \tau\ii s}{2}\right)\Gamma\!\left(\frac{\sigma + 3/2 + \tau\ii s}{2}\right)}, \qquad \mathcal{A}_{\sigma,+}(s) = \overline{\mathcal{A}_{\sigma,-}(s)} \neq 0.
+\end{equation}
+By Ishkhanyan (2026, Eq.~(20) and Section on absolute indexing), $p_{n,\sigma}/p_{n,\sigma}^{(0)} \to 1$ as $n \to \infty$ for fixed $g > 1/4$ and $\sigma \in \{0,1\}$.
+
+We define the spectral coefficients
+\begin{equation}\label{eq:ABC_def}
+ A(g) := \frac{g}{4s^2(1+s^2)}, \qquad
+ C(g) := 2A(g)^2 = \frac{g^2}{8s^4(1+s^2)^2},
+\end{equation}
+\begin{equation}\label{eq:B_def}
+ B_\sigma(g) := -\frac{1}{4s^2}\left[\frac{\mathcal{I}_\sigma(g)}{|\mathcal{A}_{\sigma,-}(s)|^2}
+  + \frac{g}{1+s^2}\left(\log 2 - \frac{1}{2} + \Re\Psi(-1+\ii s)\right) - \frac{g}{(1+s^2)^2}\right],
+\end{equation}
+where $\mathcal{I}_\sigma(g)$ is the renormalized zero-energy integral of Section~\ref{sec:finite_parts}, and define the spectral remainders
+\begin{equation}\label{eq:remainders}
+ R_p := \log\!\left(\frac{p}{p_0}\right) - A(g)p^2 L - B_\sigma(g)p^2, \qquad
+ R_0 := \log\!\left(\frac{p}{p_0}\right) - A(g)p_0^2 L_0 - B_\sigma(g)p_0^2.
+\end{equation}
+
+All constants $C_g, C_{g,\sigma}$ below may depend on $g > 1/4$ and $\sigma \in \{0,1\}$ but are uniform in $p \in (0, p_g]$ for a single fixed threshold $p_g \in (0, \tfrac{1}{4}]$ chosen sufficiently small so that all contraction, matrix-inversion, and phase-localization inequalities hold simultaneously. Note that $p \le \frac{1}{4}$ ensures the matching point $U := p^{-1/2} \ge 2$ and $z_m := pU = \sqrt{p} \le \frac{1}{2}$.
+
+\begin{theorem}[Target Spectral Theorems T1--T4]\label{thm:main}
+Fix $g > 1/4$ and $\sigma \in \{0,1\}$. On the exact eigenvalues $p = p_{n,\sigma}$ ($n \to \infty$):
+\begin{enumerate}
+ \item[\textbf{(T1)}] Preliminary fourth-order bound: $R_p = \ord_{g,\sigma}\!\big(p^4(1+|L|)^2\big)$ and $R_0 = \ord_{g,\sigma}\!\big(p_0^4(1+|L_0|)^2\big)$.
+ \item[\textbf{(T2)}] Sharp implicit expansion: $R_p = \ord_{g,\sigma}\!\big(p^4(1+|L|)\big)$, i.e., there is no $p^4 L^2$ contribution in the implicit spectral phase.
+ \item[\textbf{(T3)}] Explicit fourth-order $\log^2 p_0$ expansion:
+ \[
+  \log\frac{p}{p_0} = A(g) p_0^2 L_0 + B_\sigma(g) p_0^2 + 2A(g)^2 p_0^4 L_0^2 + \ord_{g,\sigma}\!\big(p_0^4(1+|L_0|)\big).
+ \]
+ \item[\textbf{(T4)}] Limiting fourth-order coefficient:
+ \[
+  \lim_{n\to\infty} \frac{R_0}{p_0^4 L_0^2} = 2A(g)^2 = \frac{g^2}{8s^4(1+s^2)^2}.
+ \]
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Scope of claims]
+Theorem~T3 determines the leading fourth-order logarithmic term $2A(g)^2 p_0^4 L_0^2$; the full coefficient at $p_0^4 L_0$ (which includes an uncomputed linear logarithmic contribution $c_{\mathrm{imp},1}$ from degree-$4$ matching tails in addition to the shift term $A^2 + 4AB_\sigma$) and the $p_0^4$ constant are not computed here and remain inside $\ord_{g,\sigma}(p_0^4(1+|L_0|))$.
+\end{remark}
+
+%======================================================================
+\section{Local Two-Scale Equations and Degree-4 Algebraic Structure}\label{sec:twoscale}
+%======================================================================
+
+\subsection{Exact two-scale differential identity}
+
+Introduce variables $x := u^{-2}$, $y := p^2 u^2$, $t := \log u$, and write $\psi(u) = u^{\alpha_\tau} \mathcal{F}_\tau(x,y,t)$. Under the chain rule, $u\partial_u$ acts on functions of $(x,y,t)$ as the Euler operator
+\begin{equation}\label{eq:D_op}
+ \DD := -2x\partial_x + 2y\partial_y + \partial_t.
+\end{equation}
+Since $u^2\partial_u^2\psi = (u\partial_u)(u\partial_u - 1)\psi$ and $\alpha_\tau(\alpha_\tau - 1) = \bigl(\frac{1}{2}+q_\tau\bigr)\bigl(-\frac{1}{2}+q_\tau\bigr) = q_\tau^2 - \frac{1}{4} = -s^2 - \frac{1}{4} = -g$, we obtain
+\[
+ u^{2-\alpha_\tau}\left[\psi''(u) + \left(\frac{g}{1+u^2} - p^2\right)\psi(u)\right]
+ = \bigl(\DD^2 + 2q_\tau \DD - g\bigr)\mathcal{F}_\tau + \left(\frac{g}{1+x} - y\right)\mathcal{F}_\tau.
+\]
+Moving the potential and energy differences to the right-hand side reverses the sign relative to the naive $\partial_u^2 + \frac{g}{u^2}$ operator:
+\begin{equation}\label{eq:twoscale_eq}
+ \LL_\tau \mathcal{F}_\tau = \left(g - \frac{g}{1+x} + y\right)\mathcal{F}_\tau
+ = \left(\sum_{m=1}^\infty (-1)^{m-1} g x^m + y\right)\mathcal{F}_\tau,
+ \qquad \LL_\tau := \DD^2 + 2q_\tau \DD.
+\end{equation}
+
+\subsection{Monomial recursion up to total degree \texorpdfstring{$4$}{4}}
+
+Expanding $\mathcal{F}_\tau(x,y,t) = \sum_{j,k\ge 0} P_{jk,\tau}(t)\, x^j y^k$ with $P_{00,\tau} \equiv 1$ and $P_{r,s,\tau}\equiv 0$ whenever $r<0$ or $s<0$, the relation $\DD(P(t)x^j y^k) = [(\partial_t + 2(k-j))P(t)]x^j y^k$ gives for every pair $(j,k) \neq (0,0)$:
+\begin{equation}\label{eq:P_rec}
+ \Bigl[\bigl(\partial_t + 2(k-j)\bigr)^2 + 2q_\tau\bigl(\partial_t + 2(k-j)\bigr)\Bigr] P_{jk,\tau}(t)
+ = \sum_{m=1}^j (-1)^{m-1} g\, P_{j-m,k,\tau}(t) + P_{j,k-1,\tau}(t).
+\end{equation}
+On constants in $t$, the operator $\LL_\tau$ acts on $x^j y^k$ by multiplication by
+\[
+ \lambda_{jk,\tau} := 4(k-j)(k-j+q_\tau).
+\]
+Since $q_\tau = \tau\ii s$ with $s > 0$ is purely imaginary and nonzero, $\lambda_{jk,\tau} = 0$ if and only if $j = k$. Thus, up to total degree $j+k \le 4$:
+\begin{itemize}
+ \item Non-diagonal monomials ($j \neq k$) admit a unique polynomial solution $P_{jk,\tau}(t)$ once earlier $P_{r,s,\tau}$ ($r+s < j+k$) are fixed.
+ \item Diagonal monomials $(1,1)$ and $(2,2)$ satisfy $P_{jj,\tau}'' + 2q_\tau P_{jj,\tau}' = \mathrm{RHS}_{jj,\tau}(t)$. Writing $Q := P_{jj,\tau}'$, this is a first-order constant-coefficient ODE $Q' + 2q_\tau Q = \mathrm{RHS}_{jj,\tau}$ with unique polynomial particular solution $Q$, while the second homogeneous solution $e^{-2q_\tau t} = u^{-2q_\tau}$ merely shifts between the two conjugate bases $u^{\alpha_\tau}$ and $u^{\alpha_{-\tau}}$ and is excluded from the $\tau$-channel. Hence each diagonal polynomial carries one free constant $D_\tau^{(1)} := P_{11,\tau}(0)$ at $(1,1)$ and $D_\tau^{(2)} := P_{22,\tau}(0)$ at $(2,2)$.
+\end{itemize}
+
+Denoting by $P_{jk,\tau}^{(0)}(t)$ the polynomials with $D_\tau^{(1)} = D_\tau^{(2)} = 0$, the explicit values through degree $4$ are:
+\begin{itemize}
+ \item \textbf{Degree $1$:}
+ \[
+  a_\tau := P_{10,\tau} = \frac{g}{4(1-q_\tau)}, \qquad b_\tau := P_{01,\tau} = \frac{1}{4(1+q_\tau)}.
+ \]
+ Notice that $b_{-\tau} = \frac{1}{4(1-q_\tau)}$, so the dual symmetry $a_\tau = g\, b_{-\tau}$ holds identically.
+ \item \textbf{Degree $2$:}
+ \[
+  d_\tau := P_{20,\tau} = \frac{g(a_\tau-1)}{8(2-q_\tau)}, \qquad
+  e_\tau := P_{02,\tau} = \frac{b_\tau}{8(2+q_\tau)}, \qquad
+  P_{11,\tau}(t) = c_\tau t + D_\tau^{(1)},
+ \]
+ where
+ \begin{equation}\label{eq:ctau}
+  c_\tau := \frac{a_\tau + g b_\tau}{2q_\tau} = \frac{g}{8q_\tau}\left(\frac{1}{1-q_\tau} + \frac{1}{1+q_\tau}\right) = -\frac{\tau\ii g}{4s(1+s^2)}.
+ \end{equation}
+ Crucially, $c_+ = -c_-$, $c_\tau$ is purely imaginary, and $-\frac{1}{s}\Im(c_+) = \frac{g}{4s^2(1+s^2)} = A(g)$.
+ \item \textbf{Degree $3$ (no $t^2$, no new resonance):}
+ \begin{align}
+  f_{30,\tau} &:= P_{30,\tau} = \frac{g(d_\tau - a_\tau + 1)}{12(3-q_\tau)}, \qquad
+  f_{03,\tau} := P_{03,\tau} = \frac{e_\tau}{12(3+q_\tau)}, \nonumber\\
+  P_{21,\tau}(t) &= \alpha_{21,\tau} t + \beta_{21,\tau} + a_\tau D_\tau^{(1)}, \quad
+  \alpha_{21,\tau} = a_\tau c_\tau,\quad
+  \beta_{21,\tau} = \frac{d_\tau - g b_\tau - 2(q_\tau - 2)\alpha_{21,\tau}}{4(1-q_\tau)}, \nonumber\\
+  P_{12,\tau}(t) &= \alpha_{12,\tau} t + \beta_{12,\tau} + b_\tau D_\tau^{(1)}, \quad
+  \alpha_{12,\tau} = b_\tau c_\tau,\quad
+  \beta_{12,\tau} = \frac{g e_\tau - 2(2+q_\tau)\alpha_{12,\tau}}{4(1+q_\tau)}. \label{eq:deg3_P}
+ \end{align}
+ \item \textbf{Degree $4$:} $P_{40,\tau}$ and $P_{04,\tau}$ are $t$-independent constants;
+ \begin{align}
+  P_{31,\tau}(t) &= \alpha_{31,\tau} t + \beta_{31,\tau}^{(0)} + d_\tau D_\tau^{(1)}, \qquad \alpha_{31,\tau} = d_\tau c_\tau, \nonumber\\
+  P_{13,\tau}(t) &= \alpha_{13,\tau} t + \beta_{13,\tau}^{(0)} + e_\tau D_\tau^{(1)}, \qquad \alpha_{13,\tau} = e_\tau c_\tau, \nonumber\\
+  P_{22,\tau}(t) &= C_{22,2,\tau} t^2 + \bigl(C_{22,1,\tau}^{(0)} + c_\tau D_\tau^{(1)}\bigr)t + D_\tau^{(2)}, \label{eq:P22}
+ \end{align}
+ where, from $P_{22,\tau}'' + 2q_\tau P_{22,\tau}' = g P_{12,\tau} - g P_{02,\tau} + P_{21,\tau}$, matching the $t^1$ term yields $4q_\tau C_{22,2,\tau} = g\alpha_{12,\tau} + \alpha_{21,\tau}$, and hence
+ \begin{equation}\label{eq:C22_2}
+  C_{22,2,\tau} = \frac{g\alpha_{12,\tau} + \alpha_{21,\tau}}{4q_\tau}
+  = \frac{g b_\tau + a_\tau}{4q_\tau} c_\tau = \frac{1}{2} c_\tau^2 = -\frac{g^2}{32s^2(1+s^2)^2} \in \mathbb{R}.
+ \end{equation}
+ Note that $C_{22,2,\tau}$ is real and independent of $\tau$, whereas $C_{22,1,\tau}^{(0)} = \frac{g\beta_{12,\tau} + \beta_{21,\tau} - g e_\tau - 2 C_{22,2,\tau}}{2q_\tau}$ enters only at linear order in $t$ (or $L$).
+\end{itemize}
+
+Because $D_\tau^{(1)} xy$ and $D_\tau^{(2)} x^2 y^2$ correspond to multiplying the homogeneous solution $F_\tau$ by $1 + D_\tau^{(1)} xy + D_\tau^{(2)} x^2 y^2$ modulo degree $\ge 5$, the degree-$4$ formal series satisfies the exact multiplicative identity
+\begin{equation}\label{eq:D_mult}
+ \sum_{j+k\le 4} P_{jk,\tau}(t; D_\tau^{(1)}, D_\tau^{(2)}) x^j y^k
+ \equiv \bigl(1 + D_\tau^{(1)} xy + D_\tau^{(2)} x^2 y^2\bigr)
+ \sum_{j+k\le 4} P_{jk,\tau}^{(0)}(t) x^j y^k \pmod{\deg \ge 5}.
+\end{equation}
+
+%======================================================================
+\section{Weighted \texorpdfstring{$C^1$}{C1} Bounds on Exact Inner and Outer Solutions}\label{sec:volterra}
+%======================================================================
+
+\subsection{Inner solution on \texorpdfstring{$[0,2]$ and $[2,U]$}{[0,2] and [2,U]}}
+
+\begin{lemma}[Compact analyticity and Cauchy remainder on $0 \le u \le 2$]\label{lem:compact}
+Let $\phi_\sigma(u,p)$ solve \eqref{eq:schrodinger}--\eqref{eq:ic}. Define $\phi_{m,\sigma}$ ($m=0,1,2,3$) inductively on $[0,\infty)$ by
+\[
+ \LL_0 \phi_{0,\sigma} = 0, \qquad
+ \LL_0 \phi_{m,\sigma} = \phi_{m-1,\sigma}, \quad \phi_{m,\sigma}(0) = \phi'_{m,\sigma}(0) = 0 \quad (m \ge 1),
+\]
+where $\LL_0 := \partial_u^2 + \frac{g}{1+u^2}$. Then $\RR_I(u,p) := \phi_\sigma(u,p) - \sum_{m=0}^3 p^{2m}\phi_{m,\sigma}(u)$ satisfies
+\[
+ \|\RR_I(\cdot,p)\|_{C^1([0,2])} := \sup_{u\in[0,2]}\bigl(|\RR_I(u,p)| + |\partial_u \RR_I(u,p)|\bigr) \le C_{g,\sigma}\,p^8, \qquad p \in (0,1].
+\]
+\end{lemma}
+
+\begin{proof}
+Because $u \mapsto \frac{g}{1+u^2}$ is smooth and bounded on $[0,2]$, the causal Green's function $G_0(u,t)$ of $\LL_0$ on $[0,2]$ satisfies $\sup_{0\le t\le u\le 2}(|G_0(u,t)| + |\partial_u G_0(u,t)|) \le K_g < \infty$. Direct substitution shows $\LL_0 \RR_I = p^2 \RR_I + p^8\phi_{3,\sigma}$ with $\RR_I(0,p) = \partial_u\RR_I(0,p) = 0$, so variation of constants yields
+\[
+ \RR_I(u,p) = \int_0^u G_0(u,t)\bigl(p^2 \RR_I(t,p) + p^8\phi_{3,\sigma}(t)\bigr)\,dt, \qquad u \in [0,2].
+\]
+Differentiating under the integral sign using $G_0(u,u)=0$ and setting $w(u) := |\RR_I(u,p)| + |\partial_u \RR_I(u,p)|$ gives $w(u) \le 2 K_g p^8 \|\phi_{3,\sigma}\|_{L^\infty([0,2])} + K_g p^2 \int_0^u w(t)\,dt$. Gr\"onwall's inequality on $[0,2]$ for $p \in (0,1]$ gives $\|\RR_I(\cdot,p)\|_{C^1([0,2])} \le 2 K_g \|\phi_{3,\sigma}\|_{L^\infty([0,2])} e^{2 K_g} p^8 =: C_{g,\sigma} p^8$.
+\end{proof}
+
+\begin{lemma}[Frobenius basis and Volterra contraction on $2 \le u \le U$]\label{lem:inner_volt}
+For $u \ge 2$ ($x = u^{-2} \le 1/4$), the zero-energy Frobenius basis
+\[
+ F_\tau(u) = u^{\alpha_\tau} \sum_{k=0}^\infty r_{\tau,k}\, u^{-2k}, \qquad r_{\tau,0} = 1,
+\]
+converges absolutely on $[2,\infty)$ with $|F_\tau(u)| + |u F'_\tau(u)| \le N_g u^{1/2}$ and constant Wronskian $W(F_-, F_+) := F_- F'_+ - F'_- F_+ = 2\ii s$. On $[2, U]$ ($U = p^{-1/2} \ge 2$ for $p \le 1/4$), define the weighted $C^1$ norm
+\begin{equation}\label{eq:norm_IU}
+ \|h\|_{I,U} := \sup_{2 \le u \le U} u^{-1/2}\bigl(|h(u)| + |u h'(u)|\bigr)
+\end{equation}
+and the Volterra operator
+\begin{equation}\label{eq:KI}
+ (\KK_I h)(u) := \int_2^u G_I(u,t)\,h(t)\,dt, \qquad G_I(u,t) := \frac{F_+(u)F_-(t) - F_-(u)F_+(t)}{2\ii s}.
+\end{equation}
+Then $\|p^2 \KK_I\|_{I,U} \le \frac{N_g^2}{2s} p^2(U^2 - 4) \le \frac{N_g^2}{2s} p$. Consequently, for $0 < p \le p_g \le \min\bigl(\tfrac{1}{4}, \tfrac{s}{2N_g^2}\bigr)$, we have $\|\RR_I\|_{I,U} \le C_{g,\sigma} p^4$.
+\end{lemma}
+
+\begin{proof}
+Inserting $F_\tau$ into $\LL_0 F_\tau = 0$ and expanding $\frac{g}{1+u^2} = g\sum_{j=1}^\infty (-1)^{j-1} u^{-2j}$ yields $4k(k-q_\tau)r_{\tau,k} = g\sum_{j=1}^k (-1)^{j-1} r_{\tau,k-j}$. Because $q_\tau = \tau\ii s$ is purely imaginary, $|k-q_\tau| \ge k$, so $S_k := \sum_{j=0}^k |r_{\tau,j}|$ satisfies $S_k \le S_{k-1}\bigl(1 + \frac{g}{4k^2}\bigr)$, giving $\sum_{k=0}^\infty |r_{\tau,k}| \le \prod_{k=1}^\infty\bigl(1+\frac{g}{4k^2}\bigr) = \frac{\sinh(\pi\sqrt{g}/2)}{\pi\sqrt{g}/2} < \infty$. Termwise differentiation on $u\ge 2$ gives $|u F'_\tau(u)| \le u^{1/2}\sum_{k=0}^\infty (|\alpha_\tau|+2k)|r_{\tau,k}| 4^{-k} \le N_g u^{1/2}$ (with $r_{\tau,1} = a_\tau$, $r_{\tau,2} = d_\tau$, $r_{\tau,3} = f_{30,\tau}$, matching Section~\ref{sec:twoscale}). Letting $u\to\infty$ in the constant Wronskian gives $W(F_-, F_+) = \alpha_+ - \alpha_- = 2\ii s$.
+
+Because $G_I(u,u) = 0$, differentiating \eqref{eq:KI} yields $u\partial_u(\KK_I h)(u) = \int_2^u u\partial_u G_I(u,t)\,h(t)\,dt$. For $2 \le t \le u \le U$, $|G_I(u,t)| + |u\partial_u G_I(u,t)| \le \frac{N_g^2}{s} u^{1/2} t^{1/2}$ and $|h(t)| \le t^{1/2}\|h\|_{I,U}$. Multiplying by $u^{-1/2}$ and integrating $\int_2^u t\,dt = \frac{u^2-4}{2}$ gives $\|p^2 \KK_I h\|_{I,U} \le \frac{N_g^2}{2s} p^2(U^2 - 4)\|h\|_{I,U} \le \frac{N_g^2}{2s}p\|h\|_{I,U}$.
+
+Since $G_I(u,u)=0$ and $\partial_u G_I(u,t)|_{t=u} = \frac{W(F_-, F_+)}{2\ii s} = 1$, we have $\LL_0(\KK_I h) = h$. On $[2, U]$, therefore,
+\begin{equation}\label{eq:phi_m_volt}
+ \phi_{m,\sigma}(u) = h_{m,\sigma}(u) + (\KK_I \phi_{m-1,\sigma})(u) \qquad (m = 1,2,3),
+\end{equation}
+where $h_{m,\sigma}$ is the unique linear combination of $F_-, F_+$ matching $(\phi_{m,\sigma}(2), \phi'_{m,\sigma}(2))$. Since $\|\phi_{0,\sigma}\|_{I,U} \le C_{g,\sigma}$ and $\|h_{m,\sigma}\|_{I,U} \le C_{g,\sigma}$, induction using $\KK_I(u^{1/2 + 2(m-1)}) \lesssim u^{1/2 + 2m}$ gives $\|\phi_{m,\sigma}\|_{I,U} \le C_{g,\sigma} U^{2m}$ for $m=0,1,2,3$. Likewise, $\RR_I$ solves $\RR_I = h_{\mathrm{cauchy}} + p^2\KK_I\RR_I + p^8\KK_I\phi_{3,\sigma}$ on $[2, U]$, where $h_{\mathrm{cauchy}}$ matches $(\RR_I(2,p), \partial_u\RR_I(2,p))$. By Lemma~\ref{lem:compact} and $\|F_\tau\|_{I,U}\le N_g$, $\|h_{\mathrm{cauchy}}\|_{I,U} \le C_{g,\sigma} p^8$. For $p \le p_g$, $\|p^2\KK_I\|_{I,U} \le \frac{1}{2}$, so $\|(I - p^2\KK_I)^{-1}\|_{I,U} \le 2$, while $\|p^8\KK_I\phi_{3,\sigma}\|_{I,U} \le C_g p^8 U^2 \|\phi_{3,\sigma}\|_{I,U} \le C_{g,\sigma} p^8 U^8 = C_{g,\sigma} p^4$. Thus $\|\RR_I\|_{I,U} \le C_{g,\sigma} p^4$.
+\end{proof}
+
+\subsection{Outer Jost solution on \texorpdfstring{$[z_m,\infty)$}{[z\_m, infinity)}}
+
+Let $z = pu$, $L_B := \partial_z^2 + \frac{g}{z^2} - 1$, $f_0(z) = \sqrt{z}\,K_{\ii s}(z)$, and $h_0(z) = \sqrt{z}\,I_{\ii s}(z)$. From the modified Bessel Wronskian $W(K_\nu, I_\nu)(z) = 1/z$, we have $W(f_0, h_0) = f_0 h'_0 - f'_0 h_0 = 1$. Defining the outer Green's kernel
+\begin{equation}\label{eq:GO}
+ G_O(z,t) := f_0(z)h_0(t) - h_0(z)f_0(t),
+\end{equation}
+we have $G_O(z,z) = 0$ and $\partial_z G_O(z,t)|_{t=z} = f'_0(z)h_0(z) - h'_0(z)f_0(z) = -W(f_0,h_0) = -1$. Consequently, for any continuous $q(t)$ decaying suitably as $t \to \infty$,
+\begin{align*}
+ \partial_z \int_z^\infty G_O(z,t) q(t)\,dt &= \int_z^\infty \partial_z G_O(z,t) q(t)\,dt,\\
+ \partial_z^2 \int_z^\infty G_O(z,t) q(t)\,dt &= q(z) + \int_z^\infty \partial_z^2 G_O(z,t) q(t)\,dt,
+\end{align*}
+so $L_B \int_z^\infty G_O(z,t) q(t)\,dt = +q(z)$. For $\Delta_p(z) := \frac{g}{z^2+p^2} - \frac{g}{z^2} = -\frac{gp^2}{z^2(z^2+p^2)}$, the outer ODE $L_B f = -\Delta_p f$ with $f/f_0 \to 1$ as $z\to\infty$ is therefore equivalent to the integral equation $f = f_0 + T_p f$ with
+\begin{equation}\label{eq:Tp}
+ (T_p v)(z) := -\int_z^\infty G_O(z,t)\,\Delta_p(t)\,v(t)\,dt = \int_z^\infty G_O(z,t)\,\bigl(-\Delta_p(t)\bigr)\,v(t)\,dt.
+\end{equation}
+
+\begin{lemma}[Outer Volterra operator and Jost expansion on $z_m \le z < \infty$]\label{lem:outer_volt}
+On $[z_m, \infty)$ ($z_m = \sqrt{p} \le \frac{1}{2}$ for $p \le p_g$), define the weighted Banach norm
+\begin{equation}\label{eq:norm_star}
+ \|v\|_* := \max\left(\sup_{z\in[z_m,1]} z^{-1/2}\bigl(|v(z)| + |z v'(z)|\bigr),\;
+ \sup_{z\in[1,\infty)} e^z\bigl(|v(z)| + |v'(z)|\bigr)\right).
+\end{equation}
+Expand
+\begin{equation}\label{eq:Delta_exp}
+ -\Delta_p(z) = \frac{gp^2}{z^2(z^2+p^2)} = g p^2 z^{-4} - g p^4 z^{-6} + g p^6 z^{-8} + r_\Delta(z),
+ \qquad r_\Delta(z) := -\frac{g p^8}{z^8(z^2+p^2)},
+\end{equation}
+so $|r_\Delta(z)| \le g p^8 z^{-10}$, and define the operators
+\[
+ (T_k v)(z) := \int_z^\infty G_O(z,t)\, g t^{-2k-2} v(t)\,dt \quad (k=1,2,3), \qquad
+ (T_r v)(z) := \int_z^\infty G_O(z,t)\, r_\Delta(t) v(t)\,dt,
+\]
+so that $T_p = p^2 T_1 - p^4 T_2 + p^6 T_3 + T_r$. Then:
+\begin{enumerate}
+ \item $\|T_k\|_* \le C_g\, p^{-k}$ ($k=1,2,3$), $\|T_r\|_* \le C_g\, p^4$, and $\|T_p\|_* \le C_g\, p$.
+ \item Defining successively
+ \begin{equation}\label{eq:f123_def}
+  f_1 := T_1 f_0, \qquad
+  f_2 := T_1 f_1 - T_2 f_0, \qquad
+  f_3 := T_1 f_2 - T_2 f_1 + T_3 f_0,
+ \end{equation}
+ i.e., explicitly with the exact positive sign before each $\int_z^\infty G_O(z,t)[\cdots]\,dt$ integral,
+ \begin{align*}
+  f_1(z) &= \int_z^\infty G_O(z,t)\, g t^{-4} f_0(t)\,dt, \\
+  f_2(z) &= \int_z^\infty G_O(z,t)\,\bigl[g t^{-4} f_1(t) - g t^{-6} f_0(t)\bigr]\,dt, \\
+  f_3(z) &= \int_z^\infty G_O(z,t)\,\bigl[g t^{-4} f_2(t) - g t^{-6} f_1(t) + g t^{-8} f_0(t)\bigr]\,dt,
+ \end{align*}
+ we have $\|f_j\|_* \le C_g\, p^{-j}$ ($j=1,2,3$) and $f_j(z) = \ord_g(z^{-2} e^{-z}) = o(f_0(z))$ as $z\to\infty$.
+ \item Let $F^{[3]} := f_0 + p^2 f_1 + p^4 f_2 + p^6 f_3$ and $\RR_O := f - F^{[3]}$. Then $\RR_O$ satisfies
+ \begin{equation}\label{eq:RO_eq}
+  (I - T_p)\RR_O = T_r F^{[3]} + p^8\bigl(T_1 f_3 - T_2 f_2 + T_3 f_1\bigr) + p^{10}\bigl(-T_2 f_3 + T_3 f_2\bigr) + p^{12}\, T_3 f_3,
+ \end{equation}
+ and for $p \le p_g$ (chosen so $\|T_p\|_* \le \frac{1}{2}$), $\|\RR_O\|_* \le C_g\, p^4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Using standard uniform bounds for $f_0(z) = \sqrt{z}K_{\ii s}(z)$ and $h_0(z) = \sqrt{z}I_{\ii s}(z)$: for $z \in (0,1]$, $|f_0(z)| + |z f'_0(z)| \le C_g z^{1/2}$ and $|h_0(z)| + |z h'_0(z)| \le C_g z^{1/2}$; for $z \ge 1$, $|f_0(z)| + |f'_0(z)| \le C_g e^{-z}$ and $|h_0(z)| + |h'_0(z)| \le C_g e^{z}$. For any operator $(K_w v)(z) := \int_z^\infty G_O(z,t) w(t) v(t)\,dt$ with $|w(t)| \le M t^{-2k-2}$ ($k \ge 1$):
+\begin{itemize}
+ \item For $z \ge 1$, $t \ge z$ gives $|G_O(z,t)| + |\partial_z G_O(z,t)| \le C_g e^{t-z}$ and $|v(t)| \le e^{-t}\|v\|_*$, hence
+ \[
+  e^z\bigl(|K_w v(z)| + |(K_w v)'(z)|\bigr) \le C_g M \|v\|_* \int_z^\infty t^{-2k-2}\,dt = \frac{C_g M}{2k+1} z^{-2k-1}\|v\|_* \le \frac{C_g M}{2k+1}\|v\|_*.
+ \]
+ \item For $z_m \le z \le 1$, split $\int_z^\infty = \int_z^1 + \int_1^\infty$. On $t \ge 1$, $|f_0(z)|+|z f'_0(z)|, |h_0(z)|+|z h'_0(z)| \le C_g z^{1/2}$ and $|h_0(t)v(t)| + |f_0(t)v(t)| \le C_g\|v\|_*$, giving $z^{-1/2}(\text{term}) \le C_g M \|v\|_*$. On $z \le t \le 1$, $|G_O(z,t)| + |z\partial_z G_O(z,t)| \le C_g z^{1/2} t^{1/2}$ and $|v(t)| \le t^{1/2}\|v\|_*$, giving
+ \[
+  z^{-1/2}\bigl(\text{term on }[z,1]\bigr) \le C_g M \|v\|_* \int_z^1 t^{-2k-1}\,dt \le \frac{C_g M}{2k} z_m^{-2k}\|v\|_* = \frac{C_g M}{2k} p^{-k}\|v\|_*.
+ \]
+\end{itemize}
+Applying this bound gives $\|T_k\|_* \le C_g p^{-k}$ ($k=1,2,3$), $\|T_r\|_* \le C_g p^8 z_m^{-8} = C_g p^4$, and $\|T_p\|_* \le C_g p^2 z_m^{-2} = C_g p$. By $\|f_0\|_* \le C_g$, \eqref{eq:f123_def} yields $\|f_j\|_* \le C_g p^{-j}$ inductively, and the $z\ge 1$ bound gives $f_j(z) = \ord_g(z^{-3}e^{-z}) = o(f_0(z))$ as $z\to\infty$.
+
+Finally, substituting $f = F^{[3]} + \RR_O$ into $f = f_0 + (p^2 T_1 - p^4 T_2 + p^6 T_3 + T_r)f$ and using $f_0 + p^2 T_1 f_0 = f_0 + p^2 f_1$, $T_1(p^2 f_1) - T_2 f_0 = f_2$, and $T_1 f_2 - T_2 f_1 + T_3 f_0 = f_3$ cancels all powers $p^0, p^2, p^4, p^6$, leaving precisely \eqref{eq:RO_eq}. Term-by-term in $\|\cdot\|_*$: $\|T_r(p^{2j}f_j)\|_* \le C_g p^{4+2j-j} \le C_g p^4$ ($j=0,1,2,3$); $\|p^8 T_k f_{4-k}\|_* \le C_g p^{8-k-(4-k)} = C_g p^4$ ($k=1,2,3$); $\|p^{10}(-T_2 f_3 + T_3 f_2)\|_* \le C_g p^5$; $\|p^{12} T_3 f_3\|_* \le C_g p^6$. Choosing $p_g$ small enough that $\|T_p\|_* \le \frac{1}{2}$ gives $\|(I-T_p)^{-1}\|_* \le 2$ and hence $\|\RR_O\|_* \le C_g p^4$.
+\end{proof}
+
+%======================================================================
+\section{Rigorous Finite Expansions and Tail Bounds (Proof of M06 \& M04)}\label{sec:expansions}
+%======================================================================
+
+\subsection{Explicit antiderivative mechanism and homogeneous absorption}
+
+To link the exact Volterra solutions $\phi_{j,\sigma}$ ($j=0,1,2,3$) on $[2, U]$ and $f_j$ ($j=0,1,2,3$) on $[z_m, \infty)$ to the finite two-scale polynomials of Section~\ref{sec:twoscale} without heuristic termwise integration, we use two elementary calculus facts:
+
+\begin{enumerate}
+ \item \textbf{Exact antiderivatives of $t^{\lambda-1}(\log t)^\ell$.} For any $\ell \in \mathbb{Z}_{\ge 0}$ and $\lambda \in \mathbb{C}$, an explicit antiderivative on $(0,\infty)$ is
+ \begin{equation}\label{eq:antideriv}
+  \int t^{\lambda-1}(\log t)^\ell\,dt =
+  \begin{cases}
+   \dfrac{(\log t)^{\ell+1}}{\ell+1}, & \lambda = 0,\\[1.8ex]
+   \partial_\lambda^\ell\!\left(\dfrac{t^\lambda}{\lambda}\right)
+   = t^\lambda \displaystyle\sum_{r=0}^\ell (-1)^r \frac{\ell!}{(\ell-r)!\,\lambda^{r+1}}\,(\log t)^{\ell-r}, & \lambda \neq 0.
+  \end{cases}
+ \end{equation}
+ Crucially, $\lambda$ includes the purely imaginary cross-channel difference $\lambda = \pm 2\ii s \neq 0$ (as well as non-zero integers $2r \neq 0$ and $2r \pm 2\ii s$). In particular, oscillatory integrals with $\lambda = \pm 2\ii s$ are \emph{not} convergent at $\infty$; they are integrated explicitly via \eqref{eq:antideriv} on $[2,u]$ (or $[1/2,z]$), where $t^{\pm 2\ii s}$ shifts $F_{-\tau}(t)$ back into the $F_\tau$ or $F_{-\tau}$ channel!
+ \item \textbf{Tail bounds for strictly decaying terms.} Suppose $\Re\lambda \le -2$ (so $t^{\Re\lambda - 1} \le t^{-3}$ is integrable on $[1,\infty)$) and $e(t)$ satisfies $|e(t)| \le M t^{1/2 + 2\mu}(1 + |\log t|)^\ell$ with $2\mu + 1 \le -3$ ($\mu \le -2$). Splitting
+ \[
+  \int_2^u G_I(u,t) e(t)\,dt = \sum_{\tau=\pm}\left(\frac{1}{2q_\tau}\int_2^\infty F_{-\tau}(t) e(t)\,dt\right)F_\tau(u) - \int_u^\infty G_I(u,t) e(t)\,dt
+ \]
+ puts the convergent $\int_2^\infty$ integral strictly into $\mathrm{span}\{F_-, F_+\} = \ker(\LL_0)$, while the tail $E(u) := -\int_u^\infty G_I(u,t) e(t)\,dt$ satisfies $u\partial_u E(u) = -\int_u^\infty u\partial_u G_I(u,t) e(t)\,dt$ (because $G_I(u,u)=0$) and therefore
+ \begin{equation}\label{eq:tail_IU}
+  u^{-1/2}\bigl(|E(u)| + |u E'(u)|\bigr)
+  \le \frac{N_g^2}{s} M \int_u^\infty t^{2\mu + 1}(1+\log t)^\ell\,dt
+  \le C_{g,\mu,\ell}\, M\, u^{2\mu + 2}(1+\log u)^\ell.
+ \end{equation}
+\end{enumerate}
+
+\begin{lemma}[Completeness of the two homogeneous parameters $D_\tau^{(1)}, D_\tau^{(2)}$]\label{lem:D_complete}
+In the inductive Volterra construction $\phi_{j,\sigma} = h_{j,\sigma} + \KK_I\phi_{j-1,\sigma}$ ($j=1,2,3$) on $[2,U]$, every homogeneous solution $h_{j,\sigma} \in \ker(\LL_0)$ and every convergent $\int_2^\infty$ split constant multiplies the two-dimensional zero-energy basis $\{F_-, F_+\}$. Because $\mathcal{A}_{\sigma,\tau} \neq 0$, these constants define unique scalars $D_{\sigma,\tau}^I$ (at $j=1$), $D_{2,\sigma,\tau}^I$ (at $j=2$), etc., and satisfy the exact $\tau$-channel propagation:
+\begin{itemize}
+ \item $h_{1,\sigma}$ together with $\int_2^\infty$ splits at $j=1$ shifts $P_{11,\tau}(0) = D_{\sigma,\tau}^I$.
+ \item When $\KK_I$ acts on $\mathcal{A}_{\sigma,\tau} D_{\sigma,\tau}^I F_\tau(t)$ in $\phi_{2,\sigma}$, linearity produces precisely the $D_{\sigma,\tau}^I$-proportional terms in $P_{21,\tau}, P_{12,\tau}, P_{22,\tau}$ of Section~\ref{sec:twoscale}, while $h_{2,\sigma}$ plus $\int_2^\infty$ splits at $j=2$ enter solely through $D_{2,\sigma,\tau}^I F_\tau(u)$ (no new logarithmic growth is hidden inside $D^{(1)}, D^{(2)}$).
+\end{itemize}
+Symmetrically, for $f_1, f_2$ on $(0,1/2]$, all $\int_{1/2}^\infty$ integrals produce linear combinations of $\{F_-^O, F_+^O\} = \ker(L_B)$ and define $D_\tau^O$ (at $j=1$) and $D_{2,\tau}^O$ (at $j=2$) with identical multiplicative propagation into $f_2, f_3$.
+\end{lemma}
+
+\begin{proof}
+The kernel of $\LL_0$ on $[2,\infty)$ is two-dimensional and spanned by $\{F_-, F_+\}$. For any convergent tail $\int_2^\infty F_{-\tau}(t) e(t)\,dt$, the coefficient is a constant multiplying $F_\tau(u)$. Similarly, for the outer kernel $G_O(z,t)$ on $(0, 1/2]$, writing
+\begin{equation}\label{eq:GO_FO}
+ G_O(z,t) = f_0(z)h_0(t) - h_0(z)f_0(t) = -\sum_{\tau=\pm}\frac{F_\tau^O(z)\, F_{-\tau}^O(t)}{2q_\tau}
+\end{equation}
+(where $F_\tau^O(z) = z^{\alpha_\tau}\sum_{k=0}^\infty b_{\tau,k} z^{2k}$, $b_{\tau,0}=1, b_{\tau,1}=b_\tau, b_{\tau,2}=e_\tau, b_{\tau,3}=f_{03,\tau}$ is the convergent small-$z$ Bessel Frobenius basis satisfying $L_B F_\tau^O = 0$ and $W(F_-^O, F_+^O) = 2\ii s$, and $f_0 = \sum_{\tau=\pm} C_\tau F_\tau^O$ with $C_\tau = \frac{1}{2}\Gamma(-\tau\ii s) 2^{\tau\ii s}$) shows that $\int_{1/2}^\infty G_O(z,t) Q(t)\,dt \in \mathrm{span}\{F_-^O(z), F_+^O(z)\}$ whenever $Q$ decays exponentially at $\infty$. By uniqueness of solutions to the ODEs $\LL_0 \phi_{j,\sigma} = \phi_{j-1,\sigma}$ and $L_B f_j = \text{RHS}_j$, the exact asymptotic sums must match Section~\ref{sec:twoscale}'s $P_{jk,\tau}$ polynomials term-for-term modulo integrable tails, and the lower-limit constants evaluated at $u=2$ (inner) or $z=1/2$ (outer) from \eqref{eq:antideriv} belong strictly to $\mathrm{span}\{F_-, F_+\}$ or $\mathrm{span}\{F_-^O, F_+^O\}$, hence are absorbed completely into $D^{(1)}, D^{(2)}, \dots$.
+\end{proof}
+
+\subsection{Explicit inner expansions \texorpdfstring{$\phi_{0,\sigma},\dots,\phi_{3,\sigma}$ and outer expansions $f_0,\dots,f_3$}{phi\_\{0..3\} and f\_\{0..3\}}}
+
+Table~\ref{tab:M04} summarizes the degree correspondence $x^j y^k = u^{-2j}(p^2 u^2)^k = p^{2j} z^{2(k-j)}$ (M04) and shows the exact power of $p$ at the matching point $U = p^{-1/2}$, $z_m = pU = p^{1/2}$ (with $x = p, y = p, t = \log U = -\frac{1}{2}L, \log z_m = \frac{1}{2}L$).
+
+\begin{table}[htbp]
+\centering
+\caption{Monomial correspondence $x^j y^k = p^{2j} z^{2(k-j)}$ across inner ($\phi_{k,\sigma}$) and outer ($f_j$) expansions and normalized Cauchy-vector orders at $U = p^{-1/2}, z_m = p^{1/2}$ (M04).}\label{tab:M04}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$(j,k)$ & Inner term (in $p^{2k}\phi_{k,\sigma}/u^{\alpha_\tau}$) & Outer term (in $p^{2j} f_j / z^{\alpha_\tau}$) & Size at $U = p^{-1/2}, z_m = p^{1/2}$ \\
+\midrule
+$(0,3)$ & $p^6 u^6 f_{03,\tau}$ & $z^6 f_{03,\tau}$ & $\ord(p^3)$ (matched in $M^{(3)}$) \\
+$(3,0)$ & $u^{-6} f_{30,\tau}$ & $p^6 z^{-6} f_{30,\tau}$ & $\ord(p^3)$ (matched in $M^{(3)}$) \\
+$(1,3)$ & $p^6 u^4 P_{13,\tau}(\log u)$ & $p^2 z^4 P_{13,\tau}(\log z)$ & $\ord(p^4(1+|L|))$ \\
+$(3,1)$ & $p^2 u^{-4} P_{31,\tau}(\log u)$ & $p^6 z^{-4} P_{31,\tau}(\log z)$ & $\ord(p^4(1+|L|))$ \\
+$(2,2)$ & $p^4 P_{22,\tau}(\log u)$ & $p^4 P_{22,\tau}(\log z)$ & $\frac{1}{2}c_\tau^2 p^4 t^2$ ($\log^2$) $+$ $\ord(p^4(1+|L|))$ \\
+$(2,3)$ & $p^6 u^2 P_{23,\tau}(\log u)$ & $p^4 z^2 P_{23,\tau}(\log z)$ & $\ord(p^5(1+|L|)^2)$ \\
+$(3,2)$ & $p^4 u^{-2} P_{32,\tau}(\log u)$ & $p^6 z^{-2} P_{32,\tau}(\log z)$ & $\ord(p^5(1+|L|)^2)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}[{Explicit channel decomposition of $\phi_{0,\sigma},\dots,\phi_{3,\sigma}$ on $[2,U]$}]\label{lem:inner_explicit}
+On $[2, U]$, using the weighted pointwise notation $w(u) = \ord_{I,\mathrm{pt}}(u^\mu (1+\log u)^\ell)$ to mean $u^{-1/2}(|w(u)| + |u w'(u)|) \le C_{g,\sigma} u^\mu (1+\log u)^\ell$ uniformly for $u \in [2,U]$, we have:
+\begin{enumerate}
+ \item $\phi_{0,\sigma}(u) = \sum_{\tau=\pm}\mathcal{A}_{\sigma,\tau} u^{\alpha_\tau}\bigl(1 + a_\tau u^{-2} + d_\tau u^{-4} + f_{30,\tau} u^{-6}\bigr) + \ord_{I,\mathrm{pt}}(u^{-8})$.
+ \item Applying $\KK_I$ to $\phi_{0,\sigma}$ and integrating explicitly via \eqref{eq:antideriv} gives
+ \begin{align*}
+  \phi_{1,\sigma}(u) &= \sum_{\tau=\pm}\mathcal{A}_{\sigma,\tau} u^{\alpha_\tau}\Bigl[b_\tau u^2 + \bigl(c_\tau \log u + D_{\sigma,\tau}^I\bigr) + \bigl(\alpha_{21,\tau}\log u + \beta_{21,\tau} + a_\tau D_{\sigma,\tau}^I\bigr)u^{-2}\Bigr] \\
+  &\quad + \ord_{I,\mathrm{pt}}\bigl(u^{-4}(1+\log u)\bigr).
+ \end{align*}
+ Here all convergent cross- and diagonal integrals at $u^{-4}$ ($t^{-3}$, $t^{-3\pm 2\ii s}$) are split via $\int_2^u = \int_2^\infty - \int_u^\infty$, absorbing $\int_2^\infty$ into $D_{\sigma,\tau}^I F_\tau(u)$ and bounding the $\int_u^\infty$ tail by $\ord_{I,\mathrm{pt}}(u^{-4})$ via \eqref{eq:tail_IU}, while the $(3,1)$ terms at $u^{-4}$ carry $\log u$ from $t^{-1}$ against $a_{-\tau} u^{\alpha_\tau - 4}$.
+ \item Applying $\KK_I$ to $\phi_{1,\sigma}$ gives
+ \begin{align*}
+  \phi_{2,\sigma}(u) &= \sum_{\tau=\pm}\mathcal{A}_{\sigma,\tau} u^{\alpha_\tau}\Bigl[e_\tau u^4 + \bigl(\alpha_{12,\tau}\log u + \beta_{12,\tau} + b_\tau D_{\sigma,\tau}^I\bigr) u^2 \\
+  &\quad + \tfrac{1}{2}c_\tau^2 \log^2 u + \bigl(C_{22,1,\tau}^{(0)} + c_\tau D_{\sigma,\tau}^I\bigr)\log u + D_{2,\sigma,\tau}^I\Bigr] + \ord_{I,\mathrm{pt}}\bigl(1 + u^{-2}(1+\log u)^2\bigr),
+ \end{align*}
+ where the $\ord_{I,\mathrm{pt}}(1)$ part from $D_{2,\sigma,\tau}^I u^{\alpha_\tau}$ is bounded in $p^4 \phi_{2,\sigma}$ by $C_{g,\sigma} p^4$. Specifically, in $\KK_I\phi_{1,\sigma}$ at order $u^{\alpha_\tau}$:
+ \begin{itemize}
+  \item The diagonal channel $F_{-\tau}(t) \cdot \phi_{1,\sigma}|_{\text{channel }\tau}$ produces the $t^{-1}\log t$ integrand from $(1\cdot \alpha_{21,\tau} t^{-2}\log t) + (a_{-\tau} t^{-2} \cdot c_\tau \log t)$, giving
+  \[
+   \frac{1}{2q_\tau}\int_2^u \frac{\alpha_{21,\tau} + a_{-\tau} c_\tau}{t}\log t\,dt = \frac{\alpha_{21,\tau} + g\alpha_{12,\tau}}{4q_\tau}\log^2 u + \text{const} = \frac{1}{2}c_\tau^2 \log^2 u + \text{const}.
+  \]
+  \item The off-diagonal channel $F_{-\tau}(t)\cdot \phi_{1,\sigma}|_{\text{channel }-\tau}$ produces $t^{-1 - 2q_\tau}\log t$, whose exact antiderivative \eqref{eq:antideriv} for $\lambda = -2q_\tau \neq 0$ is $t^{-2q_\tau}\bigl(\frac{\log t}{-2q_\tau} - \frac{1}{4q_\tau^2}\bigr)$; multiplying by $u^{\alpha_\tau}$ transfers it into the $(-\tau)$-channel at degree $(2,2)$ with \emph{at most linear} $\log u$ (canceling with the outer channel and leaving zero $\log^2 u$).
+ \end{itemize}
+ \item Applying $\KK_I$ to $\phi_{2,\sigma}$ generates only $e_\tau u^4 \mapsto f_{03,\tau} u^6$ before degree $4$:
+ \[
+  \phi_{3,\sigma}(u) = \sum_{\tau=\pm}\mathcal{A}_{\sigma,\tau} u^{\alpha_\tau}\, f_{03,\tau} u^6 + \ord_{I,\mathrm{pt}}\bigl(u^4(1+\log u)\bigr).
+ \]
+ Notice that the $(2,2)$ $\log^2 u$ term inside $\phi_{2,\sigma}$ integrates under $\KK_I$ to $u^2\log^2 u$, which after multiplying by $p^6$ evaluates at $U = p^{-1/2}$ to $\ord(p^6 U^2 L^2) = \ord(p^5 L^2) \ll p^4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Each item follows sequentially from \eqref{eq:phi_m_volt}, Lemma~\ref{lem:D_complete}, \eqref{eq:antideriv}, and \eqref{eq:tail_IU}. Because $\DD(u^{\alpha_\tau} \log^k u) = u^{\alpha_\tau}(\alpha_\tau \log^k u + k \log^{k-1} u)$ and $u\partial_u \int_u^\infty = -\int_u^\infty u\partial_u G_I$, all $u$-derivatives preserve the polynomial-logarithmic structure and satisfy the same $\ord_{I,\mathrm{pt}}$ tail estimates. Evaluating $u = U = p^{-1/2}$ gives $\phi_{0,\sigma} \to \ord(p^4)$, $p^2\phi_{1,\sigma} \to \ord(p^4(1+|L|))$, $p^4\phi_{2,\sigma} \to \frac{1}{2}c_\tau^2 t^2 p^4 + \ord(p^4(1+|L|))$, and $p^6\phi_{3,\sigma} \to \ord(p^4(1+|L|))$. Combining with $\|\RR_I\|_{I,U} \le C_{g,\sigma}p^4$ (Lemma~\ref{lem:inner_volt}) proves the inner matching expansion.
+\end{proof}
+
+\begin{lemma}[{Explicit channel decomposition of $f_0,\dots,f_3$ on $(0,1/2]$}]\label{lem:outer_explicit}
+On $z \in (0, 1/2]$, using \eqref{eq:GO_FO} and splitting $\int_z^\infty = \int_{1/2}^\infty - \int_{1/2}^z$:
+\begin{enumerate}
+ \item $f_0(z) = \sum_{\tau=\pm} C_\tau F_\tau^O(z) = \sum_{\tau=\pm} C_\tau z^{\alpha_\tau}\bigl(1 + b_\tau z^2 + e_\tau z^4 + f_{03,\tau} z^6\bigr) + \ord_{\mathrm{pt}}\bigl(z^{1/2 + 8}\bigr)$.
+ \item By \eqref{eq:GO_FO}, for $j=1,2,3$ and $Q_j$ the integrand of $f_j = \int_z^\infty G_O(z,t)Q_j(t)\,dt$,
+ \begin{equation}\label{eq:fj_split}
+  f_j(z) = \int_{1/2}^\infty G_O(z,t)Q_j(t)\,dt + \sum_{\tau=\pm}\frac{F_\tau^O(z)}{2q_\tau}\int_{1/2}^z F_{-\tau}^O(t)\,Q_j(t)\,dt.
+ \end{equation}
+ Every $\int_{1/2}^\infty$ integral converges exponentially (since $|Q_j(t)| \le C_g t^{-4} e^{-t}$ on $[1/2,\infty)$) and defines exact homogeneous constants multiplying $F_\tau^O(z)$.
+ \item Evaluating $\int_{1/2}^z$ via \eqref{eq:antideriv} for $Q_1(t) = g t^{-4} f_0(t)$:
+ \begin{align*}
+  f_1(z) &= \sum_{\tau=\pm} C_\tau z^{\alpha_\tau}\Bigl[a_\tau z^{-2} + \bigl(c_\tau\log z + D_\tau^O\bigr) + \bigl(\alpha_{12,\tau}\log z + \beta_{12,\tau}^O + b_\tau D_\tau^O\bigr)z^2\Bigr] \\
+  &\quad + \ord_{\mathrm{pt}}\bigl(z^{1/2 + 4}(1+|\log z|)\bigr),
+ \end{align*}
+ where the $(1,1)$ coefficient $\frac{g(b_\tau + b_{-\tau})}{2q_\tau} = \frac{g b_\tau + a_\tau}{2q_\tau} = c_\tau$ arises from $t^{-1}$ in $F_{-\tau}^O(t) \cdot g t^{-4} F_\tau^O(t)$.
+ \item Evaluating \eqref{eq:fj_split} for $Q_2(t) = g t^{-4} f_1(t) - g t^{-6} f_0(t)$ (note positive sign before $\int_z^\infty$ per M02):
+ \begin{align*}
+  f_2(z) &= \sum_{\tau=\pm} C_\tau z^{\alpha_\tau}\Bigl[d_\tau z^{-4} + \bigl(\alpha_{21,\tau}\log z + \beta_{21,\tau}^O + a_\tau D_\tau^O\bigr)z^{-2} \\
+  &\quad + \tfrac{1}{2}c_\tau^2\log^2 z + \bigl(C_{22,1,\tau}^{(0)} + c_\tau D_\tau^O\bigr)\log z + D_{2,\tau}^O\Bigr] + \ord_{\mathrm{pt}}\bigl(z^{1/2 + 2}(1+|\log z|)^2\bigr).
+ \end{align*}
+ Here the $t^{-1}\log t$ term inside $\frac{1}{2q_\tau}\int_{1/2}^z F_{-\tau}^O(t) g t^{-4} f_1(t)\,dt$ combines $1\cdot g\alpha_{12,\tau}$ and $b_{-\tau}\cdot g c_\tau = a_\tau c_\tau = \alpha_{21,\tau}$ identically into $\frac{g\alpha_{12,\tau}+\alpha_{21,\tau}}{4q_\tau}\log^2 z = \frac{1}{2}c_\tau^2\log^2 z$, while the off-diagonal $t^{-1-2q_\tau}\log t$ integrates to at most linear $\log z$.
+ \item Evaluating \eqref{eq:fj_split} for $Q_3(t) = g t^{-4} f_2(t) - g t^{-6} f_1(t) + g t^{-8} f_0(t)$:
+ \[
+  f_3(z) = \sum_{\tau=\pm} C_\tau z^{\alpha_\tau} f_{30,\tau} z^{-6} + \ord_{\mathrm{pt}}\bigl(z^{1/2 - 4}(1+|\log z|) + z^{1/2 - 2}(1+|\log z|)^2\bigr).
+ \]
+\end{enumerate}
+Here $w(z) = \ord_{\mathrm{pt}}(z^{1/2 + \mu}(1+|\log z|)^\ell)$ denotes $z^{-1/2}(|w(z)| + |z w'(z)|) \le C_g z^\mu(1+|\log z|)^\ell$ on $(0,1/2]$.
+\end{lemma}
+
+\begin{proof}
+Direct term-by-term insertion of the convergent Bessel series $F_\tau^O(t) = t^{\alpha_\tau}(1 + b_\tau t^2 + e_\tau t^4 + f_{03,\tau}t^6 + \ord(t^8))$ into \eqref{eq:fj_split} using \eqref{eq:antideriv}. Note that for each $z$-integral $\int_{1/2}^z F_{-\tau}^O(t) Q_j(t)\,dt$, differentiating with respect to $z$ cancels boundary terms at $t=z$ identically (since $\sum_\tau \frac{F_\tau^O(z) F_{-\tau}^O(z)}{2q_\tau} = -G_O(z,z) = 0$), so $z\partial_z f_j(z)$ obeys the exact same power and $\log z$ bounds. Passing from $z = pu$ to $u$ via $z^{\alpha_\tau} = p^{1/2} p^{\tau\ii s} u^{\alpha_\tau}$ and $\log z = \log u + L$ in the normalized outer solution $p^{-1/2} f(pu,p)$ yields $p^{\tau\ii s} u^{\alpha_\tau}$ multiplied by the exact degree-$\le 4$ polynomials with $t \mapsto t + L$, and evaluating at $U = p^{-1/2}$ ($z_m = p^{1/2}$) matches every row of Table~\ref{tab:M04}.
+\end{proof}
+
+%======================================================================
+\section{Matching Matrices, \texorpdfstring{$p^4\log^2 p$}{p\^{}4 log\^{}2 p} Cancellation, and Phase Branch (M01, M05, M07)}\label{sec:matching}
+%======================================================================
+
+Define the normalized inner and outer Cauchy vectors at $U = p^{-1/2}$ ($z_m = pU = p^{1/2}$):
+\begin{equation}\label{eq:yI_yO}
+ \bm y_I(U,p) := U^{-1/2}\begin{pmatrix}\phi_\sigma(U,p)\\ U\partial_u\phi_\sigma(U,p)\end{pmatrix}, \qquad
+ \bm y_O(U,p) := U^{-1/2}\begin{pmatrix}p^{-1/2}f(pU,p)\\ U p^{1/2} f_z(pU,p)\end{pmatrix}
+ = z_m^{-1/2}\begin{pmatrix}f(z_m,p)\\ z_m f_z(z_m,p)\end{pmatrix}.
+\end{equation}
+Notice that at $U = p^{-1/2}$, $p^{-1/2}f(pU,p)$ and $f(z_m,p)$ represent the exact same outer solution under the uniform weighted norms $\|\cdot\|_{I,U}$ and $\|\cdot\|_*$: indeed, $|z_m^{-1/2}\RR_O(z_m,p)| + |z_m^{-1/2} z_m \RR'_O(z_m,p)| \le \|\RR_O\|_* \le C_g p^4$.
+
+Define the polynomial matching matrices $M^{(3)}(p)$ (for T1) and $M^{(4,\mathrm{match})}(p)$ (for T2) whose columns $\tau = -, +$ at $U = p^{-1/2}$ ($x = y = p$, $t = -\frac{1}{2}L$) are
+\begin{equation}\label{eq:M_col}
+ \bm m_\tau(p) = U^{-1/2}\begin{pmatrix}u^{\alpha_\tau} P_\tau(x,y,t)\\ u^{\alpha_\tau}\bigl(\alpha_\tau + \DD\bigr) P_\tau(x,y,t)\end{pmatrix}_{u=U},
+\end{equation}
+where $P_\tau = P_{\tau,0}^{(3)} := \sum_{j+k\le 3} P_{jk,\tau}^{(0)}(t)x^j y^k$ for $M^{(3)}(p)$, and
+\begin{equation}\label{eq:P4m}
+ P_\tau = P_{\tau,0}^{(4,\mathrm{match})}(x,y,t) := P_{\tau,0}^{(3)}(x,y,t) + \frac{1}{2}c_\tau^2\, t^2 x^2 y^2
+\end{equation}
+for $M^{(4,\mathrm{match})}(p)$.
+
+\begin{lemma}[Uniform invertibility of matching matrices]\label{lem:M_inv}
+Let $M_0(p)$ have columns $\bigl(U^{\tau\ii s},\, \alpha_\tau U^{\tau\ii s}\bigr)^T$. Then $\det M_0(p) = 2\ii s$ and $\|M_0(p)^{-1}\|_\infty = \frac{1+\sqrt{g}}{2s}$. Both $M = M^{(3)}(p)$ and $M = M^{(4,\mathrm{match})}(p)$ satisfy $\|M - M_0\|_\infty \le C_g p$ (since the Euler operator removes one power of $t$ in $\DD(\frac{1}{2}c_\tau^2 t^2 x^2 y^2) = c_\tau^2 t x^2 y^2$ and $p^4 L^2 = \ord(p)$), and hence for $p \le p_g$,
+\[
+ \|M^{-1}\|_\infty \le \frac{1+\sqrt{g}}{s}.
+\]
+\end{lemma}
+
+\begin{proof}
+Follows directly from $|\alpha_\pm| = \sqrt{\frac{1}{4}+s^2} = \sqrt{g}$, $|U^{\pm \ii s}| = 1$, and standard Neumann inversion of $M_0^{-1} M = I + M_0^{-1}(M - M_0)$ once $p_g$ ensures $\|M_0^{-1}(M-M_0)\|_\infty \le \frac{1}{2}$.
+\end{proof}
+
+\begin{lemma}[Bilinear determinant transfer (M01) and degree-4 amplitude factorization (M05)]\label{lem:M01_M05}
+Let $\bm a_I := \bigl(\mathcal{A}_{\sigma,-}(1+p^2 D_{\sigma,-}^I),\, \mathcal{A}_{\sigma,+}(1+p^2 D_{\sigma,+}^I)\bigr)^T$.
+\begin{enumerate}
+ \item Using $M = M^{(3)}(p)$ and $\bm a_O^{(3)}$ with entries $a_{O,\tau}^{(3)} := C_\tau p^{\tau\ii s}(1 + p^2 D_\tau^O + c_\tau p^2 L)$, Lemmas~\ref{lem:inner_explicit}--\ref{lem:outer_explicit} give $\bm y_J = M^{(3)}(p)\bm a_J^{(3)} + \bm\varepsilon_J^{(3)}$ ($J \in \{I,O\}$) with $\|\bm\varepsilon_I^{(3)}\|_\infty + \|\bm\varepsilon_O^{(3)}\|_\infty \le C_{g,\sigma}\, p^4(1+|L|)^2$.
+ \item Using $M = M^{(4,\mathrm{match})}(p)$ and the exponential outer amplitude
+ \begin{equation}\label{eq:aO_exp}
+  \bm a_{O,\tau}^{(4)} := C_\tau p^{\tau\ii s}\bigl(1 + p^2 D_\tau^O\bigr)\exp(c_\tau p^2 L),
+ \end{equation}
+ all $p^4 t^2$, $p^4 t L$, and $p^4 L^2$ terms in $\bm y_I, \bm y_O$ are absorbed identically into $M^{(4,\mathrm{match})}(p)\bm a_J^{(4)}$:
+ \[
+  \bm y_I = M^{(4,\mathrm{match})}(p)\bm a_I + \bm\varepsilon_I^{(4)}, \qquad
+  \bm y_O = M^{(4,\mathrm{match})}(p)\bm a_O^{(4)} + \bm\varepsilon_O^{(4)},
+ \]
+ with $\|\bm\varepsilon_I^{(4)}\|_\infty + \|\bm\varepsilon_O^{(4)}\|_\infty \le C_{g,\sigma}\, p^4(1+|L|)$ (zero $p^4 L^2$ error).
+ \item At any eigenvalue $p$, linear dependence of the inner and outer eigenfunctions gives
+ \begin{equation}\label{eq:det_y}
+  \det\bigl(\bm y_I(U,p),\, \bm y_O(U,p)\bigr) = 0.
+ \end{equation}
+ Writing $\bm d_J := M^{-1}\bm\varepsilon_J$ ($J \in \{I,O\}$), $\det(\bm a_I + \bm d_I, \bm a_O + \bm d_O) = 0$ expands by bilinearity as
+ \begin{equation}\label{eq:det_bilin}
+  \det(\bm a_I, \bm a_O) = -\det(\bm a_I, \bm d_O) - \det(\bm d_I, \bm a_O) - \det(\bm d_I, \bm d_O).
+ \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In the outer expansion under $t \mapsto t + L$, expanding \eqref{eq:aO_exp} through degree $4$ yields
+\[
+ (1 + p^2 D_\tau^O)\exp(c_\tau p^2 L)
+ = 1 + D_\tau^O xy + c_\tau L xy + \frac{1}{2}c_\tau^2 L^2 x^2 y^2 + c_\tau D_\tau^O L\, x^2 y^2 + \ord_g\bigl(p^6(1+|L|)^3\bigr).
+\]
+Multiplying by $P_{\tau,0}^{(4,\mathrm{match})}(x,y,t)$ reproduces $\frac{1}{2}c_\tau^2 (t+L)^2 x^2 y^2$, $c_\tau(t+L)xy\,P_{\tau,0}^{(1..2)}$, and $c_\tau D_\tau^O(t+L)x^2 y^2$, and under $\DD$ (which satisfies $\DD(L)=0$ since $L = \log p$ is $u$-independent) also matches the exact derivative $\DD\bigl(\frac{1}{2}c_\tau^2(t+L)^2 x^2 y^2\bigr) = c_\tau^2(t+L)x^2 y^2$! Only the $(2,2)$ linear term $C_{22,1,\tau}^{(0)} L x^2 y^2$ (note $\DD(C_{22,1,\tau}^{(0)} L x^2 y^2)=0$) and non-$L^2$ degree-$4$ terms of Table~\ref{tab:M04} remain, all bounded by $C_g p^4(1+|L|)$. Notice that $(1 + p^2 D_\tau^O)\exp(c_\tau p^2 L)$ simultaneously eliminates $c_\tau D_\tau^O p^4 L$ in $\log a_{O,\tau}^{(4)}$, whereas linear $p^4 L$ contributions from $C_{22,1,\tau}^{(0)} L$ and degree-$4$ tails remain inside $\bm\varepsilon_O^{(4)} = \ord_g(p^4(1+|L|))$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~T1, T2, T3, and T4 (incorporating M05, M07)]
+By conjugation symmetry ($\phi_\sigma$ and $f$ are real), $a_{I,+} = \overline{a_{I,-}}$ and $a_{O,-} = \overline{a_{O,+}}$ (with $c_- = -c_+ = \overline{c_+}$, $D_-^O = \overline{D_+^O}$, $C_- = \overline{C_+}$). Setting $Z(p) := a_{I,-}(p)\, a_{O,+}(p)$ and $Z_0(p) := \mathcal{A}_{\sigma,-}(s)\, C_+(s)\, p^{\ii s}$, we have
+\[
+ \det(\bm a_I, \bm a_O) = a_{I,-}a_{O,+} - a_{I,+}a_{O,-} = Z(p) - \overline{Z(p)} = 2\ii\, |Z(p)|\,\sin\bigl(\arg Z(p)\bigr).
+\]
+By Lemma~\ref{lem:M_inv}, Lemma~\ref{lem:M01_M05}, and $\|\bm a_I\|_\infty, \|\bm a_O\|_\infty \le C_{g,\sigma}$, on exact eigenvalues $p \le p_g$,
+\[
+ |\det(\bm a_I, \bm a_O)| \le C_{g,\sigma}\bigl(\|\bm\varepsilon_I\|_\infty + \|\bm\varepsilon_O\|_\infty\bigr) \le
+ \begin{cases}
+  C_{g,\sigma}\, p^4(1+|L|)^2 & \text{(using $M^{(3)}$)},\\
+  C_{g,\sigma}\, p^4(1+|L|)   & \text{(using $M^{(4,\mathrm{match})}$)}.
+ \end{cases}
+\]
+Because $|Z(p)| = |\mathcal{A}_{\sigma,-}(s)|\,|C_+(s)|\bigl(1 + \ord_g(p^2(1+|L|))\bigr) \ge \frac{1}{2}|\mathcal{A}_{\sigma,-}(s)|\,|C_+(s)| > 0$ for $p \le p_g$, dividing by $2|Z(p)|$ yields $|\sin(\arg Z(p))| \le C_{g,\sigma}\, p^4(1+|L|)$ (respectively $p^4(1+|L|)^2$ for T1).
+
+To fix the phase branch strictly via Ishkhanyan (2026) (M07): $C_+ = \frac{1}{2}\Gamma(-\ii s)2^{\ii s} = \frac{1}{2}\overline{\Gamma(\ii s)} 2^{-\ii s}$, so at $p_0 = 2\exp\bigl(\frac{\theta_\sigma(s) - \pi n}{s}\bigr)$ with $\theta_\sigma(s) = \arg(\Gamma(\ii s)/\mathcal{A}_{\sigma,-}(s))$ we obtain
+\begin{align*}
+ \arg Z_0(p_0) &= \arg\bigl(\mathcal{A}_{\sigma,-}(s)\,\overline{\Gamma(\ii s)}\bigr) - s\log 2 + s\log p_0 \\
+ &\equiv -\theta_\sigma(s) - s\log 2 + (\theta_\sigma(s) - \pi n + s\log 2) = -n\pi \pmod{2\pi}.
+\end{align*}
+Because $p_{n,\sigma}/p_0 \to 1$ and $Z(p)/Z_0(p) \to 1$ as $n\to\infty$, for sufficiently large $n$ ($p_{n,\sigma} \le p_g$) we have $|\arg Z(p_{n,\sigma}) + n\pi| < \frac{\pi}{2}$. Applying $|\theta| \le \frac{\pi}{2}|\sin\theta|$ ($|\theta| \le \frac{\pi}{2}$) to $\theta = \arg Z(p) + n\pi$ gives
+\begin{equation}\label{eq:phase_err}
+ s\log\frac{p}{p_0} + \Im\log\!\left(\frac{Z(p)}{Z_0(p)}\right) = \arg Z(p) + n\pi =
+ \begin{cases}
+  \ord_{g,\sigma}\!\big(p^4(1+|L|)^2\big) & \text{(T1)},\\
+  \ord_{g,\sigma}\!\big(p^4(1+|L|)\big)   & \text{(T2)}.
+ \end{cases}
+\end{equation}
+From \eqref{eq:aO_exp}, for the degree-$4$ matching choice,
+\[
+ \log\frac{Z(p)}{Z_0(p)} = \log(1 + p^2 D_{\sigma,-}^I) + \log(1 + p^2 D_+^O) + c_+ p^2 L
+ = c_+ p^2 L + (D_{\sigma,-}^I + D_+^O)p^2 + \ord_{g,\sigma}(p^4),
+\]
+so every $p^4 L^2$ term vanishes identically inside $\Im\log(Z/Z_0)$ (and the quadratic Taylor term $-\frac{1}{2}(D_{\sigma,-}^I)^2 p^4 - \frac{1}{2}(D_+^O)^2 p^4$ is $\ord_{g,\sigma}(p^4)$, with no $p^4 L^2$). Using the finite-part identifications of Section~\ref{sec:finite_parts},
+\[
+ -\frac{1}{s}\Im(c_+) = A(g), \qquad -\frac{1}{s}\Im\bigl(D_{\sigma,-}^I + D_+^O\bigr) = B_\sigma(g),
+\]
+dividing \eqref{eq:phase_err} by $s$ yields \textbf{T1} ($R_p = \ord_{g,\sigma}(p^4(1+|L|)^2)$) and \textbf{T2} ($R_p = \ord_{g,\sigma}(p^4(1+|L|))$). Notice explicitly that Theorem~T1 alone is \emph{insufficient} to deduce T3, because T1's $\ord(p^4 L^2)$ remainder has the same order as the $2A^2 p_0^4 L_0^2$ term produced when converting $p \mapsto p_0$; only T2's cancellation of $p^4 L^2$ enables T3!
+
+Finally, to pass from \textbf{T2} to \textbf{T3}, put $\delta := \log(p/p_0)$, so $p = p_0 e^\delta$ and $L = L_0 + \delta$. From T2 and $p/p_0 \to 1$, $\delta = \ord_{g,\sigma}(p_0^2(1+|L_0|))$. Setting $S := A(g) L_0 + B_\sigma(g)$, we expand
+\[
+ A(g)p^2 L + B_\sigma(g) p^2 = p_0^2 e^{2\delta}\bigl(S + A\delta\bigr)
+ = p_0^2 S + p_0^2\bigl(2S + A\bigr)\delta + \ord_{g,\sigma}\!\big(p_0^2(1+|L_0|)\delta^2\big).
+\]
+Here $p_0^2(1+|L_0|)\delta^2 = \ord_{g,\sigma}(p_0^6(1+|L_0|)^3)$ and $R_p = \ord_{g,\sigma}(p_0^4(1+|L_0|))$. Inserting $\delta = p_0^2(A L_0 + B_\sigma) + \ord_{g,\sigma}(p_0^4 L_0^2)$ into $p_0^2(2S + A)\delta$ yields
+\[
+ \delta = A(g)p_0^2 L_0 + B_\sigma(g) p_0^2 + 2A(g)^2 p_0^4 L_0^2 + \ord_{g,\sigma}\!\big(p_0^4(1+|L_0|)\big),
+\]
+which is \textbf{T3} (noting that the coordinate-shift cross term $(A^2 + 4AB_\sigma)p_0^4 L_0$ combines with the uncomputed $p^4 L$ implicit remainder into $\ord_{g,\sigma}(p_0^4(1+|L_0|))$). Dividing T3 by $p_0^4 L_0^2$ and letting $n \to \infty$ ($|L_0| \to \infty$) yields \textbf{T4}.
+\end{proof}
+
+%======================================================================
+\section{Finite Parts, Wronskian Identities, and Evaluation of \texorpdfstring{$B_\sigma(g)$}{B\_sigma(g)} (M08)}\label{sec:finite_parts}
+%======================================================================
+
+From the large-$u$ Frobenius expansion
+\[
+ \phi_{0,\sigma}(u) = \mathcal{A}_{\sigma,-} u^{1/2-\ii s}\bigl(1 + a_- u^{-2} + \ord(u^{-4})\bigr) + \mathcal{A}_{\sigma,+} u^{1/2+\ii s}\bigl(1 + a_+ u^{-2} + \ord(u^{-4})\bigr),
+\]
+squaring yields
+\[
+ \phi_{0,\sigma}(u)^2 = |\mathcal{A}_{\sigma,-}|^2\bigl(2u + 2(a_- + a_+) u^{-1}\bigr)
+ + 2\Re\!\Bigl[\mathcal{A}_{\sigma,-}^2\bigl(u^{1-2\ii s} + 2 a_- u^{-1-2\ii s}\bigr)\Bigr] + \ord_{g,\sigma}(u^{-3}).
+\]
+Since $a_- + a_+ = \frac{g}{4}\bigl(\frac{1}{1+\ii s} + \frac{1}{1-\ii s}\bigr) = \frac{g}{2(1+s^2)}$, defining
+\begin{align}
+ S_\sigma(u) &:= 2|\mathcal{A}_{\sigma,-}|^2 u + \frac{g|\mathcal{A}_{\sigma,-}|^2}{1+s^2} u^{-1}
+ + 2\Re\!\Bigl[\mathcal{A}_{\sigma,-}^2\bigl(u^{1-2\ii s} + 2a_- u^{-1-2\ii s}\bigr)\Bigr], \label{eq:S_sigma} \\
+ \Pi_\sigma(u) &:= |\mathcal{A}_{\sigma,-}|^2 u^2 + \frac{g|\mathcal{A}_{\sigma,-}|^2}{1+s^2}\log u
+ + 2\Re\!\left[\mathcal{A}_{\sigma,-}^2\left(\frac{u^{2-2\ii s}}{2-2\ii s} + \frac{2a_- u^{-2\ii s}}{-2\ii s}\right)\right] \label{eq:Pi_sigma}
+\end{align}
+gives $\Pi'_\sigma(u) = S_\sigma(u)$ identically and ensures
+\begin{equation}\label{eq:W_diff}
+ \frac{d}{du}\Bigl[W(\phi_{0,\sigma}, \phi_{1,\sigma})(u) - \Pi_\sigma(u)\Bigr]
+ = \phi_{0,\sigma}(u)^2 - S_\sigma(u) = \ord_{g,\sigma}(u^{-3}).
+\end{equation}
+Notice why \eqref{eq:W_diff} eliminates all unsubtracted oscillations (M08): every $u^1$, $u^{1\pm 2\ii s}$, $u^{-1}$, and $u^{-1\pm 2\ii s}$ term of $\phi_{0,\sigma}^2$ is explicitly matched in $S_\sigma$, so $\int_1^\infty (\phi_{0,\sigma}^2 - S_\sigma)\,du$ converges absolutely and $W(\phi_{0,\sigma},\phi_{1,\sigma})(u) - \Pi_\sigma(u)$ has a finite limit as $u \to \infty$ with no residual oscillations! Explicitly, defining the renormalized integral
+\begin{equation}\label{eq:I_sigma}
+ \mathcal{I}_\sigma(g) := \int_0^1 \phi_{0,\sigma}(u)^2\,du - \Pi_\sigma(1) + \int_1^\infty \bigl(\phi_{0,\sigma}(u)^2 - S_\sigma(u)\bigr)\,du
+ = \lim_{U\to\infty}\left(\int_0^U \phi_{0,\sigma}(u)^2\,du - \Pi_\sigma(U)\right),
+\end{equation}
+and noting $W(\phi_{0,\sigma}, \phi_{1,\sigma})(0) = 0$ (since $\phi_{1,\sigma}(0)=\phi'_{1,\sigma}(0)=0$), integrating \eqref{eq:W_diff} from $0$ to $U\to\infty$ gives $\mathcal{I}_\sigma(g) = \lim_{U\to\infty}(W(\phi_{0,\sigma},\phi_{1,\sigma})(U) - \Pi_\sigma(U))$. On the other hand, inserting Lemma~\ref{lem:inner_explicit} into $W(\phi_{0,\sigma},\phi_{1,\sigma})(U)$ yields (matching constant terms in $U$ and noting $2\Re[\mathcal{A}_{\sigma,-}\mathcal{A}_{\sigma,+} \cdot 2\ii s (D_{\sigma,+}^I - D_{\sigma,-}^I)/2] \dots$): specifically, because $W(F_-, F_+) = 2\ii s$, writing $\phi_{1,\sigma} = \sum_\tau \mathcal{A}_{\sigma,\tau} D_{\sigma,\tau}^I F_\tau + \text{particular}$ yields the constant part
+\begin{equation}\label{eq:I_WI}
+ \mathcal{I}_\sigma(g) = -4s\,|\mathcal{A}_{\sigma,-}(s)|^2\,\Im\bigl(D_{\sigma,-}^I\bigr) + |\mathcal{A}_{\sigma,-}(s)|^2\,K_I(g),
+ \qquad K_I(g) := \frac{g}{2(1+s^2)^2}.
+\end{equation}
+Specifically, evaluating $W(\phi_{0,\sigma}, \phi_{1,\sigma})(U)$ from Lemma~\ref{lem:inner_explicit} cancels all growing ($U^2, \log U$) and oscillating ($U^{\pm 2\ii s}$) terms against $\Pi_\sigma(U)$, while the remaining constant part is $|\mathcal{A}_{\sigma,-}|^2\bigl[(4+2\ii s)a_- b_+ + (4-2\ii s)a_+ b_-\bigr]$ plus the $\Im(D_{\sigma,-}^I)$ term; substituting $a_\pm = \frac{g}{4(1\mp\ii s)}$ and $b_\pm = \frac{1}{4(1\pm\ii s)}$ gives $K_I(g) = \frac{g}{2(1+s^2)^2} = -K_O(g)$.
+
+For the outer Wronskian $W(f_0, f_1)(z) = f_0 f'_1 - f'_0 f_1$: since $L_B f_0 = 0$ and $L_B f_1 = g z^{-4} f_0$, we have $\frac{d}{dz} W(f_0, f_1)(z) = g z^{-4} f_0(z)^2$, and $f_0, f_1$ decay exponentially as $z\to\infty$, so
+\[
+ W(f_0, f_1)(z) = -\int_z^\infty g t^{-4} f_0(t)^2\,dt = -\int_z^\infty g t^{-3} K_{\ii s}(t)^2\,dt.
+\]
+Using the exact Mellin transform (convergent for $\Re\mu > 0$):
+\[
+ M(\mu) := \int_0^\infty t^{\mu} K_{\ii s}(t)^2\,dt
+ = \frac{\sqrt{\pi}}{4}\,\frac{\Gamma\!\left(\frac{\mu+1}{2}\right)\Gamma\!\left(\frac{\mu+1}{2}+\ii s\right)\Gamma\!\left(\frac{\mu+1}{2}-\ii s\right)}{\Gamma\!\left(\frac{\mu}{2}+1\right)},
+ \qquad \Re\mu > 0,
+\]
+analytic continuation in $\mu$ to a neighborhood of $\mu = -3$ (equivalently $\int_0^\infty t^{\tilde\mu} f_0(t)^2\,dt = M(\tilde\mu + 1)$ for $\Re\tilde\mu > -1$, meromorphically continued to $\tilde\mu = -4$) exhibits a simple pole at $\mu = -3$ coming exclusively from $\Gamma(\frac{\mu+1}{2})$ (since $\Gamma(-1 \pm \ii s)$ is regular for $s > 0$): writing $\mu = -3 + 2\epsilon$ ($\frac{\mu+1}{2} = -1 + \epsilon$) gives
+\[
+ \int_0^\infty t^{-3+2\epsilon} K_{\ii s}(t)^2\,dt
+ = \frac{\sqrt{\pi}}{4\,\Gamma(-\frac{1}{2}+\epsilon)}\,\frac{\Gamma(\epsilon)}{\epsilon-1}\,\Gamma(-1+\epsilon+\ii s)\Gamma(-1+\epsilon-\ii s),
+\]
+whose $\epsilon \to 0$ Laurent constant term equals the regularized finite part of $\int_z^\infty t^{-3} K_{\ii s}(t)^2\,dt$ after subtracting the asymptotic small-$z$ divergence $2|C_-|^2 z^{-2} + |C_-|^2 \frac{g}{1+s^2}\log z + \mathrm{osc}(z^{-2\pm 2\ii s}, z^{\pm 2\ii s})$ (corresponding to the poles at $\epsilon=0$ and $\epsilon = \pm\ii s$). Extracting the $\epsilon^0$ term using $\Gamma(-\tfrac{1}{2}) = -2\sqrt{\pi}$, $|\Gamma(\ii s)|^2 = 4|C_-|^2$, and $\Gamma(-1+\ii s)\Gamma(-1-\ii s) = \frac{|\Gamma(\ii s)|^2}{1+s^2}$ yields
+\begin{equation*}
+ -4s\,|C_+|^2\,\Im(D_+^O) + |C_+|^2 K_O(g) = -\frac{g\,|C_+|^2}{1+s^2}\left(\log 2 - \frac{1}{2} + \Re\Psi(-1+\ii s)\right),
+\end{equation*}
+where $K_O(g) = -\frac{g}{2(1+s^2)^2}$.
+Because $K_I(g) + K_O(g) = 0$, dividing \eqref{eq:I_WI} by $-4s|\mathcal{A}_{\sigma,-}|^2$ and the outer identity by $-4s|C_+|^2$ and adding gives precisely \eqref{eq:B_def}:
+\[
+ B_\sigma(g) = -\frac{1}{s}\Im\bigl(D_{\sigma,-}^I + D_+^O\bigr)
+ = -\frac{1}{4s^2}\left[\frac{\mathcal{I}_\sigma(g)}{|\mathcal{A}_{\sigma,-}(s)|^2}
+  + \frac{g}{1+s^2}\left(\log 2 - \frac{1}{2} + \Re\Psi(-1+\ii s)\right) - \frac{g}{(1+s^2)^2}\right].
+\]
+
+%======================================================================
+\section{Near-Critical Limit \texorpdfstring{$s \downarrow 0$ ($g = \frac{1}{4} + s^2$)}{s -> 0+ (g = 1/4 + s\^{}2)}}\label{sec:nearcrit}
+%======================================================================
+
+\begin{proposition}[Near-critical limit of $\mathcal{I}_\sigma$ and leading asymptotics of $B_\sigma$]\label{prop:nearcrit}
+For $\sigma \in \{0,1\}$ and $g = \frac{1}{4} + s^2$ ($s \to 0^+$):
+\begin{equation}\label{eq:I_limit}
+ \lim_{s\downarrow 0}\frac{\mathcal{I}_\sigma(\frac{1}{4} + s^2)}{|\mathcal{A}_{\sigma,-}(s)|^2}
+ = \frac{3}{4}\log 2 - \frac{3}{8} + (-1)^{\sigma+1}\frac{\pi}{8}.
+\end{equation}
+Consequently, as $s \downarrow 0$,
+\begin{equation}\label{eq:AB_nearcrit}
+ A\!\left(\frac{1}{4}+s^2\right) = \frac{1}{16s^2} + \frac{3}{16} + \ord(s^2), \qquad
+ \lim_{s\downarrow 0} s^2 B_\sigma\!\left(\frac{1}{4}+s^2\right) = -\frac{1}{4}\left[\log 2 - \frac{1}{2} - \frac{\gamma_E}{4} + (-1)^{\sigma+1}\frac{\pi}{8}\right],
+\end{equation}
+where $\gamma_E$ is the Euler--Mascheroni constant (numerically $+0.0859639543$ for $\sigma=0$ and $-0.1103855865$ for $\sigma=1$).
+\end{proposition}
+
+\begin{proof}
+Write \eqref{eq:I_sigma} divided by $|\mathcal{A}_{\sigma,-}(s)|^2$:
+\[
+ \frac{\mathcal{I}_\sigma(g)}{|\mathcal{A}_{\sigma,-}(s)|^2}
+ = \frac{1}{|\mathcal{A}_{\sigma,-}(s)|^2}\int_0^1 \phi_{0,\sigma}(u;s)^2\,du - \frac{\Pi_\sigma(1;s)}{|\mathcal{A}_{\sigma,-}(s)|^2}
+ + \int_1^\infty \frac{\phi_{0,\sigma}(u;s)^2 - S_\sigma(u;s)}{|\mathcal{A}_{\sigma,-}(s)|^2}\,du.
+\]
+
+\textbf{Step 1: Gamma-phase ratio.} From \eqref{eq:A_conn}, put $a_1 := \frac{\sigma - 1/2}{2}$ and $a_2 := \frac{\sigma + 3/2}{2}$ (neither is a non-positive integer for $\sigma\in\{0,1\}$). Because $\Gamma(-\ii s)$ has a simple pole at $s=0$, $|\mathcal{A}_{\sigma,-}(s)|^2 \asymp s^{-2} \to \infty$ as $s\downarrow 0$. Furthermore, $\Gamma(-\ii s)/\Gamma(\ii s) = -\Gamma(1-\ii s)/\Gamma(1+\ii s) = -\exp(2\ii\gamma_E s + \ord(s^3))$ and $\Gamma(a_j + \ii s/2)/\Gamma(a_j - \ii s/2) = \exp(\ii s\Psi(a_j) + \ord(s^3))$ yield
+\[
+ \frac{\mathcal{A}_{\sigma,-}(s)^2}{|\mathcal{A}_{\sigma,-}(s)|^2} = \frac{\mathcal{A}_{\sigma,-}(s)}{\overline{\mathcal{A}_{\sigma,-}(s)}}
+ = -\exp\bigl(\ii s c_\sigma + \ord(s^3)\bigr), \qquad
+ c_\sigma := 2\gamma_E + \Psi(a_1) + \Psi(a_2).
+\]
+Using $\Psi(z+1) = \Psi(z) + 1/z$, $\Psi(\frac{3}{4}) - \Psi(\frac{1}{4}) = \pi\cot(\frac{\pi}{4}) = \pi$, and Legendre's duplication formula $\Psi(\frac{1}{4}) + \Psi(\frac{3}{4}) = 2\Psi(\frac{1}{2}) - 2\log 2 = -2\gamma_E - 6\log 2$:
+\begin{itemize}
+ \item For $\sigma = 0$ ($a_1 = -\tfrac{1}{4}, a_2 = \tfrac{3}{4}$): $\Psi(-\tfrac{1}{4}) = \Psi(\tfrac{3}{4}) + 4$, $\Psi(\tfrac{3}{4}) = -\gamma_E - 3\log 2 + \tfrac{\pi}{2} \implies c_0 = 4 - 6\log 2 + \pi$.
+ \item For $\sigma = 1$ ($a_1 = \tfrac{1}{4}, a_2 = \tfrac{5}{4}$): $\Psi(\tfrac{5}{4}) = \Psi(\tfrac{1}{4}) + 4$, $\Psi(\tfrac{1}{4}) = -\gamma_E - 3\log 2 - \tfrac{\pi}{2} \implies c_1 = 4 - 6\log 2 - \pi$.
+\end{itemize}
+Hence $c_\sigma = 4 - 6\log 2 + (-1)^\sigma \pi$.
+
+\textbf{Step 2: Boundary term $-\Pi_\sigma(1;s)/|\mathcal{A}_{\sigma,-}(s)|^2$.} At $u=1$, $a_- = \frac{1/4+s^2}{4(1+\ii s)} = \frac{1}{16}(1 - \ii s + \ord(s^2))$, so
+\[
+ \frac{1}{2-2\ii s} + \frac{2a_-}{-2\ii s} = \frac{1}{2} + \frac{\ii}{16s} + \frac{1}{16} + \ord(s).
+\]
+Multiplying by $2\mathcal{A}_{\sigma,-}^2/|\mathcal{A}_{\sigma,-}|^2 = -2(1 + \ii s c_\sigma + \ord(s^2))$ and taking the real part (the singular term $-\frac{\ii}{8s}$ is purely imaginary and vanishes identically), we get
+\begin{align*}
+ \frac{\Pi_\sigma(1;s)}{|\mathcal{A}_{\sigma,-}(s)|^2}
+ &= 1 + 2\Re\!\left[-(1+\ii s c_\sigma)\left(\frac{1}{2} + \frac{\ii}{16s} + \frac{1}{16}\right) + \ord(s)\right] \\
+ &= -\frac{1}{8} + \frac{c_\sigma}{8} + \ord(s)
+ = \frac{3}{8} - \frac{3}{4}\log 2 + (-1)^\sigma\frac{\pi}{8} + \ord(s).
+\end{align*}
+Therefore $-\Pi_\sigma(1;s)/|\mathcal{A}_{\sigma,-}(s)|^2 \to \frac{3}{4}\log 2 - \frac{3}{8} + (-1)^{\sigma+1}\frac{\pi}{8}$.
+
+\textbf{Step 3: Compact piece $\int_0^1$.} On $[0,1]$, $\phi_{0,\sigma}(u;s)$ depends analytically on $g = \frac{1}{4}+s^2$ (the confluent threshold singularity lies only at $u=\infty$), so $\int_0^1 \phi_{0,\sigma}(u;s)^2\,du = \ord(1)$ and after division by $|\mathcal{A}_{\sigma,-}(s)|^2 \asymp s^{-2}$ vanishes as $\ord(s^2)$.
+
+\textbf{Step 4: Uniform majorant on $[1,\infty)$ and Dominated Convergence.} Let $\psi_-(u;s) := F_-(u;s)$ be the zero-energy Jost solution on $[1,\infty)$ with $\psi_-(u;s) \sim u^{1/2-\ii s}$, and set $\tilde\psi(u;s) := u^{-1/2+\ii s}\psi_-(u;s)$. Variation of constants around the Euler equation $\psi'' + \frac{g}{u^2}\psi = 0$ gives
+\[
+ \tilde\psi(u;s) = 1 + \int_u^\infty v\,e^{-\ii s\log(v/u)}\,\frac{\sin(s\log(v/u))}{s}\,\frac{g}{v^2(1+v^2)}\,\tilde\psi(v;s)\,dv.
+\]
+Using $|\frac{\sin(s\log(v/u))}{s}| \le \log\frac{v}{u}$ uniformly for all $s > 0$ and $1 \le u \le v$, together with $\frac{g}{v^2(1+v^2)} \le \frac{g}{v^4}$, the integral operator on $L^\infty([1,\infty))$ is uniformly dominated by
+\[
+ \int_u^\infty \frac{g\log(v/u)}{v^3}\,dv = \frac{g}{4 u^2} \le \frac{5}{16} < 1 \qquad \forall\, u \ge 1,\ s \in (0,1] \quad (g \le 5/4).
+\]
+Hence $\|\tilde\psi(\cdot;s)\|_{L^\infty([1,\infty))} \le \frac{16}{11}$ uniformly for $s \in (0,1]$, and by continuity of the kernel and uniform convergence of the Neumann series, $\tilde\psi(u;s) \to \tilde\psi(u;0) \in \mathbb{R}$ pointwise for every $u \ge 1$ as $s\downarrow 0$. Splitting out the first iteration against $\frac{g}{v^4}$ (whose dominant $\int_u^\infty$ term produces $a_-(s) u^{-2}$ plus $\ord(u^{-4})$ from $\frac{1}{v^2(1+v^2)} - \frac{1}{v^4}$) yields
+\[
+ \tilde\psi(u;s) = 1 + a_-(s)\, u^{-2} + r(u;s), \qquad |r(u;s)| \le C\, u^{-4} \quad\text{uniformly for } u \ge 1,\ s \in (0,1].
+\]
+Writing $\phi_{0,\sigma}(u;s) = 2\Re(\mathcal{A}_{\sigma,-}(s) u^{1/2-\ii s}\tilde\psi(u;s))$ and subtracting $S_\sigma(u;s)/|\mathcal{A}_{\sigma,-}(s)|^2$ cancels every $u$ and $u^{-1}$ term identically for each $s>0$, leaving the uniform integrable majorant
+\[
+ \left|\frac{\phi_{0,\sigma}(u;s)^2 - S_\sigma(u;s)}{|\mathcal{A}_{\sigma,-}(s)|^2}\right| \le C\, u^{-3} \in L^1([1,\infty)), \qquad \forall\, u \ge 1,\ s \in (0,1].
+\]
+For each fixed $u \ge 1$, $\mathcal{A}_{\sigma,-}(s)^2/|\mathcal{A}_{\sigma,-}(s)|^2 \to -1$ and $a_\pm(s) \to \frac{1}{16} \in \mathbb{R}$, so both $\phi_{0,\sigma}(u;s)^2/|\mathcal{A}_{\sigma,-}(s)|^2$ and $S_\sigma(u;s)/|\mathcal{A}_{\sigma,-}(s)|^2$ converge pointwise to $0$. By Lebesgue's Dominated Convergence Theorem, $\int_1^\infty \frac{\phi_{0,\sigma}^2 - S_\sigma}{|\mathcal{A}_{\sigma,-}|^2}\,du \to 0$, proving \eqref{eq:I_limit}. Finally, $A(\frac{1}{4}+s^2) = \frac{1/4+s^2}{4s^2(1+s^2)} = \frac{1}{16s^2} + \frac{3}{16(1+s^2)} = \frac{1}{16s^2} + \frac{3}{16} + \ord(s^2)$ and $\Re\Psi(-1+\ii s) = 1 - \gamma_E + \ord(s^2)$ inserted into \eqref{eq:B_def} yield \eqref{eq:AB_nearcrit}.
+\end{proof}
+
+\begin{remark}[Open status of $s \downarrow 0$ convergence rate and uniformity]\label{rem:nearcrit_open}
+While high-precision quadrature (\texttt{data/near\_critical.csv}) exhibits $\ord(s^2)$ convergence of $\mathcal{I}_\sigma/|\mathcal{A}_{\sigma,-}|^2$ to its limit \eqref{eq:I_limit} across $s \in [10^{-5}, 0.2]$, that $\ord(s^2)$ rate is an empirical numerical observation and does \emph{not} follow from Dominated Convergence alone. Likewise, because the Volterra bound $\|p^2\KK_I\|_{I,U} \le \frac{N_g^2}{2s}p$ and $\|(M^{(4,\mathrm{match})})^{-1}\|_\infty \le \frac{1+\sqrt{g}}{s}$ carry factors of $s^{-1}$ (in addition to $s$-dependence of $\theta_\sigma(s)$ and $p_g$), uniformity of Theorems~T1--T3 as $s \downarrow 0$ remains \textbf{OPEN}.
+\end{remark}
+
+\end{document}

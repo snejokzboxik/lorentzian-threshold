@@ -1,0 +1,17 @@
+  g=0.5 s=0: prev_unc=1.394593509e-38 cert_U4=9.944450328e-39 final_unc=1.394593509e-38
+  g=0.5 s=1: prev_unc=3.013815031e-37 cert_U4=9.944450328e-39 final_unc=3.013815031e-37
+  g=  1 s=0: prev_unc=1.376336663e-37 cert_U4=6.895501076e-39 final_unc=1.376336663e-37
+  g=  1 s=1: prev_unc=4.123291835e-38 cert_U4=6.895501076e-39 final_unc=4.123291835e-38
+  g=1.5 s=0: prev_unc=2.700230385e-38 cert_U4=6.40726351e-39 final_unc=2.700230385e-38
+  g=1.5 s=1: prev_unc=1.376383244e-37 cert_U4=6.40726351e-39 final_unc=1.376383244e-37
+  g=  2 s=0: prev_unc=6.704703608e-38 cert_U4=6.27770394e-39 final_unc=6.704703608e-38
+  g=  2 s=1: prev_unc=2.826659404e-38 cert_U4=6.27770394e-39 final_unc=2.826659404e-38
+  g=2.5 s=0: prev_unc=1.152897662e-37 cert_U4=6.264532896e-39 final_unc=1.152897662e-37
+  g=2.5 s=1: prev_unc=3.849410408e-38 cert_U4=6.264532896e-39 final_unc=3.849410408e-38
+  g=  3 s=0: prev_unc=1.148262212e-37 cert_U4=6.302258112e-39 final_unc=1.148262212e-37
+  g=  3 s=1: prev_unc=4.904183546e-38 cert_U4=6.302258112e-39 final_unc=4.904183546e-38
+  g=  4 s=0: prev_unc=5.0158225e-38 cert_U4=6.444096756e-39 final_unc=5.0158225e-38
+  g=  4 s=1: prev_unc=6.006783751e-39 cert_U4=6.444096756e-39 final_unc=6.444096756e-39
+  g=  5 s=0: prev_unc=4.378663207e-38 cert_U4=6.622482568e-39 final_unc=4.378663207e-38
+  g=  5 s=1: prev_unc=8.673282252e-38 cert_U4=6.622482568e-39 final_unc=8.673282252e-38
+Wrote 16 certified rows to /mnt/data/_v13handoff/supplement/data/v13_1_coefficients.csv

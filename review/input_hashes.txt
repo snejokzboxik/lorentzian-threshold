@@ -1,0 +1,15 @@
+# SHA-256 input inventory for V13.1 (2026-12-02)
+feb24c3c0965adec9624aa92049a413c874d1c4a4bd623af21f39682001fe40f  Lorentzian_V13_package.zip (194400 bytes)  [C:\projects\cm\quant\Lorentzian_V13_package.zip]
+e8bf3e5b65edc0eacef4ba3a3dc79d367cb82e300203fb852d945aecf810338f  Lorentzian_V10_V12_package_2026-11-30.zip (548377 bytes)  [C:\projects\cm\quant\Lorentzian_V10_V12_package_2026-11-30.zip]
+491166136a0582ddfe6d0e879e2b0cf1920cbcd754d928513d41b2b9393b6185  lorentzian_ALL_calculations_V1-V8_2026-11-26.zip (17031915 bytes)  [C:\projects\cm\quant\lorentzian_ALL_calculations_V1-V8_2026-11-26.zip]
+8bc11a7a139421ccb1dd298ae293de42fb4131ce04f7e03332041efcc98c4348  lorentzian_complete_research_archive_2026-11-24.zip (3439128 bytes)  [C:\projects\cm\quant\lorentzian_complete_research_archive_2026-11-24.zip]
+a29d443d7f93d4c8bff3b1345e6c65b1128583095ebd054cc49c2a631d986b78  Lorentzian_V13_FINAL_CORRECTIONS_AND_MANUSCRIPT_RU.md (55686 bytes)  [C:\Users\Алексей\Downloads\Telegram Desktop\Lorentzian_V13_FINAL_CORRECTIONS_AND_MANUSCRIPT_RU.md]
+44604b65e5134a531e8fc993a3cc298405f3ad586cfef2f5c0d959932edef7a5  manuscript.tex (66588 bytes)  [C:\projects\cm\quant\V13_1_workspace\audit_inputs\v1_v8_iop\manuscript.tex]
+366bc853ef62d8d6925d4e41d3b0d42fab93394e5ab6baf73fb0d9787ccee48a  iopjournal.cls (5109 bytes)  [C:\projects\cm\quant\V13_1_workspace\audit_inputs\v1_v8_iop\iopjournal.cls]
+7b5ec00fca19857f78a33a00f75ff328ad341d19c436b3de69a49929771178c0  iopjournal-template.tex (41052 bytes)  [C:\projects\cm\quant\V13_1_workspace\audit_inputs\v10_v12\iopjournal-template.tex]
+1b922627d0a6b0ae0ca2892b59a78cf7e02aab77d54a9b6005978e3a1b6c9f68  v10_run.py (41705 bytes)  [C:\projects\cm\quant\V13_1_workspace\audit_inputs\v10_v12\v10_run.py]
+9bea1bed91ac484f7d7769f601c3a9f475817e5d38296f6f9a74e7ea4989680d  eigenvalues.csv (30360 bytes)  [C:\projects\cm\quant\V13_1_workspace\audit_inputs\v10_v12\eigenvalues.csv]
+d9bdada2ab48f9abd8ca1be1346df4854f7168dad8f315de0ce104a291658942  coefficients.csv (6178 bytes)  [C:\projects\cm\quant\V13_1_workspace\audit_inputs\v10_v12\coefficients.csv]
+1a21091cd2d015abfa6e2426200afe224ac4279874c4aee177b2b231aa4881b0  Ishkhanyan_2026_ScientificReports_user_reference.pdf (1792485 bytes)  [C:\projects\cm\quant\V13_1_workspace\audit_inputs\Ishkhanyan_2026_ScientificReports_user_reference.pdf]
+# MISSING_FROM_DISK: Lorentzian_V9_literature_audit.zip (absent on host; V3-V6 literature & bib-refs used instead)
+# MISSING_FROM_DISK: Lorentzian_JPhysA_IOP_revised_Overleaf.zip (absent on host; V1-V8 IOP_LaTeX_source.zip/manuscript.tex + iopjournal.cls + V10-V12 bib-refs.bib used as IOP baseline)

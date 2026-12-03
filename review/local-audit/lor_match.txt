@@ -1,0 +1,8 @@
+tau=-1: Exponential outer matching leaves ZERO L^2, ZERO t*L, ZERO t^2 everywhere, and ONLY linear C22_1_0*L at (2,2): PASS
+tau=+1: Exponential outer matching leaves ZERO L^2, ZERO t*L, ZERO t^2 everywhere, and ONLY linear C22_1_0*L at (2,2): PASS
+log(Z_exp) p^4*L coeff = 0; log(Z_lin) p^4*L coeff = I*DO*(4*s**2 + 1)/(16*s*(s**2 + 1)) (note (1+p^2 DO)exp(cp p^2 L) absorbs +cp*DO*p^4*L)
+p -> p0 expansion of R_0 at O(p0^4):
+  coeff(p0^4 * L0^2) = 2*A**2
+  coeff(p0^4 * L0)   = A**2 + 4*A*B + c_imp_1
+  coeff(p0^4)        = A*B + 2*B**2 + c_imp_0
+Wronskian constants K_I = -K_O = (4*s**2 + 1)/(8*(s**4 + 2*s**2 + 1)) and Pi_sigma'(u) == S_sigma(u): PASS

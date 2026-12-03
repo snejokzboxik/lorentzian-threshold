@@ -1,0 +1,28 @@
+Coefficients source: v13_1_coefficients.csv
+THRESHOLD criterion (from v10_run.py): n >= 1 and p_0 < 0.15
+Wrote 126 raw rows -> v13_1_residuals.csv; 123 deduplicated rows -> v13_1_residuals_latest.csv
+Unique levels: total=123, NON_THRESHOLD=22, THRESHOLD=101
+  status_R0 RESOLVED:  101/101
+  status_Qp RESOLVED:  101/101
+  status_Q0 RESOLVED:  101/101
+  status_T0 RESOLVED:  100/101
+  status_v13 RESOLVED: 100/101
+  [NON-FULL] g=0.5 s=0 n=6: R0=RESOLVED Qp=RESOLVED Q0=RESOLVED T0=UNRESOLVED (rel_delta_T0=5.705%)
+
+Deepest RESOLVED threshold level per (g, sigma):
+  g=0.5 s=0: n_max=6 Q0/(2A^2)=0.9964432 Qp/(2A^2)=-0.0045851 Tp=-0.0550862 T0=-0.0427329 [PARTIAL_RESOLVED]
+  g=0.5 s=1: n_max=5 Q0/(2A^2)=1.065897 Qp/(2A^2)=-0.0056084 Tp=-0.0632166 T0=0.742778 [RESOLVED]
+  g=  1 s=0: n_max=7 Q0/(2A^2)=1.065586 Qp/(2A^2)=-0.0086404 Tp=-0.0154931 T0=0.117603 [RESOLVED]
+  g=  1 s=1: n_max=7 Q0/(2A^2)=1.091372 Qp/(2A^2)=-0.0085265 Tp=-0.0165034 T0=0.176855 [RESOLVED]
+  g=1.5 s=0: n_max=6 Q0/(2A^2)=1.142943 Qp/(2A^2)=-0.015604 Tp=-0.00881617 T0=0.0807639 [RESOLVED]
+  g=1.5 s=1: n_max=6 Q0/(2A^2)=1.152526 Qp/(2A^2)=-0.014984 Tp=-0.00924051 T0=0.0940641 [RESOLVED]
+  g=  2 s=0: n_max=6 Q0/(2A^2)=1.201887 Qp/(2A^2)=-0.02105 Tp=-0.00594423 T0=0.0570111 [RESOLVED]
+  g=  2 s=1: n_max=6 Q0/(2A^2)=1.198765 Qp/(2A^2)=-0.019873 Tp=-0.00612942 T0=0.0613052 [RESOLVED]
+  g=2.5 s=0: n_max=8 Q0/(2A^2)=1.188389 Qp/(2A^2)=-0.01924 Tp=-0.00433417 T0=0.0424383 [RESOLVED]
+  g=2.5 s=1: n_max=8 Q0/(2A^2)=1.183261 Qp/(2A^2)=-0.01829 Tp=-0.00440239 T0=0.0441101 [RESOLVED]
+  g=  3 s=0: n_max=7 Q0/(2A^2)=1.261733 Qp/(2A^2)=-0.026384 Tp=-0.00329697 T0=0.0327059 [RESOLVED]
+  g=  3 s=1: n_max=6 Q0/(2A^2)=1.290246 Qp/(2A^2)=-0.029054 Tp=-0.00334306 T0=0.0333973 [RESOLVED]
+  g=  4 s=0: n_max=7 Q0/(2A^2)=1.347673 Qp/(2A^2)=-0.034341 Tp=-0.00210516 T0=0.0213129 [RESOLVED]
+  g=  4 s=1: n_max=7 Q0/(2A^2)=1.32392 Qp/(2A^2)=-0.031867 Tp=-0.00211577 T0=0.0215063 [RESOLVED]
+  g=  5 s=0: n_max=8 Q0/(2A^2)=1.369655 Qp/(2A^2)=-0.035715 Tp=-0.00145916 T0=0.0151025 [RESOLVED]
+  g=  5 s=1: n_max=8 Q0/(2A^2)=1.34573 Qp/(2A^2)=-0.033315 Tp=-0.00146111 T0=0.015163 [RESOLVED]

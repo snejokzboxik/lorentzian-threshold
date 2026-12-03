@@ -1,0 +1,22 @@
+RUN recurrence_degree4.py
+  P[(4,0)] = (256*s**8 + 6144*I*s**7 - 59136*s**6 - 290304*I*s**5 + 757344*s**4 + 959616*I*s**3 - 347504*s**2 + 258144*I*s - 135135)/(1572864*s**4 + 15728640*I*s**3 - 55050240*s**2 - 78643200*I*s + 37748736)
+All 15 monomials j+k<=4 & D1,D2 factorization verified symbolically for tau=+1: PASS
+
+Branch conjugation symmetry across s in {0.5, 1.1, 2.7, 4.3} with random complex D1, D2: PASS
+RUN degree4_matching_symbolic.py
+  coeff(p0^4 * L0^2) = 2*A**2
+  coeff(p0^4 * L0)   = A**2 + 4*A*B + c_imp_1
+  coeff(p0^4)        = A*B + 2*B**2 + c_imp_0
+Wronskian constants K_I = -K_O = (4*s**2 + 1)/(8*(s**4 + 2*s**2 + 1)) and Pi_sigma'(u) == S_sigma(u): PASS
+RUN v13_spectral_verify.py --mode audit-tail
+  g=  4 s=1: prev_unc=6.006783751e-39 cert_U4=6.444096756e-39 final_unc=6.444096756e-39
+  g=  5 s=0: prev_unc=4.378663207e-38 cert_U4=6.622482568e-39 final_unc=4.378663207e-38
+  g=  5 s=1: prev_unc=8.673282252e-38 cert_U4=6.622482568e-39 final_unc=8.673282252e-38
+Wrote 16 certified rows to /tmp/lorentzian-smoke-vaxisqny/supplement/data/v13_1_coefficients.csv
+RUN v13_diagnostics.py
+  g=  4 s=0: n_max=7 Q0/(2A^2)=1.347673 Qp/(2A^2)=-0.034341 Tp=-0.00210516 T0=0.0213129 [RESOLVED]
+  g=  4 s=1: n_max=7 Q0/(2A^2)=1.32392 Qp/(2A^2)=-0.031867 Tp=-0.00211577 T0=0.0215063 [RESOLVED]
+  g=  5 s=0: n_max=8 Q0/(2A^2)=1.369655 Qp/(2A^2)=-0.035715 Tp=-0.00145916 T0=0.0151025 [RESOLVED]
+  g=  5 s=1: n_max=8 Q0/(2A^2)=1.34573 Qp/(2A^2)=-0.033315 Tp=-0.00146111 T0=0.015163 [RESOLVED]
+PASS: 123 unique levels; 101 resolved for R0, Qp, Q0; 100 for T0.
+No source CSV was overwritten. No eigenvalue search was launched.
