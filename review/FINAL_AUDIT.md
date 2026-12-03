@@ -32,3 +32,5 @@ Both numerical tables were evaluated from the V13.1 decimal strings. The momentu
 - **PASS.** pdfLaTeX/BibTeX produced the article (16 pages) and pdfLaTeX produced the supplement (15 pages). The standalone import was built from an extracted ZIP with its own bibliography and figures. The final source logs have no unresolved references or overfull boxes. The private repository retains the original research data, source proofs, historical manuscript and review records. See [CHANGELOG](../CHANGELOG.md).
 
 The article and supplement were rendered to PNG and inspected as page overviews. Final logs were checked for unresolved references and overfull boxes. The potential plot and numerical tables were also inspected at higher resolution. The final lightweight check output is retained in [final_check_log.txt](final_check_log.txt).
+
+The extracted final ZIP contains ten source/figure files. Detailed build results are recorded in [build_check_log.txt](build_check_log.txt). The numerical diagnostics use solver and quadrature sensitivity estimates. A complete interval bound for the eigenvalue calculation remains unavailable.
